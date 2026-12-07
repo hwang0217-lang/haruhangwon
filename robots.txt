@@ -3,5 +3,6 @@ Allow: /
 Disallow: /factory
 Disallow: /admin
 Disallow: /api/
+Disallow: /app/
 
 Sitemap: https://www.haruhangwon.kr/sitemap.xml
