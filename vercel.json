@@ -22,6 +22,9 @@
     },
     "api/admin.js": {
       "includeFiles": "{books.js,exam/data.json}"
+    },
+    "api/app.js": {
+      "includeFiles": "{books.js,exam/data.json,paid/app/**}"
     }
   },
   "headers": [
@@ -82,6 +85,21 @@
           "value": "public, max-age=3600"
         }
       ]
+    },
+    {
+      "source": "/app/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/app/:id",
+      "destination": "/api/app?id=:id"
     }
   ]
 }
