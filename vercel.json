@@ -94,12 +94,40 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "hapgyeok-plan.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
       "source": "/app/:id",
       "destination": "/api/app?id=:id"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/((?!app/|api/app|app-home).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "hapgyeok-plan.vercel.app"
+        }
+      ],
+      "destination": "/app-home",
+      "permanent": false
     }
   ]
 }
