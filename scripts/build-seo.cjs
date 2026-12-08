@@ -37,7 +37,7 @@ for (const [f, u] of [["index.html", "/"], ["store.html", "/store"]]) {
 
 // 3) sitemap.xml, robots.txt
 const EXAMS = JSON.parse(fs.readFileSync(path.join(R, "exam/data.json"), "utf8"));
-const urls = ["/", "/store", "/exams", ...EXAMS.map(x => `/exam/${x.id}`), ...BOOKS.map(b => `/b/${b.id}`), "/terms", "/privacy"];
+const urls = ["/", "/store", "/exams", "/free", ...EXAMS.map(x => `/exam/${x.id}`), ...BOOKS.map(b => `/b/${b.id}`), "/terms", "/privacy"];
 fs.writeFileSync(path.join(R, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(R, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /factory\nDisallow: /admin\nDisallow: /api/\nDisallow: /app/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
