@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { appCode, readApp, catalog } from "../lib/pay.js";
+import { fixChapterNav } from "../lib/chapter-nav.js";
 // 합격플랜 웹 버전: 아이폰·아이패드는 파일(zip/html)로 프로그램을 실행할 수 없어서
 // 산 사람이 받은 주소(/app/<시험>?k=<접속 코드>)로 사파리에서 바로 열게 함
 const HEAD = { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store", "x-robots-tag": "noindex, nofollow", "referrer-policy": "no-referrer" };
@@ -38,6 +39,6 @@ export async function GET(request) {
   // 코드를 기억해 두면 홈 화면 아이콘·북마크(코드 없는 주소)로도 바로 열림
   const inject = `<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="${esc(item.title.replace(/ 합격플랜$/, ""))}">` +
     `<script>try{localStorage.setItem('hr-app-k:${exam}','${want}')}catch(e){}</script>`;
-  html = html.replace(/<head>/i, "<head>" + inject);
+  html = fixChapterNav(html).replace(/<head>/i, "<head>" + inject);
   return new Response(html, { status: 200, headers: HEAD });
 }
