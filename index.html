@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="학원 안 가도 되는 시험 합격플랜 20종(교재+모의고사 10회)과, 하루 저녁이면 다 읽는 부업·재테크·주식·취업 실전 전자책.">
+<meta name="description" content="비싼 학원·인강 대신 집에서 끝내는 시험 합격플랜 20종(교재+모의고사 10회)과, 하루 저녁이면 다 읽는 부업·재테크·주식·취업 실전 전자책.">
 <meta property="og:title" content="하루한권">
-<meta property="og:description" content="학원 안 가도 되는 시험 합격플랜 20종(교재+모의고사 10회)과, 하루 저녁이면 다 읽는 부업·재테크·주식·취업 실전 전자책.">
+<meta property="og:description" content="비싼 학원·인강 대신 집에서 끝내는 시험 합격플랜 20종(교재+모의고사 10회)과, 하루 저녁이면 다 읽는 부업·재테크·주식·취업 실전 전자책.">
 <meta name="google-site-verification" content="WGBQEtEetkN_rYIN4iS-NZUdm7Um7PjvXbcJdDgCve4">
 <meta name="naver-site-verification" content="97c563dc82df859779bb50c7c19755c3e22ebc29">
 <meta property="og:url" content="https://www.haruhangwon.kr/">
@@ -61,19 +61,20 @@ section{padding-block:64px}
 /* header */
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .in{display:flex;align-items:center;gap:20px;height:64px}
-.logo{font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.logo{font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:baseline;gap:0;white-space:nowrap}
 .logo b{color:var(--lamp)}
 
-.search{flex:1;max-width:440px;position:relative}
+.search{flex:1;max-width:540px;position:relative}
 .search input{width:100%;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px 0 42px;font:inherit;font-size:15px}
 .search svg{position:absolute;left:15px;top:13px;color:var(--muted)}
 .nav{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:15px}
-.nav a{text-decoration:none}
+.nav a{text-decoration:none;white-space:nowrap}
 .cartb{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
 .cartb .c{min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;display:inline-grid;place-items:center;padding:0 6px;font-variant-numeric:tabular-nums}
 .sbtn{display:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:40px;height:40px;place-items:center}
+@media (max-width:560px){.nav .navmore{display:none}.nav{gap:12px;font-size:14px}header.top .in{gap:12px}}
+@media (max-width:380px){.nav{gap:9px;font-size:13px}.logo{font-size:18px}.sbtn{width:36px;height:36px}}
 @media (max-width:760px){
-  .nav .all{display:none}
   header.top .search{display:none;position:absolute;left:16px;right:16px;top:70px;max-width:none}
   header.top.open .search{display:block}
   header.top.open{padding-bottom:56px}
@@ -257,7 +258,7 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
 .xshelf{padding-block:36px 8px}
 .xrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .xc{text-decoration:none;display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 14px}
-.xc img{width:100%;height:auto;border-radius:9px;display:block}
+.xc img{width:100%;height:auto;aspect-ratio:1304/976;object-fit:cover;background:var(--soft);border-radius:9px;display:block}
 .xc b{font-size:15px;line-height:1.4}.xc span{font-weight:700;font-variant-numeric:tabular-nums}
 .xc small{color:var(--muted);font-size:12px}
 .bookhead{padding-top:40px;border-top:1px solid var(--line);margin-top:28px}
@@ -273,11 +274,12 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
     <div class="search" role="search">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
       <label for="q" class="sr">책 검색</label>
-      <input id="q" type="search" placeholder="제목이나 주제로 찾기 (예: 블로그, 세금, ETF)" autocomplete="off">
+      <input id="q" type="search" placeholder="제목이나 주제로 찾기 (예: AI 업무 자동화, 연봉 협상, 자소서, 헬스)" autocomplete="off">
     </div>
     <nav class="nav">
       <a class="all" href="/exams">합격플랜</a>
       <a class="all" href="#books">전자책</a>
+      <a class="all navmore" href="/orders">구매 내역</a>
       <button class="sbtn" id="sbtn" type="button" aria-label="검색 열기" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg></button>
       <button class="cartb" id="cartb" type="button"><span class="t">장바구니</span><span class="c" id="cc">0</span></button>
     </nav>
@@ -289,12 +291,12 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
     <div class="in">
       <div class="grid">
         <a class="door exam" href="/exams">
-          <h2><span class="nw">학원 안 가도</span> <span class="nw">됩니다.</span></h2>
+          <h2>비싼 학원·<wbr>인강 대신, <span class="nw">집에서 끝내는</span> <span class="nw">합격 플랜</span></h2>
           <p><span class="nw">교재부터 모의고사 10회까지</span> <span class="nw">다 들어 있어요.</span> <span class="nw">풀면 바로 채점하고,</span> <span class="nw">약한 단원을 알려 줘요.</span></p>
           <span class="acts"><span class="btn lamp">합격플랜 보기</span><span class="from nw">시험 20종, <b id="xmin">59,000원</b>부터</span></span>
         </a>
         <a class="door book" href="#books">
-          <h2>부업·재테크·취업 실전 전자책 <span id="nbooks2">57</span>권</h2>
+          <h2>부업·<wbr>재테크·<wbr>주식·<wbr>커리어 실전 전자책 <span id="nbooks2">57</span>권</h2>
           <p>40~100쪽이라 끝까지 읽혀요. 결제하면 EPUB·PDF를 바로 받아요.</p>
           <span class="acts"><span class="btn ink">전자책 둘러보기</span></span>
         </a>
@@ -304,8 +306,8 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
 
   <section class="xshelf" aria-labelledby="xh">
     <div class="in">
-      <div class="shead"><div><h2 id="xh">많이 찾는 시험</h2><p>사기 전에 모의고사 1회를 무료로 풀어 볼 수 있어요.</p></div><a class="tlink" href="/exams">20종 전체 보기</a></div>
-      <div class="xrow" id="xrow"></div>
+      <div class="shead"><div><h2 id="xh">많이 찾는 시험</h2><p>구매 전에 모의고사 1회를 무료로 풀어 볼 수 있어요.</p></div><a class="tlink" href="/exams">20종 전체 보기</a></div>
+      <div class="xrow" id="xrow"><a class="xc" href="/exam/care"><img src="/exam/img/care-0s.webp" srcset="/exam/img/care-0s.webp 652w, /exam/img/care-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" fetchpriority="high" decoding="async"><b>요양보호사</b><small>교재 18단원 · 모의고사 10회</small><span>119,000원</span></a><a class="xc" href="/exam/ged-high"><img src="/exam/img/ged-high-0s.webp" srcset="/exam/img/ged-high-0s.webp 652w, /exam/img/ged-high-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" fetchpriority="high" decoding="async"><b>고졸 검정고시</b><small>교재 34단원 · 모의고사 10회</small><span>99,000원</span></a><a class="xc" href="/exam/survey2"><img src="/exam/img/survey2-0s.webp" srcset="/exam/img/survey2-0s.webp 652w, /exam/img/survey2-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" fetchpriority="high" decoding="async"><b>사회조사분석사 2급</b><small>교재 13단원 · 모의고사 10회</small><span>59,000원</span></a><a class="xc" href="/exam/ged-us"><img src="/exam/img/ged-us-0s.webp" srcset="/exam/img/ged-us-0s.webp 652w, /exam/img/ged-us-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" loading="lazy" decoding="async"><b>GED(미국 검정고시)</b><small>교재 21단원 · 모의고사 과목별 10회, 총 40회</small><span>119,000원</span></a><a class="xc" href="/exam/sonhae"><img src="/exam/img/sonhae-0s.webp" srcset="/exam/img/sonhae-0s.webp 652w, /exam/img/sonhae-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" loading="lazy" decoding="async"><b>손해평가사 1차</b><small>교재 13단원 · 모의고사 10회</small><span>79,000원</span></a><a class="xc" href="/exam/nclex"><img src="/exam/img/nclex-0s.webp" srcset="/exam/img/nclex-0s.webp 652w, /exam/img/nclex-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" loading="lazy" decoding="async"><b>NCLEX(미국 간호사)</b><small>교재 9단원 · 모의고사 10회</small><span>119,000원</span></a></div>
     </div>
   </section>
 
@@ -313,10 +315,10 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
     <div class="in">
       <div>
         <h1><em>하루 저녁</em>이면 다 읽는<br><span style="white-space:nowrap">부업·재테크</span> 실전서</h1>
-        <p class="sub">40~100쪽이라 끝까지 읽혀요. 장마다 다음 날 해볼 체크리스트가 있고, 결제하면 EPUB·PDF를 바로 받아요.</p>
+        <p class="sub">40~100쪽이라 끝까지 읽혀요. 장마다 다음 날 해 볼 체크리스트가 있고, 결제하면 EPUB·PDF를 바로 받아요.</p>
         <div class="acts">
           <a class="btn ink" href="#all">전자책 전체 둘러보기</a>
-          <button class="tlink" type="button" data-preview="buy-agent" style="border:0;background:none;padding:0">첫 장 무료로 읽어보기</button>
+          <button class="tlink" type="button" data-preview="buy-agent" style="border:0;background:none;padding:0">첫 장 무료로 읽어 보기</button>
         </div>
         <ul class="facts">
           <li><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg>권당 <b id="minp">9,900원</b>부터</li>
@@ -363,21 +365,21 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
     <div class="in">
       <div class="shead"><div><h2>고르고, 결제하고, 바로 읽기</h2></div></div>
       <div class="steps">
-        <div class="step"><div class="n">1단계</div><b>첫 장 읽고 고르기</b><p>책은 첫 장과 목차를, 합격플랜은 모의고사 1회를 무료로 먼저 보고 골라요.</p></div>
+        <div class="step"><div class="n">1단계</div><b>첫 장 읽고 고르기</b><p>책은 첫 장과 목차를, 합격플랜은 모의고사 1회를 무료로 먼저 풀어 보고 골라요.</p></div>
         <div class="step"><div class="n">2단계</div><b>간편 결제</b><p>카드, 카카오페이, 네이버페이, 토스페이. 회원가입은 필요 없어요.</p></div>
-        <div class="step"><div class="n">3단계</div><b>바로 내려받기</b><p>결제가 끝나면 그 화면에서 바로 받아요. 이 기기의 구매내역에서 언제든 다시 받아요.</p></div>
+        <div class="step"><div class="n">3단계</div><b>바로 내려받기</b><p>결제가 끝나면 그 화면에서 바로 받아요. 이 기기의 구매 내역에서 언제든 다시 받아요.</p></div>
       </div>
     </div>
   </section>
 
   <section style="padding-top:0">
     <div class="in faq">
-      <div><h2>사기 전에 궁금한 것</h2></div>
+      <div><h2>구매 전에 궁금한 것</h2></div>
       <div>
         <details open><summary>어떤 파일로 받나요?</summary><p>EPUB과 PDF 두 가지를 함께 드려요. 휴대폰·리더기는 EPUB, 컴퓨터·인쇄는 PDF가 편해요.</p></details>
         <details><summary>어떤 기기에서 읽을 수 있나요?</summary><p>아이폰·아이패드(도서 앱), 갤럭시(구글 플레이 북), 크레마·리디페이퍼·킨들, PC에서 읽을 수 있어요.</p></details>
         <details><summary>환불되나요?</summary><p>내려받기 전이라면 7일 안에 전액 환불돼요. 내려받은 뒤에는 전자상거래법에 따라 환불이 제한되지만, 파일에 문제가 있으면 교환이나 환불해 드려요.</p></details>
-        <details><summary>파일을 잃어버렸어요.</summary><p>결제한 기기의 <a href="/orders">구매내역</a>이나, 즐겨찾기해 둔 결제 완료 화면 주소에서 다시 받을 수 있어요.</p></details>
+        <details><summary>파일을 잃어버렸어요.</summary><p>결제한 기기의 <a href="/orders">구매 내역</a>이나, 즐겨찾기해 둔 결제 완료 화면 주소에서 다시 받을 수 있어요.</p></details>
       </div>
     </div>
   </section>
@@ -487,15 +489,13 @@ $("#q").addEventListener("input",e=>{q=e.target.value.trim();renderGrid()});
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){$("#all").scrollIntoView({behavior:"smooth"})}});
 $("#q").addEventListener("focus",()=>{if(window.scrollY<$("#all").offsetTop-200&&$("#q").value)$("#all").scrollIntoView()});
 renderChips();renderGrid();syncCart();
+if(location.hash==="#cart"){renderSheet();openLayer("#sheet")}
+window.addEventListener("hashchange",()=>{if(location.hash==="#cart"){renderSheet();openLayer("#sheet")}});
 </script>
 
 
 <script>
-(function(){const pick=["care","ged-high","survey2","ged-us","sonhae","nclex"];
-fetch("/exam/data.json").then(r=>r.json()).then(D=>{const by=Object.fromEntries(D.map(x=>[x.id,x]));
- const m=Math.min(...D.map(x=>x.krw));const xm=document.getElementById("xmin");if(xm)xm.textContent=m.toLocaleString("ko-KR")+"원";
- document.getElementById("xrow").innerHTML=pick.filter(i=>by[i]).map(i=>{const x=by[i];return `<a class="xc" href="/exam/${x.id}"><img src="/exam/img/${x.id}-0.webp" alt="" width="1304" height="976" loading="lazy"><b>${x.name}</b><small>교재 ${x.units}단원 · 모의고사 ${x.mocks}</small><span>${x.krw.toLocaleString("ko-KR")}원</span></a>`}).join("");
-}).catch(()=>{const s=document.querySelector(".xshelf");if(s)s.hidden=true});
+(function(){/* '많이 찾는 시험'은 scripts/build-exam-pages.py가 HTML에 미리 그려 둬요(늦게 뜨며 화면이 밀리지 않게). */
 try{document.getElementById("nbooks2").textContent=BOOKS.length}catch(e){}})();
 </script>
 </body>

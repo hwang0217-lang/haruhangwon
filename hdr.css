@@ -1,0 +1,15 @@
+/* 공통 상단 헤더: 홈(index.html) 헤더와 같은 모양. 모든 페이지가 같은 로고·메뉴 순서(합격플랜 · 전자책 · 구매 내역 · 장바구니)를 써요. */
+header.hh{--hh-bg:#F7F7F4;--hh-ink:#18202B;--hh-muted:#5C6672;--hh-line:#E0E2DD;--hh-card:#FFFFFF;--hh-lamp:#F2B84B;
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--hh-bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--hh-line);color:var(--hh-ink);font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:0;margin:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header.hh{--hh-bg:#0F141C;--hh-ink:#E7EAEF;--hh-muted:#9AA4B0;--hh-line:#283241;--hh-card:#171F2A}}
+:root[data-theme="dark"] header.hh{--hh-bg:#0F141C;--hh-ink:#E7EAEF;--hh-muted:#9AA4B0;--hh-line:#283241;--hh-card:#171F2A}
+header.hh .hh-in{max-width:1120px;margin:0 auto;height:64px;display:flex;align-items:center;gap:20px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));box-sizing:border-box}
+header.hh .hh-logo{font-weight:700;font-size:20px;line-height:1;text-decoration:none;color:var(--hh-ink);white-space:nowrap;font-family:inherit}
+header.hh .hh-logo b{color:var(--hh-lamp);font-weight:700}
+header.hh .hh-nav{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:15px}
+header.hh .hh-nav a{text-decoration:none;color:var(--hh-ink);font-weight:500;margin:0;white-space:nowrap}
+header.hh .hh-nav a[aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--hh-lamp)}
+header.hh .hh-cart{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hh-line);background:var(--hh-card);color:var(--hh-ink);border-radius:999px;padding:8px 14px;font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none}
+header.hh .hh-c{min-width:22px;height:22px;border-radius:11px;background:var(--hh-ink);color:var(--hh-bg);font-size:12px;display:inline-grid;place-items:center;padding:0 6px;font-variant-numeric:tabular-nums}
+@media (max-width:560px){header.hh .hh-in{gap:12px;height:58px}header.hh .hh-nav{gap:12px;font-size:14px}header.hh .hh-cart .t{display:none}header.hh .hh-more{display:none}header.hh .hh-cart{padding:7px 10px}}
+@media (max-width:360px){header.hh .hh-nav{gap:10px;font-size:13px}header.hh .hh-logo{font-size:18px}}

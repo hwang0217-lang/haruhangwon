@@ -164,14 +164,11 @@ footer b{color:var(--ink)}
 @media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.detail-top{grid-template-columns:100px 1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="/ko.css">
+<link rel="stylesheet" href="/hdr.css"><link rel="stylesheet" href="/ko.css">
 <script src="/a.js" defer></script>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="logo" href="/" style="text-decoration:none">하루<span>한권</span></a>
-  <nav><a class="btn" href="/orders" style="text-decoration:none">구매내역</a><button class="btn" id="cartBtn" type="button">장바구니<span class="badge" id="cartCount">0</span></button></nav>
-</div></header>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><button class="hh-cart" id="cartBtn" type="button"><span class="t">장바구니</span><span class="hh-c" id="cartCount">0</span></button></nav></div></header>
 
 <main class="wrap">
   <section class="hero">
@@ -264,7 +261,7 @@ function openDetail(id){
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" id="buyNow">바로 구매</button><button class="btn" type="button" id="addCart">${inCart?"장바구니에 있음":"장바구니 담기"}</button><button class="wish big" type="button" id="wishD" aria-pressed="${WISH.has(id)}">${HEART}<span>찜</span></button></div>
   <div class="toc"><b>이런 내용을 담았어요</b><ol>${b.toc.map(t=>`<li>${t[0]}</li>`).join("")}</ol></div>
   ${ON_SITE?`<a class="btn" href="/b/${b.id}">상세페이지 전체 보기</a>`:""}
-  <p class="note">결제가 끝나면 바로 내려받을 수 있고, 구매내역에서 주문번호로 언제든 다시 받을 수 있습니다.</p>`);
+  <p class="note">결제가 끝나면 바로 내려받을 수 있고, 구매 내역에서 주문번호로 언제든 다시 받을 수 있습니다.</p>`);
   wishD.onclick=()=>{wishD.setAttribute("aria-pressed",WISH.toggle(id));renderChips();renderGrid()};
   addCart.onclick=()=>{if(!cart.includes(id)){cart.push(id);save()}addCart.textContent="장바구니에 있음"};
   buyNow.onclick=()=>{if(!cart.includes(id)){cart.push(id);save()}openCart()};

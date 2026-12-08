@@ -544,7 +544,7 @@ function pageName(p){
   const s=state.stats;if(!s)return p;
   const m=p.match(/^\/b\/(.+)$/);if(m)return "책 · "+(s.titles[m[1]]||allTitles[m[1]]||m[1]);
   const x=p.match(/^\/(exam|trial)\/(.+)$/);if(x)return (x[1]==="exam"?"합격플랜 · ":"체험판 · ")+(allTitles["x-"+x[2]]||x[2]);
-  return ({"/":"홈","/store":"스토어","/exams":"합격플랜 목록","/orders":"구매내역","/checkout":"합격플랜 결제","/pay/success":"결제 완료","/pay/fail":"결제 실패","/terms":"이용약관","/privacy":"개인정보처리방침","/book":"책 상세(옛 주소)"})[p]||p;
+  return ({"/":"홈","/store":"스토어","/exams":"합격플랜 목록","/orders":"구매 내역","/checkout":"합격플랜 결제","/pay/success":"결제 완료","/pay/fail":"결제 실패","/terms":"이용약관","/privacy":"개인정보처리방침","/book":"책 상세(옛 주소)"})[p]||p;
 }
 function barList(obj,{limit=8,label=x=>x,unit="",empty="아직 기록이 없어요"}={}){
   const ks=Object.keys(obj||{}).filter(k=>obj[k]>0).sort((a,b)=>obj[b]-obj[a]);

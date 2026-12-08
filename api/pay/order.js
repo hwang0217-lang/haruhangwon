@@ -10,6 +10,6 @@ export async function GET(request) {
   }
   const orderId = q.get("order");
   const o = await paidOrder(orderId);
-  if (o.error) return json(o.status, { message: o.status === 404 ? "주문번호로 찾지 못했어요. 결제한 기기의 구매내역이나 결제 완료 화면의 링크로 받아 주세요." : o.error });
+  if (o.error) return json(o.status, { message: o.status === 404 ? "주문번호로 찾지 못했어요. 결제한 기기의 구매 내역이나 결제 완료 화면의 링크로 받아 주세요." : o.error });
   return json(200, { orderId, amount: o.payment.totalAmount, approvedAt: o.payment.approvedAt, books: o.items.filter(id => byId.has(id)).map(id => publicBook(byId.get(id))) });
 }
