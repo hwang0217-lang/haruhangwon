@@ -39,7 +39,7 @@ for (const [f, u] of [["index.html", "/"], ["store.html", "/store"]]) {
 const EXAMS = JSON.parse(fs.readFileSync(path.join(R, "exam/data.json"), "utf8"));
 const urls = ["/", "/store", "/exams", ...EXAMS.map(x => `/exam/${x.id}`), ...BOOKS.map(b => `/b/${b.id}`), "/terms", "/privacy"];
 fs.writeFileSync(path.join(R, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-fs.writeFileSync(path.join(R, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /factory\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(R, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /factory\nDisallow: /admin\nDisallow: /api/\nDisallow: /app/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 // 4) 공유 미리보기 이미지 1200x630 (Playwright 필요)
 (async () => {
@@ -54,8 +54,8 @@ fs.writeFileSync(path.join(R, "robots.txt"), `User-agent: *\nAllow: /\nDisallow:
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: path.join(R, "og", `${b.id}.png`) });
   }
-  const picks = ["job-pass", "ai-work", "salary-up"].map(id => BOOKS.find(b => b.id === id));
-  await page.setContent(shell("#141C2B", "#F7F3EA", `<div><h1 style="font-size:52px;word-break:keep-all">하루 저녁에 읽고<br>다음 날 써먹는 전자책</h1><p>취업·커리어 실전서 ${BOOKS.length}권 · 시험 합격플랜 20종<br>${won(Math.min(...BOOKS.map(b=>b.price)))}부터, 결제 즉시 EPUB·PDF</p><div class="m"><span style="background:#F2B84B;color:#141C2B">haruhangwon.kr</span></div></div><div style="display:flex;gap:-40px;margin-left:auto">${picks.map((b, i) => `<div class="c" style="width:200px;height:320px;margin-left:${i ? -60 : 0}px;transform:rotate(${(i - 1) * 5}deg)">${coverSVG(b)}</div>`).join("")}</div>`), { waitUntil: "networkidle" });
+  const picks = ["buy-agent", "us-surge", "job-pass"].map(id => BOOKS.find(b => b.id === id));
+  await page.setContent(shell("#141C2B", "#F7F3EA", `<div><h1 style="font-size:52px;word-break:keep-all">하루 저녁에 읽고<br>다음 날 써먹는 전자책</h1><p>부업·재테크·주식·취업 실전서 ${BOOKS.length}권 · 시험 합격플랜 20종<br>${won(Math.min(...BOOKS.map(b=>b.price)))}부터, 결제 즉시 EPUB·PDF</p><div class="m"><span style="background:#F2B84B;color:#141C2B">haruhangwon.kr</span></div></div><div style="display:flex;gap:-40px;margin-left:auto">${picks.map((b, i) => `<div class="c" style="width:200px;height:320px;margin-left:${i ? -60 : 0}px;transform:rotate(${(i - 1) * 5}deg)">${coverSVG(b)}</div>`).join("")}</div>`), { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path.join(R, "og", "home.png") });
   await browser.close();
