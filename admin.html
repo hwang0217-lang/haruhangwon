@@ -287,7 +287,9 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
       <div class="grid three" style="margin-top:16px">
         <div class="card"><div class="hd"><h2>구매까지 가는 길</h2><small>같은 사람은 한 번만 셈</small></div><div class="funnel" id="funnel"></div></div>
         <div class="card"><div class="hd"><h2>기기 · 방문자</h2></div><div id="devices"></div></div>
+        <div class="card"><div class="hd"><h2>합격플랜 체험판</h2><small>체험 → 구매</small></div><div id="trialFun"></div></div>
       </div>
+      <div class="card" style="margin-top:16px"><div class="hd"><h2>시험 알림 신청</h2><small>체험판에서 선택 동의한 이메일 · 1년 뒤 자동 삭제</small><button class="btn sm" id="leadLoad">불러오기</button></div><div id="leads"><div class="empty">불러오기를 누르면 보여요</div></div></div>
     </section>
 
     <!-- 유입 -->
@@ -417,6 +419,20 @@ function setRange(){
   $("#rangeText").textContent=(state.from===state.to?d(state.from):`${d(state.from)} ~ ${d(state.to)} (${n}일)`)+` · 이전 ${n}일과 비교`;
 }
 
+// 시험 알림 신청 목록
+async function loadLeads(){
+  const box=$("#leads");box.innerHTML=`<div class="empty">불러오는 중…</div>`;
+  try{const {leads}=await api("leads");
+    box.innerHTML=leads.length?`<div class="tbl"><table><thead><tr><th>이메일</th><th>시험</th><th>신청일</th><th></th></tr></thead><tbody>${leads.map(l=>`<tr><td>${esc(l.e)}</td><td>${esc((allTitles&&allTitles["x-"+l.x])||l.x)}</td><td class="num">${esc((l.at||"").slice(0,10))}</td><td><button class="btn sm" data-ld="${esc(l.e)}" data-lx="${esc(l.x)}">삭제</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">아직 신청이 없어요</div>`;
+  }catch(e){if(e.message!=="login")box.innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+}
+document.addEventListener("click",async e=>{
+  if(e.target.id==="leadLoad")return loadLeads();
+  const b=e.target.closest&&e.target.closest("[data-ld]");if(!b)return;
+  if(!window.confirm(`${b.dataset.ld} 신청을 삭제할까요?`))return;
+  try{await api("leaddel",{body:{e:b.dataset.ld,x:b.dataset.lx}});toast("삭제했어요");loadLeads()}catch(err){if(err.message!=="login")toast(err.message)}
+});
+
 // API
 async function api(a,opt={}){
   const qs=new URLSearchParams({a,...(opt.q||{})});
@@ -518,6 +534,9 @@ function renderStats(){
   $("#funnel").innerHTML=steps.map(([l,v],i)=>{
     const prev=i?steps[i-1][1]:0;
     return `<div class="fstep"><span>${l}</span><div class="track" title="${l} ${fmt(v)}명"><div class="fill" style="width:${pct(v,f.visit||1)}%"></div></div><span class="r num">${fmt(v)}명<small>${i?`이전 단계의 ${pctTxt(pct(v,prev))}`:"기준"}</small></span></div>`}).join("");
+  // 체험판
+  const tr=[["체험판 열기",t.trial],["모의고사 끝냄",t.tdone],["구매 버튼 누름",t.tbuy],["알림 신청",t.lead]];
+  $("#trialFun").innerHTML=tr.map(([l,v])=>`<div class="kv"><span>${l}</span><b class="num">${fmt(v||0)}회</b></div>`).join("")+`<div class="kv" style="margin-top:10px"><span>체험판 → 구매 버튼</span><b class="num">${pctTxt(pct(t.tbuy||0,t.trial||0))}</b></div>`;
   // 기기
   const dev=s.tops.dev,dt=Object.values(dev).reduce((a,b)=>a+b,0);
   const order=["모바일","데스크톱","태블릿"];

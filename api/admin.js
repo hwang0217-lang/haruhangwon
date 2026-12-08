@@ -3,6 +3,7 @@
 import { login, logout, guard, json } from "../lib/admin.js";
 import { pipe, kvReady, hobj, kst, TTL } from "../lib/kv.js";
 import { catalog, toss, testMode } from "../lib/pay.js";
+import { listLeads, deleteLead } from "../lib/lead.js";
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const addDays = (s, n) => new Date(Date.parse(s + "T00:00:00Z") + n * 86400e3).toISOString().slice(0, 10);
@@ -44,7 +45,7 @@ async function stats(q) {
   const live = Number(R[i++]) || 0;
   const tot = sumObj(daily.map(x => x.c)), ptot = sumObj(prevDaily.map(x => x.c));
   const pack = (t, uv) => ({ uv, pv: t.pv || 0, sess: t.sess || 0, newv: t.newv || 0, cart: t["ev:cart"] || 0, checkout: t["ev:checkout"] || 0,
-    trial: t["ev:trial"] || 0, orders: t.orders || 0, rev: t.rev || 0, torders: t["t:orders"] || 0, trev: t["t:rev"] || 0, refund: t.refund || 0 });
+    trial: t["ev:trial"] || 0, tdone: t["ev:tdone"] || 0, tbuy: t["ev:tbuy"] || 0, lead: t["ev:lead"] || 0, orders: t.orders || 0, rev: t.rev || 0, torders: t["t:orders"] || 0, trev: t["t:rev"] || 0, refund: t.refund || 0 });
   const merged = {};
   for (const t of TOP) merged[t] = sumObj(tops[t]);
   const { byId } = catalog();
@@ -136,6 +137,8 @@ async function handle(request) {
     }
     if (a === "orders") return await orders(q);
     if (a === "refund" && request.method === "POST") return await refund(request);
+    if (a === "leads") return json(200, { leads: kvReady() ? await listLeads() : [] });
+    if (a === "leaddel" && request.method === "POST") { const b = await request.json().catch(() => ({})); if (!b.e || !b.x) return json(400, { message: "빠진 값이 있어요." }); await deleteLead(b.e, b.x); return json(200, { ok: true }); }
     if (a === "me") return json(200, { ok: true, kv: kvReady(), test: testMode() });
   } catch (e) { console.error("admin", e); return json(500, { message: "잠시 문제가 생겼어요. 다시 시도해 주세요." }); }
   return json(404, { message: "없는 요청이에요." });
