@@ -107,7 +107,7 @@ def how(x):
 <li>같은 기기의 같은 브라우저로 열어야 이어져요. 컴퓨터와 폰 기록은 따로예요.</li>
 <li>시크릿 창이나 인터넷 기록·쿠키 삭제를 하면 기록이 지워져요.</li>
 <li>여는 방법이 잘못되면 화면 위에 노란색·빨간색 안내가 번호로 떠요. 그대로 따라 하면 돼요.</li></ol>
-<p>사기 전에 무료 체험판을 내려받아, 공부할 기기에서 잘 열리는지 먼저 확인해 보세요.</p></div>
+<p>구매 전에 무료 체험판을 내려받아, 공부할 기기에서 잘 열리는지 먼저 확인해 보세요.</p></div>
 </section>'''
 
 CSS = open(os.path.join(ROOT, 'scripts/exam-page.css'), encoding='utf-8').read()
@@ -127,12 +127,12 @@ def value(x):
     else:
         cmp = f'''<div class="cmp free"><p class="save">공식 자료는 무료지만, 설명이 어렵거나 문제만 있는 경우가 많아요.</p>
 <p>합격플랜은 <b>쉬운 한국어 해설 교재</b>와 <b>실전 모의고사, 자동 채점, 약점 분석</b>을 파일 하나에 묶었어요. 학원이나 과외를 따로 찾지 않아도 혼자 끝까지 준비할 수 있어요.</p></div>'''
-    inc = [('교재', f'{x["units"]}단원', '쉬운 설명 + 단원 문제'), ('모의고사', x['mocks'], f'총 {x["qn"]}문항, 회차끼리 안 겹쳐요'),
+    inc = [('교재', f'{x["units"]}단원', '쉬운 설명 + 단원 문제'), ('모의고사', x['mocks'], f'총 {x["mq"]:,}문항, ' + ('공개 문항을 섞어서 출제' if x['id'] == 'us-citizen' else '회차끼리 안 겹쳐요')),
            ('타이머', '실제 시험 시간' if x['id'] != 'us-citizen' else '인터뷰 방식', '실전처럼 풀어요' if x['id'] != 'us-citizen' else '한 문제씩 질문처럼'),
            ('채점', '바로 채점', '실제 합격선 + 약점 단원 안내')]
     tiles = ''.join(f'<li><span>{a}</span><b>{b}</b><small>{c}</small></li>' for a, b, c in inc)
     return f'''<section class="value" aria-labelledby="vh">
-<h2 id="vh">학원 안 가도 됩니다.</h2>
+<h2 id="vh">비싼 학원·인강 대신, 집에서 끝내는 합격 플랜</h2>
 <p class="vsub">교재부터 모의고사 10회까지 다 들어 있어요.</p>
 <div class="vgrid">{cmp}<ul class="inc">{tiles}</ul></div>
 <div class="vcta"><a class="btn lamp" href="/trial/{x["id"]}.html" target="_blank" rel="noopener">무료 체험판 바로 풀어 보기</a><a class="btn ghostd" href="#buy">가격 보기</a></div>
@@ -150,8 +150,8 @@ def page(x):
 <meta property="og:image" content="https://www.haruhangwon.kr/exam/img/{x["pics"][0][0]}"><meta property="og:url" content="https://www.haruhangwon.kr/exam/{x["id"]}">
 <link rel="canonical" href="https://www.haruhangwon.kr/exam/{x["id"]}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<style>{CSS}</style><link rel="stylesheet" href="/ko.css"><script src="/a.js" defer></script></head><body>
-<header><div class="in"><a class="logo" href="/">하루<b>한권</b></a><nav><a href="/">전자책</a><a href="/exams">합격플랜</a></nav></div></header>
+<style>{CSS}</style><link rel="stylesheet" href="/hdr.css"><link rel="stylesheet" href="/ko.css"><script src="/a.js" defer></script><script src="/hdr.js" defer></script></head><body>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
 <main class="in">
 <p class="crumb"><a href="/exams">합격플랜</a> › {E(x["name"])}</p>
 {value(x)}
@@ -162,9 +162,28 @@ def page(x):
 <p class="small">체험판: 모의고사 1회 + 교재 첫 단원 · <a href="#open">기기별 여는 방법</a> · <a href="#how">어떻게 작동하나요?</a></p></div></div>
 {how(x)}
 <div class="desc">{secs}{ref}</div>
-<p class="note">모든 문제와 교재는 시험 범위와 형식에 맞춰 새로 만든 연습 자료이며, 시험 주관 기관과 관계가 없습니다.{" GED®는 American Council on Education의 등록 상표이며 이 상품과 관계가 없습니다." if x["id"]=="ged-us" else ""}</p>
+<p class="note">모든 문제와 교재는 시험 범위와 형식에 맞춰 새로 만든 연습 자료이며, 시험 주관 기관과 관계가 없어요.{" GED®는 American Council on Education의 등록 상표이며 이 상품과 관계가 없어요." if x["id"]=="ged-us" else ""}</p>
 </main></body></html>'''
 
 for x in D:
     open(os.path.join(ROOT, f'exam/{x["id"]}.html'), 'w', encoding='utf-8').write(page(x))
+# exams.html 목록(EXAMS)과 홈(index.html) '많이 찾는 시험' 미리 그리기도 같은 데이터로 갱신
+G = {'care':'국내 자격증','survey2':'국내 자격증','sonhae':'국내 자격증','kor-teach':'국내 자격증','haengjeong':'국내 자격증','youth3':'국내 자격증','tour':'국내 자격증','nongpum':'국내 자격증','bose':'국내 자격증','kita':'국내 자격증',
+     'ged-high':'검정고시','ged-mid':'검정고시','ged-elem':'검정고시'}
+EX = [{"id": x['id'], "name": x['name'], "sub": x['sub'], "krw": x['krw'], "usd": x['usd'], "buy": x['buy'], "g": G.get(x['id'], '해외·이민')} for x in D]
+fp = os.path.join(ROOT, 'exams.html'); h = open(fp, encoding='utf-8').read()
+h = re.sub(r'const EXAMS=\[.*?\];', lambda m: 'const EXAMS=' + json.dumps(EX, ensure_ascii=False) + ';', h, count=1, flags=re.S)
+open(fp, 'w', encoding='utf-8').write(h)
+PICK = ["care", "ged-high", "survey2", "ged-us", "sonhae", "nclex"]
+by = {x['id']: x for x in D}
+def xc(x, i):
+    pr = 'fetchpriority="high"' if i < 3 else 'loading="lazy"'
+    return (f'<a class="xc" href="/exam/{x["id"]}"><img src="/exam/img/{x["id"]}-0s.webp" srcset="/exam/img/{x["id"]}-0s.webp 652w, /exam/img/{x["id"]}-0.webp 1304w" '
+            f'sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" {pr} decoding="async"><b>{E(x["name"])}</b>'
+            f'<small>교재 {x["units"]}단원 · 모의고사 {E(x["mocks"])}</small><span>{x["krw"]:,}원</span></a>')
+fp = os.path.join(ROOT, 'index.html'); h = open(fp, encoding='utf-8').read()
+h = re.sub(r'<div class="xrow" id="xrow">.*?</div>\n', lambda m: '<div class="xrow" id="xrow">' + ''.join(xc(by[i], n) for n, i in enumerate(PICK)) + '</div>\n', h, count=1, flags=re.S)
+mn = min(x['krw'] for x in D)
+h = re.sub(r'<b id="xmin">[^<]*</b>', f'<b id="xmin">{mn:,}원</b>', h, count=1)
+open(fp, 'w', encoding='utf-8').write(h)
 print(len(D), 'pages')

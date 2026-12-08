@@ -1,4 +1,4 @@
-/* 결제 완료·구매내역 공통: 책 목록과 내려받기 버튼, 이 기기에 주문 기억 */
+/* 결제 완료·구매 내역 공통: 책 목록과 내려받기 버튼, 이 기기에 주문 기억 */
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fileUrl=(o,id,f)=>`/api/pay/file?${o.ticket?"t="+encodeURIComponent(o.ticket):"order="+encodeURIComponent(o.orderId)}&id=${encodeURIComponent(id)}&f=${f}`;
