@@ -25,6 +25,9 @@
     },
     "api/app.js": {
       "includeFiles": "{books.js,exam/data.json,paid/app/**}"
+    },
+    "api/review.js": {
+      "includeFiles": "{books.js,exam/data.json}"
     }
   },
   "headers": [

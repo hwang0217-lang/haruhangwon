@@ -290,6 +290,7 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
         <div class="card"><div class="hd"><h2>합격플랜 체험판</h2><small>체험 → 구매</small></div><div id="trialFun"></div></div>
       </div>
       <div class="card" style="margin-top:16px"><div class="hd"><h2>시험 알림 신청</h2><small>체험판에서 선택 동의한 이메일 · 1년 뒤 자동 삭제</small><button class="btn sm" id="leadLoad">불러오기</button></div><div id="leads"><div class="empty">불러오기를 누르면 보여요</div></div></div>
+      <div class="card" style="margin-top:16px"><div class="hd"><h2>구매 확인 후기</h2><small>구매자가 쓴 후기 · 숨김은 욕설·개인정보·광고 글만 (나쁜 평가라고 숨기면 안 돼요)</small><button class="btn sm" id="rvLoad">불러오기</button></div><div id="rvs"><div class="empty">불러오기를 누르면 보여요</div></div></div>
     </section>
 
     <!-- 유입 -->
@@ -431,6 +432,19 @@ document.addEventListener("click",async e=>{
   const b=e.target.closest&&e.target.closest("[data-ld]");if(!b)return;
   if(!window.confirm(`${b.dataset.ld} 신청을 삭제할까요?`))return;
   try{await api("leaddel",{body:{e:b.dataset.ld,x:b.dataset.lx}});toast("삭제했어요");loadLeads()}catch(err){if(err.message!=="login")toast(err.message)}
+});
+
+// 구매 확인 후기
+async function loadRvs(){
+  const box=$("#rvs");box.innerHTML=`<div class="empty">불러오는 중…</div>`;
+  try{const {reviews}=await api("reviews");
+    box.innerHTML=reviews.length?`<div class="tbl"><table><thead><tr><th>상품</th><th>별점</th><th>후기</th><th>닉네임</th><th>작성일</th><th></th></tr></thead><tbody>${reviews.map(r=>`<tr${r.h?' style="opacity:.5"':""}><td>${esc((allTitles&&allTitles[r.id])||r.id)}</td><td class="num">${"★".repeat(r.s)}</td><td>${esc(r.t)}</td><td>${esc(r.n||"")}</td><td class="num">${esc((r.d||"").slice(0,10))}</td><td><button class="btn sm" data-rvid="${esc(r.id)}" data-rvo="${esc(r.o)}" data-rvh="${r.h?0:1}">${r.h?"다시 보이기":"숨기기"}</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">아직 후기가 없어요</div>`;
+  }catch(e){if(e.message!=="login")box.innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+}
+document.addEventListener("click",async e=>{
+  if(e.target.id==="rvLoad")return loadRvs();
+  const b=e.target.closest&&e.target.closest("[data-rvid]");if(!b)return;
+  try{await api("rvhide",{body:{id:b.dataset.rvid,o:b.dataset.rvo,h:b.dataset.rvh==="1"}});toast("바꿨어요");loadRvs()}catch(err){if(err.message!=="login")toast(err.message)}
 });
 
 // API
