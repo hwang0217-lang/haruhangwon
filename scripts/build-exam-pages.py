@@ -175,7 +175,7 @@ def page(x):
 <meta property="og:image" content="https://www.haruhangwon.kr/exam/img/{x["pics"][0][0]}"><meta property="og:url" content="https://www.haruhangwon.kr/exam/{x["id"]}">
 <link rel="canonical" href="https://www.haruhangwon.kr/exam/{x["id"]}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<style>{CSS}</style><link rel="stylesheet" href="/hdr.css"><link rel="stylesheet" href="/ko.css"><script src="/a.js" defer></script><script src="/hdr.js" defer></script></head><body>
+<style>{CSS}</style><link rel="stylesheet" href="/hdr.css"><link rel="stylesheet" href="/ko.css"><script src="/a.js" defer></script><script src="/hdr.js" defer></script><script src="/reviews.js" defer></script></head><body>
 <header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
 <main class="in">
 <p class="crumb"><a href="/exams">합격플랜</a> › {E(x["name"])}</p>
@@ -186,6 +186,7 @@ def page(x):
 <div class="acts">{buy}<a class="btn" href="/trial/{x["id"]}.html" target="_blank" rel="noopener">체험판 바로 풀어 보기</a><a class="btn" href="/trial/{x["id"]}.html" download="{x["name"].replace(" ","")}_무료체험판.html">체험판 파일 받기</a></div>
 <p class="small">체험판: 모의고사 1회 + 교재 첫 단원 · <a href="#open">기기별 여는 방법</a> · <a href="#how">어떻게 작동하나요?</a></p></div></div>
 {how(x)}
+<section class="rvx" data-rv="x-{x["id"]}" hidden></section>
 <div class="desc">{secs}{ref}</div>
 <p class="note">모든 문제와 교재는 시험 범위와 형식에 맞춰 새로 만든 연습 자료이며, 시험 주관 기관과 관계가 없어요.{" GED®는 American Council on Education의 등록 상표이며 이 상품과 관계가 없어요." if x["id"]=="ged-us" else ""}</p>
 </main></body></html>'''

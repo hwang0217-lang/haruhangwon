@@ -45,3 +45,8 @@ main .wrap>*,.card>*{min-width:0}form input[type=email],form input[type=text]{wi
 .again{display:flex;gap:8px;flex-wrap:wrap}.again .btn{flex:1 1 160px}
 .empty{text-align:center;color:var(--muted);padding:24px 16px}.empty b{display:block;color:var(--ink);margin-bottom:4px}
 .dl .btn.primary{padding:11px 18px}
+.rvf{display:grid;gap:8px;margin:4px 0 12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.rvf textarea,.rvf input[name=nick]{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;width:100%;box-sizing:border-box;background:#fff;color:var(--ink)}
+.rvs{display:flex;gap:2px}.rvs label{cursor:pointer;font-size:28px;line-height:1;color:var(--line)}.rvs label.on{color:#e0a100}
+.rvs input{position:absolute;opacity:0;width:1px;height:1px}.rvs label:focus-within{outline:2px solid var(--accent);border-radius:4px}
+.rvf .btn.primary{justify-self:start}

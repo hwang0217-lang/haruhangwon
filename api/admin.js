@@ -4,6 +4,7 @@ import { login, logout, guard, json } from "../lib/admin.js";
 import { pipe, kvReady, hobj, kst, TTL } from "../lib/kv.js";
 import { catalog, toss, testMode } from "../lib/pay.js";
 import { listLeads, deleteLead } from "../lib/lead.js";
+import { allReviews, setHidden } from "../lib/review.js";
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const addDays = (s, n) => new Date(Date.parse(s + "T00:00:00Z") + n * 86400e3).toISOString().slice(0, 10);
@@ -139,6 +140,8 @@ async function handle(request) {
     if (a === "refund" && request.method === "POST") return await refund(request);
     if (a === "leads") return json(200, { leads: kvReady() ? await listLeads() : [] });
     if (a === "leaddel" && request.method === "POST") { const b = await request.json().catch(() => ({})); if (!b.e || !b.x) return json(400, { message: "빠진 값이 있어요." }); await deleteLead(b.e, b.x); return json(200, { ok: true }); }
+    if (a === "reviews") return json(200, { reviews: kvReady() ? await allReviews() : [] });
+    if (a === "rvhide" && request.method === "POST") { const b = await request.json().catch(() => ({})); if (!b.id || !b.o) return json(400, { message: "빠진 값이 있어요." }); return json(200, { ok: await setHidden(String(b.id), String(b.o), !!b.h) }); }
     if (a === "me") return json(200, { ok: true, kv: kvReady(), test: testMode() });
   } catch (e) { console.error("admin", e); return json(500, { message: "잠시 문제가 생겼어요. 다시 시도해 주세요." }); }
   return json(404, { message: "없는 요청이에요." });
