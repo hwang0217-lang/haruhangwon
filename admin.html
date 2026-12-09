@@ -563,7 +563,11 @@ function renderStats(){
   const srcKeys=Object.keys(src).sort((a,b)=>src[b]-src[a]);
   const totalSess=srcKeys.reduce((a,k)=>a+src[k],0);
   $("#srcTable").innerHTML=srcKeys.length?`<div class="tbl"><table><thead><tr><th>경로</th><th>방문</th><th>비중</th><th>주문</th><th>매출</th></tr></thead><tbody>${srcKeys.map(k=>`<tr><td>${esc(k)}</td><td class="num">${fmt(src[k])}</td><td class="num">${pctTxt(pct(src[k],totalSess))}</td><td class="num">${fmt(osrc[k]||0)}</td><td class="num">${won(rsrc[k]||0)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">아직 기록이 없어요</div>`;
-  $("#cmp").innerHTML=barList(s.tops.cmp,{unit:"회",empty:"추적 링크로 들어온 방문이 아직 없어요. '링크 만들기'로 크몽·인스타용 링크를 만들어 보세요."});
+  { // 캠페인별 방문·주문·매출 (주문은 30일 안에 그 캠페인 링크로 들어왔던 사람)
+    const cm=s.tops.cmp||{},oc=s.tops.ocmp||{},rc=s.tops.rcmp||{};
+    const ks=[...new Set([...Object.keys(cm),...Object.keys(oc)])].sort((a,b)=>(rc[b]||0)-(rc[a]||0)||(cm[b]||0)-(cm[a]||0)).slice(0,15);
+    $("#cmp").innerHTML=ks.length?`<div class="tbl"><table><thead><tr><th>캠페인</th><th>방문</th><th>주문</th><th>매출</th></tr></thead><tbody>${ks.map(k=>`<tr><td>${esc(k)}</td><td class="num">${fmt(cm[k]||0)}</td><td class="num">${fmt(oc[k]||0)}</td><td class="num">${won(rc[k]||0)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">추적 링크로 들어온 방문이 아직 없어요. '링크 만들기'로 크몽·인스타용 링크를 만들어 보세요.</div>`;
+  }
   $("#land").innerHTML=barList(s.tops.land,{label:pageName,unit:"회"});
   $("#reg").innerHTML=barList(s.tops.reg,{unit:"회"});
   $("#os").innerHTML=barList(s.tops.os,{unit:"회"});

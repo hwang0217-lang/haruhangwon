@@ -18,7 +18,7 @@ function range(q) {
   return { from, to: days[days.length - 1], days };
 }
 const sumObj = (objs) => { const o = {}; for (const x of objs) for (const k in x) o[k] = (o[k] || 0) + x[k]; return o; };
-const TOP = ["page", "land", "src", "cmp", "dev", "os", "reg", "book", "cart", "buy", "rsrc", "osrc", "hr"];
+const TOP = ["page", "land", "src", "cmp", "dev", "os", "reg", "book", "cart", "buy", "rsrc", "osrc", "rcmp", "ocmp", "hr"];
 
 async function stats(q) {
   const { from, to, days } = range(q);
