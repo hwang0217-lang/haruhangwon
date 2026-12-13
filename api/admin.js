@@ -4,6 +4,8 @@ import { login, logout, guard, json } from "../lib/admin.js";
 import { pipe, kvReady, hobj, kst, TTL } from "../lib/kv.js";
 import { catalog, toss, testMode } from "../lib/pay.js";
 import { listLeads, deleteLead } from "../lib/lead.js";
+import { naverDay } from "../lib/naver-ad.js";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { allReviews, setHidden } from "../lib/review.js";
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -126,8 +128,37 @@ async function refund(request) {
   return json(200, { ok: true, status: r.data.status, refunded: amt });
 }
 
+// 아침 보고용 요약 (로그인 대신 REPORT_KEY로 읽기 전용): GET ?a=report&key=...&day=YYYY-MM-DD(기본 어제)
+function reportKeyOk(given) {
+  const want = process.env.REPORT_KEY || "";
+  if (want.length < 20) return false;
+  const h = s => createHash("sha256").update(String(s || "")).digest();
+  return timingSafeEqual(h(given), h(want));
+}
+async function report(q) {
+  const day = DAY_RE.test(q.get("day") || "") ? q.get("day") : addDays(kst().day, -1);
+  const P = o => new URLSearchParams(o);
+  const out = { day, generatedAt: new Date().toISOString(), test: testMode() };
+  const [one, week, ord, naver] = await Promise.all([
+    kvReady() ? stats(P({ from: day, to: day })).then(r => r.json()) : null,
+    kvReady() ? stats(P({ from: addDays(day, -6), to: day })).then(r => r.json()) : null,
+    orders(P({ from: day, to: day })).then(r => r.json()).catch(e => ({ error: String(e) })),
+    naverDay(day),
+  ]);
+  if (one) out.site = { day: one.totals, campaigns: { visits: one.tops.cmp, orders: one.tops.ocmp, revenue: one.tops.rcmp }, sources: one.tops.src, books: one.tops.book, titles: one.titles };
+  if (week) out.site7 = { from: week.from, to: week.to, totals: week.totals, prev7: week.prev, daily: week.daily };
+  out.orders = ord.error ? ord : { summary: ord.summary, tossOk: ord.tossOk, tossMsg: ord.tossMsg,
+    list: (ord.list || []).map(r => ({ at: r.at, amount: r.amount, titles: r.titles, source: r.source, status: r.status, refunded: r.refunded, test: r.test })) };
+  out.naver = naver;
+  return json(200, out);
+}
+
 async function handle(request) {
   const q = new URL(request.url).searchParams, a = q.get("a");
+  if (request.method === "GET" && a === "report") {
+    if (!reportKeyOk(q.get("key"))) return json(401, { message: "보고 키가 맞지 않아요." });
+    try { return await report(q); } catch (e) { console.error("report", e); return json(500, { message: String(e.message || e) }); }
+  }
   if (request.method === "POST" && a === "login") return login(request);
   if (request.method === "POST" && a === "logout") return logout();
   const no = guard(request); if (no) return no;
