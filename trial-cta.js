@@ -17,6 +17,7 @@
       ".hrCta .hrRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.hrCta a.hrLink{font-weight:700}" +
       ".hrLead{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(127,127,127,.4)}.hrLead input[type=email]{flex:1 1 200px;min-width:0;padding:9px 10px;border:1px solid #999;border-radius:8px;font:inherit}" +
       ".hrLead button{padding:9px 14px;border-radius:8px;border:0;background:#16202A;color:#fff;font:inherit;font-weight:700;cursor:pointer}.hrLead label.hrAgree{display:flex;gap:6px;align-items:flex-start;font-size:.85rem;margin-top:8px;line-height:1.5}.hrLead .hrMsg{font-size:.9rem;margin-top:6px;font-weight:700}" +
+      ".hrRes .hrInc{margin:10px 0;padding-left:20px}.hrRes .hrInc li{margin:4px 0}.hrCta a.hrBig{display:block;text-align:center;font-size:1.05rem;padding:14px 16px;margin:12px 0 4px}.hrRes .hrNote{opacity:.75;margin:4px 0 0;font-size:.85rem}.hrMore{margin-top:12px}.hrMore summary{cursor:pointer;font-size:.9rem;opacity:.8}" +
       "#hrDlg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}#hrDlg .hrCta{background:var(--paper,#fff);color:inherit;max-width:560px;width:calc(100% - 24px);margin:0 0 90px}";
     document.head.appendChild(css);
 
@@ -43,6 +44,27 @@
       return '<section class="hrCta"><h2>' + title + "</h2><p>" + body + '</p><div class="hrRow"><a class="hrBuy" href="' + buyUrl + '">정식판 구매하기' + (price ? " · " + won(price) : "") + '</a><a class="hrLink" href="' + pageUrl + '">무엇이 들어 있나 보기</a></div>' + leadForm() + "</section>";
     }
 
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    /* 채점 화면: 내 점수·약한 단원을 읽어 맞춤 안내 + 큰 구매 버튼 (가격은 그대로) */
+    function resultCta(app) {
+      var big = app.querySelector(".score .big"), vd = app.querySelector(".score .verdict");
+      var scoreT = big ? big.textContent.trim() : "", pass = !!(vd && vd.classList.contains("pass"));
+      var weak = [].map.call(app.querySelectorAll(".tips li > b"), function (b) { return b.textContent.trim(); }).filter(Boolean).slice(0, 3);
+      var n = parseInt(mocks, 10), left = n > 1 ? (n - 1) + "회" : mocks;
+      var head = pass ? "합격선을 넘었어요" + (scoreT ? " (" + esc(scoreT) + ")" : "") : "아직 합격선 아래예요" + (scoreT ? " (" + esc(scoreT) + ")" : "");
+      var lines = [];
+      if (weak.length) lines.push("약한 단원: <b>" + weak.map(esc).join(", ") + "</b>");
+      lines.push(pass
+        ? "한 번 통과는 운일 수도 있어요. 남은 모의고사 " + left + "로 매번 합격선을 넘는지 확인하세요."
+        : (weak.length ? "정식판 교재에서 이 단원부터 다시 공부하고, " : "정식판 교재로 약한 단원을 다시 공부하고, ") + "남은 모의고사 " + left + "로 합격선까지 올려요.");
+      return '<section class="hrCta hrRes"><h2>' + head + "</h2><p>" + lines.join("</p><p>") + "</p>" +
+        '<ul class="hrInc"><li>모의고사 ' + esc(mocks) + " (체험판과 안 겹치는 " + esc(left) + " 더)</li><li>교재 전체 + 단원 문제</li><li>회차마다 자동 채점과 약한 단원 안내</li></ul>" +
+        '<a class="hrBuy hrBig" href="' + buyUrl + '">정식판으로 이어서 공부하기' + (price ? " · " + won(price) : "") + "</a>" +
+        '<p class="small hrNote">결제하면 바로 받아요. 받기 전이면 7일 안에 전액 환불돼요.</p>' +
+        '<div class="hrRow"><a class="hrLink" href="' + pageUrl + '">무엇이 들어 있나 보기</a></div>' +
+        '<details class="hrMore"><summary>지금 말고 나중에 — 시험 일정 알림 받기</summary>' + leadForm() + "</details></section>";
+    }
+
     var bar = document.createElement("div");
     bar.id = "hrBar";
     bar.innerHTML = "<span>정식판: 모의고사 " + mocks + " + 교재 전체" + (price ? " · " + won(price) : "") + '</span><a href="' + buyUrl + '">구매하기</a><button type="button" class="hrGhost">시험 알림 받기</button>';
@@ -63,9 +85,7 @@
       var isResult = !/Unit Check/.test(ebt) && (!!app.querySelector(".score") && !!eb || /\d+회 결과/.test(ebt));
       var isLock = [].some.call(app.querySelectorAll("h1,h2"), function (h) { return /정식판에서 열려요/.test(h.textContent); });
       if (!isResult && !isLock) return;
-      var html = isResult
-        ? cta("체험판 모의고사 1회를 끝냈어요", "위 결과에서 약한 단원을 확인했다면, 정식판에서 그 단원 교재와 단원 문제, 남은 모의고사로 이어서 공부할 수 있어요. 정식판에는 모의고사 " + mocks + "와 교재 전체가 들어 있어요.")
-        : cta("정식판에서 이어서 공부해요", "정식판에는 모의고사 " + mocks + "와 교재 전체가 들어 있어요.");
+      var html = isResult ? resultCta(app) : cta("정식판에서 이어서 공부해요", "정식판에는 모의고사 " + mocks + "와 교재 전체가 들어 있어요.");
       var wrap = document.createElement("div"); wrap.innerHTML = html;
       wrap.style.cssText = "max-width:760px;margin:0 auto;padding:0 16px";
       var main = app.querySelector("main.wrap"), first = main && main.querySelector("section.panel, .actions"), hero = app.querySelector(".hero");
