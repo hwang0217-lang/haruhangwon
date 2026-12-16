@@ -8,6 +8,9 @@
 <meta property="og:title" content="하루한권 합격플랜">
 <meta property="og:description" content="시험별 모의고사 10회와 쉬운 교재, 자동 채점과 약점 분석. 무료 체험판 제공.">
 <meta property="og:url" content="https://www.haruhangwon.kr/exams">
+<meta property="og:image" content="https://www.haruhangwon.kr/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="canonical" href="https://www.haruhangwon.kr/exams">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
@@ -60,10 +63,11 @@ const fmt=x=>cur==="usd"?"$"+x.usd:x.krw.toLocaleString("ko-KR")+"원";
 function render(){
   document.querySelectorAll(".cur button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cur));
   const groups=["국내 자격증","검정고시","해외·이민"];
-  document.getElementById("list").innerHTML=groups.map(g=>`<h2>${g}</h2><div class="grid">${EXAMS.filter(x=>x.g===g).map((x,i)=>`<div class="card" id="${x.id}"><a class="nm" href="/exam/${x.id}"><img src="/exam/img/${x.id}-0s.webp" srcset="/exam/img/${x.id}-0s.webp 652w, /exam/img/${x.id}-0.webp 1304w" sizes="(max-width:600px) 92vw, 320px" alt="" width="652" height="488" ${i<6?'fetchpriority="high"':'loading="lazy"'} decoding="async"><b>${x.name}</b></a><span class="d">${x.sub}</span><span class="price">${fmt(x)}</span><div class="acts"><a class="btn" href="/exam/${x.id}">자세히 보기</a><a class="btn" href="/trial/${x.id}.html" download="${x.name.replace(/ /g,"")}_무료체험판.html">무료 체험판</a>${x.buy?`<a class="btn buy" href="${x.buy}">구매하기</a>`:`<a class="btn buy" aria-disabled="true">결제 준비 중</a>`}</div></div>`).join("")}</div>`).join("");
+  document.getElementById("list").innerHTML=groups.map(g=>`<h2>${g}</h2><div class="grid">${EXAMS.filter(x=>x.g===g).map((x,i)=>`<div class="card" id="${x.id}"><a class="nm" href="/exam/${x.id}"><img src="/exam/img/${x.id}-0s.webp" srcset="/exam/img/${x.id}-0s.webp 652w, /exam/img/${x.id}-0.webp 1304w" sizes="(max-width:600px) 92vw, 320px" alt="" width="652" height="488" ${i<6?'fetchpriority="high"':'loading="lazy"'} decoding="async"><b>${x.name}</b></a><span class="d">${x.sub}</span><span class="price">${fmt(x)}</span><div class="acts"><a class="btn" href="/exam/${x.id}">자세히 보기</a><a class="btn" href="/trial/${x.id}.html" target="_blank" rel="noopener">무료 체험판</a>${x.buy?`<a class="btn buy" href="${x.buy}">구매하기</a>`:`<a class="btn buy" aria-disabled="true">결제 준비 중</a>`}</div></div>`).join("")}</div>`).join("");
 }
 document.querySelector(".cur").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;try{localStorage.setItem("exam-cur",cur)}catch(e){}render()};
 render();
 </script>
+<footer class="hf"><div class="hf-in"><div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div><div><b>환불 안내</b><br>내려받기 전이면 결제일부터 7일 안에 전액 환불됩니다. 내려받은 뒤에는 전자상거래법 제17조 제2항에 따라 청약철회가 제한됩니다. 파일에 문제가 있으면 교환 또는 환불해 드립니다.</div><div class="hf-l">© 2026 하루한권 · <a href="/terms">이용약관</a> · <a href="/privacy"><b>개인정보처리방침</b></a> · <a href="/terms#refund">환불정책</a></div></div></footer>
 </body>
 </html>

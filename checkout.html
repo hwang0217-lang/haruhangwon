@@ -51,7 +51,7 @@ form input[type=email],form input[type=text]{border:1px solid var(--line);backgr
   <p><a href="${item.back}">← 상품 설명으로 돌아가기</a></p>`;
   const msg=t=>$("#payMsg").textContent=t, btn=$("#payBtn");
   HRPAY.setup(item.price,{pm:"#pm",agr:"#agr",btn,msg});
-  $("#f").onsubmit=async e=>{e.preventDefault();btn.disabled=true;
+  $("#f").onsubmit=async e=>{e.preventDefault();btn.disabled=true;try{sessionStorage.setItem("hr-back",item.back)}catch(_){}
     try{await HRPAY.pay({items:[item.id],email:$("#em").value.trim(),name:$("#nm").value.trim(),expect:item.price})}
     catch(err){msg(HRPAY.cancelled(err)?"결제를 취소했어요.":(err.message||"결제를 시작하지 못했어요."))}
     finally{btn.disabled=false}};

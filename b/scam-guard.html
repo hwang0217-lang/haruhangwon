@@ -90,7 +90,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +188,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +201,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -211,7 +212,7 @@ footer b{color:var(--ink)}
 </head>
 <body>
 <header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>리딩방에 돈 보내기 전에 읽는 책</h1><p class="subtitle">투자 사기 수법 12가지와 피해 대처법</p><p>20장 · 71쪽 · EPUB·PDF · 9,900원</p></div></section><article class="main"><ul class="summary"><li>투자 사기가 접근부터 출금 차단까지 밟는 다섯 단계와, 돈 보내기 전 3분 확인 도구를 먼저 정리합니다.</li><li>리딩방, 가짜 투자 앱, 상장 임박 주식, 코인 상장, 공모주 사칭, 유사수신, 로맨스 스캠, 유명인 사칭, 2차 사기, 불법 FX, 팀미션, 기관 사칭까지 12가지 수법의 흐름과 확인법을 담았습니다.</li><li>이미 돈을 보냈을 때 72시간 행동, 증거 정리, 가족 지키기, 판별 연습 문제와 긴급 연락처 카드를 실었습니다.</li></ul><section><h2>목차</h2><ol><li>투자 사기의 공통 공식</li><li>확인 도구 먼저 알기</li><li>수법 1: 주식 리딩방</li><li>수법 2: 가짜 투자 앱·가짜 거래소</li><li>수법 3: 비상장주식·상장 임박 주식</li><li>수법 4: 코인 상장 사기</li><li>수법 5: 공모주·기관 물량 사칭</li><li>수법 6: 유사수신과 원금 보장</li><li>수법 7: 로맨스 스캠 투자 권유</li><li>수법 8: 유명인 사칭 광고</li><li>수법 9: 피해 회복을 빙자한 2차 사기</li><li>수법 10: 해외 선물·FX 불법 업체</li><li>수법 11: 부업·팀미션 사기</li><li>수법 12: 금융회사·금융당국 사칭</li><li>이미 돈을 보냈다면: 72시간 행동</li><li>가족을 지키는 법</li><li>건강한 투자의 기준</li><li>판별 연습: 이 문자는 사기일까</li><li>가상 사례로 보는 피해 흐름</li><li>투자 사기 자주 묻는 질문</li></ol></section><p><a href="/store#buy-scam-guard">9,900원 바로 받기</a></p></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>

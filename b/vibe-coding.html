@@ -90,7 +90,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +188,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +201,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -211,7 +212,7 @@ footer b{color:var(--ink)}
 </head>
 <body>
 <header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>코딩 몰라도 AI로 앱 만들어 파는 바이브코딩</h1><p class="subtitle">첫 웹 앱 배포부터 결제·보안·외주와 구독 서비스까지</p><p>24장 · 89쪽 · EPUB·PDF · 19,900원</p></div></section><article class="main"><ul class="summary"><li>바이브코딩으로 돈이 생기는 네 가지 길, 도구 종류와 고르는 기준, 꼭 알아야 할 기초 개념 열 가지, 돈이 되는 아이디어의 조건과 한 장 기획서 쓰는 법을 정리합니다.</li><li>AI에게 일 시키는 다섯 요소, 하루 만에 끝내는 첫 프로젝트, 막혔을 때 빠져나오는 다섯 단계, Git으로 저장하고 되돌리기, 배포와 도메인 연결, 데이터·로그인·권한 설정을 담았습니다.</li><li>결제 연동 원칙, 보안 점검표와 키 노출 대응, 개인정보·약관·외주 계약서, 외주·구독 서비스·템플릿 수익 모델과 가격 계산, 유지보수, 90일 계획과 프롬프트 모음까지 다룹니다.</li></ul><section><h2>목차</h2><ol><li>바이브코딩으로 돈이 생기는 구조</li><li>시작 전 현실 점검</li><li>도구 고르기</li><li>꼭 알아야 할 기초 개념 열 가지</li><li>무엇을 만들까</li><li>기획서 한 장 쓰기</li><li>AI에게 일 시키는 법</li><li>첫 프로젝트: 하루 만에 만드는 웹 앱</li><li>막혔을 때 빠져나오는 법</li><li>저장하고 되돌리기: 버전 관리</li><li>세상에 내놓기: 배포와 도메인</li><li>데이터와 로그인</li><li>결제 붙이기</li><li>보안 기본</li><li>개인정보와 법적 준비</li><li>수익 모델 1: 외주 제작</li><li>수익 모델 2: 내 서비스 운영</li><li>수익 모델 3: 템플릿과 도구 판매</li><li>가격 정하기</li><li>고객 응대와 유지보수</li><li>90일 계획</li><li>가상 사례</li><li>자주 묻는 질문</li><li>부록: 프롬프트 모음·점검표</li></ol></section><p><a href="/store#buy-vibe-coding">19,900원 바로 받기</a></p></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>

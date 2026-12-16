@@ -90,7 +90,7 @@ button{font:inherit;cursor:pointer}
 .row-scroll .item{scroll-snap-align:start}
 .paynote{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin:0;padding:0;list-style:none}
 .paynote li{display:inline-flex;gap:5px;align-items:center}.paynote svg{color:var(--ok)}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;font-size:14px}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 22px;padding-bottom:48px}
 .book{all:unset;cursor:pointer;min-width:0;display:grid;gap:10px;align-content:start}
@@ -268,7 +268,7 @@ function openDetail(id){
 }
 function openCart(){
   const items=cart.map(id=>BOOKS.find(b=>b.id===id)).filter(Boolean);
-  if(!items.length){open(`<h2>장바구니</h2><p class="sub">담긴 책이 없습니다. 마음에 드는 책을 눌러 담아 보세요.</p>`);return}
+  if(!items.length){open(`<h2>장바구니</h2><p class="sub">아직 담은 책이 없어요. 마음에 드는 책을 담아 보세요.</p>`);return}
   const d=cartDeals(cart,bump), sum=d.total;
   const cand=bump&&cart.includes(bump)?null:BOOKS.find(b=>b.id===bumpPick(cart));
   const bumpHtml=cand&&cart.length<6?`<label class="bump" for="bumpck"><input id="bumpck" type="checkbox"> ${cover(cand,"mini")}<span class="grow"><b>이 책도 함께 받기</b>${cand.t}<br><span class="was">${won(cand.p)}</span><strong>${won(cand.p-BUMP_OFF)}</strong> · 지금 같이 담을 때만</span></label>`:"";
@@ -294,6 +294,7 @@ function openCart(){
 document.addEventListener("submit",async e=>{
   if(e.target.id!=="f")return;e.preventDefault();
   const btn=document.getElementById("payBtn"),msg=t=>{const m=document.getElementById("payMsg");if(m)m.textContent=t};btn.disabled=true;
+  try{sessionStorage.setItem("hr-back","/store#cart")}catch(e){}
   try{const items=cart.slice(),bk=bump&&items.includes(bump)?bump:"";
     await HRPAY.pay({items,bump:bk,email:em.value.trim(),name:nm.value.trim(),expect:cartDeals(items,bk||null).total})}
   catch(err){if(err.changed)openCart();msg(HRPAY.cancelled(err)?"결제를 취소했어요.":(err.message||"결제를 시작하지 못했어요."))}
@@ -303,6 +304,7 @@ cartBtn.onclick=openCart;
 {const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("goal-")&&GOAL_OF(h.slice(5)))cat=h;}
 renderChips();renderGrid();save();
 {const sm=location.hash.match(/^#set-(.+)$/);if(sm&&GOAL_OF(sm[1]))addSet(sm[1])}
+if(location.hash==="#cart")openCart();
 const m=location.hash.match(/^#buy-(.+)$/);if(m&&BOOKS.some(b=>b.id===m[1])){if(!cart.includes(m[1])){cart.push(m[1]);save()}openCart()}
 </script>
 </body>

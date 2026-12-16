@@ -48,3 +48,8 @@ h2{font-size:22px;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}
 .lite b{display:block;font-size:16px}
 .lite p{margin:6px 0 12px;color:var(--muted);font-size:15px}
 .lite .btn{background:var(--card)}
+
+.mbar{display:none}
+@media (max-width:760px){.mbar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
+.mbar .mp{display:grid;line-height:1.25;min-width:0}.mbar .mp b{font-size:18px;font-variant-numeric:tabular-nums}.mbar .mp small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mbar .btn{flex:none;min-height:46px}
+body:has(.mbar:not([hidden])) footer.hf{padding-bottom:84px}}

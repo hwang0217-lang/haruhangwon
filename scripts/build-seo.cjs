@@ -22,6 +22,8 @@ for (const b of BOOKS) {
     .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(desc)}">`)
     .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}">\n<meta property="og:type" content="product">\n<meta property="og:image" content="${SITE}/og/${b.id}.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<link rel="canonical" href="${url}">\n<script type="application/ld+json">${JSON.stringify(ld)}</script>`)
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    // 검색엔진·JS 꺼진 브라우저용: 제목·소개·목차를 HTML에 미리 넣어 둠 (화면에서는 render()가 곧바로 덮어씀)
+    .replace('<div class="layout" id="app"></div>', `<div class="layout" id="app"><section class="top"><div class="intro"><h1>${esc(b.title)}</h1><p class="subtitle">${esc(b.sub)}</p><p>${b.chapters}장 · ${b.pages}쪽 · EPUB·PDF · ${esc(won(b.price))}</p></div></section><article class="main"><ul class="summary">${b.summary.map(t => `<li>${esc(t)}</li>`).join("")}</ul><section><h2>목차</h2><ol>${b.toc.map(c => `<li>${esc(c[0])}</li>`).join("")}</ol></section><p><a href="/store#buy-${b.id}">${esc(won(b.price))} 바로 받기</a></p></article></div>`)
     .replace('<script src="/books.js"></script>', `<script>window.BOOK_ID=${JSON.stringify(b.id)}</script>\n<script src="/books.js"></script>`);
   fs.writeFileSync(path.join(R, "b", `${b.id}.html`), s);
 }
@@ -34,6 +36,9 @@ for (const [f, u] of [["index.html", "/"], ["store.html", "/store"]]) {
     fs.writeFileSync(path.join(R, f), s);
   }
 }
+
+// 2-1) 홈 첫 화면 책 수 (JS가 늦게 떠도 맞는 숫자)
+{ const f = path.join(R, "index.html"); fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/<span id="nbooks2">\d+<\/span>/, `<span id="nbooks2">${BOOKS.length}</span>`)); }
 
 // 3) sitemap.xml, robots.txt
 const EXAMS = JSON.parse(fs.readFileSync(path.join(R, "exam/data.json"), "utf8"));

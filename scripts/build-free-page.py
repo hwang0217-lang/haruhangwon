@@ -72,11 +72,12 @@ h2{{font-size:20px;margin:36px 0 2px}}.gs{{color:var(--muted);margin:0 0 12px;fo
 <label class="ck"><input type="checkbox" id="lok" required> [선택] 시험 일정 알림을 위해 이메일과 시험 이름을 1년 동안 보관하는 데 동의해요. 언제든 삭제를 요청할 수 있어요. <a href="/privacy#lead">자세히</a></label></form><p class="msg" id="lm" role="status"></p></section>
 <p class="note">체험판과 정식판의 문제는 각 시험의 공개된 출제 범위에 맞춰 새로 만든 연습 문제예요. 실제 기출 문제가 아니고, 시험 주관 기관과 관계가 없으며, 합격을 보장하지 않아요. 아이폰·아이패드의 파일 앱에서는 체험판이 열리지 않을 수 있어요. 사파리로 이 페이지에서 바로 눌러 주세요.</p>
 </main>
+<footer class="hf"><div class="hf-in"><div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div><div><b>환불 안내</b><br>내려받기 전이면 결제일부터 7일 안에 전액 환불됩니다. 내려받은 뒤에는 전자상거래법 제17조 제2항에 따라 청약철회가 제한됩니다. 파일에 문제가 있으면 교환 또는 환불해 드립니다.</div><div class="hf-l">© 2026 하루한권 · <a href="/terms">이용약관</a> · <a href="/privacy"><b>개인정보처리방침</b></a> · <a href="/terms#refund">환불정책</a></div></div></footer>
 <script>
-document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("[data-t]");if(a&&window.hrTrack)try{{hrTrack({{e:"trial",b:"x-"+a.dataset.t}})}}catch(x){{}}}});
+document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("[data-t]");if(a&&window.hrTrack)try{{hrTrack("trial",{{items:["x-"+a.dataset.t]}})}}catch(x){{}}}});
 document.getElementById("lf").onsubmit=function(e){{e.preventDefault();var m=document.getElementById("lm"),b=this.querySelector("button");b.disabled=true;m.textContent="신청하는 중…";
 fetch("/api/a",{{method:"POST",body:JSON.stringify({{t:"lead",em:document.getElementById("le").value.trim(),x:document.getElementById("lx").value,ok:document.getElementById("lok").checked?1:0}})}}).then(function(r){{return r.json()}})
-.then(function(j){{if(j&&j.ok){{m.textContent="신청됐어요. 알림은 이 이메일로 보내 드려요.";document.getElementById("lf").hidden=true;try{{hrTrack&&hrTrack({{e:"lead"}})}}catch(x){{}}}}else{{m.textContent="신청이 안 됐어요. 이메일을 확인하고 다시 해 주세요.";b.disabled=false}}}})
+.then(function(j){{if(j&&j.ok){{m.textContent="신청됐어요. 알림은 이 이메일로 보내 드려요.";document.getElementById("lf").hidden=true;try{{hrTrack&&hrTrack("lead")}}catch(x){{}}}}else{{m.textContent="신청이 안 됐어요. 이메일을 확인하고 다시 해 주세요.";b.disabled=false}}}})
 .catch(function(){{m.textContent="지금은 신청이 안 돼요. 잠시 뒤 다시 해 주세요.";b.disabled=false}})}};
 </script>
 </body>

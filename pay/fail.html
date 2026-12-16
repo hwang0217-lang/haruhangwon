@@ -20,7 +20,9 @@
 <script>
 const q=new URLSearchParams(location.search), code=q.get("code")||"";
 const cancel=/CANCEL/.test(code);
-$("#out").innerHTML=`<h1>${cancel?"결제를 취소했어요":"결제가 되지 않았어요"}</h1><p class="sub">${esc(q.get("message")||"다시 시도해 주세요.")}</p><p class="note">돈은 빠져나가지 않았어요. 장바구니는 그대로 남아 있어요.</p><p><a class="btn primary" href="/store">장바구니로 돌아가기</a></p>`;
+let back="/store#cart";try{const v=sessionStorage.getItem("hr-back");if(v&&/^\/[^/]/.test(v))back=v}catch(e){}
+const fromStore=back.startsWith("/store");
+$("#out").innerHTML=`<h1>${cancel?"결제를 취소했어요":"결제가 되지 않았어요"}</h1><p class="sub">${esc(q.get("message")||"다시 시도해 주세요.")}</p><p class="note">돈은 빠져나가지 않았어요.${fromStore?" 장바구니는 그대로 남아 있어요.":""}</p><p><a class="btn primary" href="${esc(back)}">${fromStore?"장바구니로 돌아가기":"상품으로 돌아가기"}</a></p>`;
 </script>
 </body>
 </html>

@@ -90,7 +90,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +188,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +201,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -211,7 +212,7 @@ footer b{color:var(--ink)}
 </head>
 <body>
 <header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>AI로 쓰는 정부지원사업 사업계획서</h1><p class="subtitle">공고문 읽기부터 PSST 작성·사업비·발표 평가까지</p><p>24장 · 94쪽 · EPUB·PDF · 19,900원</p></div></section><article class="main"><ul class="summary"><li>정부지원사업의 구조와 단계별 대표 사업, 자격을 가르는 기준, 공고문에서 꼭 표시할 일곱 가지와 평가위원이 묻는 다섯 질문을 정리합니다.</li><li>아이템 한 문장 만들기, 작게 검증하기, AI에게 줄 자료 묶음과 숫자를 지어내지 않게 하는 프롬프트, 문제인식·실현가능성·성장전략·팀 구성 항목별 작성법을 예시와 함께 담았습니다.</li><li>통계 출처 쓰는 법, 사업비 산출 근거, 제출 전 점검, 발표 평가 예상 질문, 선정 뒤 협약과 집행 원칙, 불법 브로커 같은 함정, 프롬프트 모음까지 정리했습니다.</li></ul><section><h2>목차</h2><ol><li>정부지원사업의 구조</li><li>시작 전 현실 점검</li><li>나에게 맞는 사업 찾기</li><li>공고문 읽는 법</li><li>평가는 어떻게 이루어지나</li><li>아이템 다듬기</li><li>AI 도구 준비</li><li>사업계획서 전체 뼈대</li><li>개요와 요약</li><li>문제인식 (Problem)</li><li>실현가능성 (Solution)</li><li>성장전략 (Scale-up)</li><li>팀 구성 (Team)</li><li>숫자와 근거 넣기</li><li>사업비 계획 세우기</li><li>읽기 좋은 문서 만들기</li><li>제출 전 점검</li><li>발표 평가 준비</li><li>선정 뒤: 협약과 사업비 집행</li><li>떨어졌을 때</li><li>피해야 할 함정</li><li>가상 사례</li><li>자주 묻는 질문</li><li>부록: 프롬프트 모음·점검표</li></ol></section><p><a href="/store#buy-gov-fund">19,900원 바로 받기</a></p></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>
