@@ -90,7 +90,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +188,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +201,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -211,7 +212,7 @@ footer b{color:var(--ink)}
 </head>
 <body>
 <header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>방문자 10명 블로그가 돈 되기까지</h1><p class="subtitle">네이버 블로그 키워드·글쓰기·애드포스트·협찬 원고까지</p><p>23장 · 78쪽 · EPUB·PDF · 14,900원</p></div></section><article class="main"><ul class="summary"><li>애드포스트·원고료 협찬·제휴·내 상품까지 네이버 블로그 수익 경로와 광고 수익 공식, 오래 쓸 주제 고르는 기준을 안내합니다.</li><li>네이버가 공개한 검색 원리(C-Rank, D.I.A.) 요지, 세부 키워드 찾기, 클릭되는 제목 공식, 끝까지 읽히는 글 구조, 하루 한 글 루틴을 담았습니다.</li><li>누락·저품질 피하기, 애드포스트 신청과 1,000뷰당 수입 계산, 협찬 원고료 정하기와 광고 표시, 블로그 임대 같은 위험한 제안 거절법, 세금과 100일 계획까지 정리했습니다.</li></ul><section><h2>목차</h2><ol><li>네이버 블로그로 돈이 생기는 길</li><li>시작 전 현실 점검</li><li>블로그 주제 정하기</li><li>블로그 기본 세팅</li><li>네이버 검색은 무엇을 보나</li><li>키워드 찾기</li><li>클릭되는 제목 짓기</li><li>끝까지 읽히는 글 구조</li><li>사진과 이미지</li><li>하루 한 글 루틴</li><li>검색 누락과 저품질 피하기</li><li>이웃과 소통</li><li>애드포스트 신청과 운영</li><li>광고 수익 계산하기</li><li>원고료 협찬과 광고 표시</li><li>이런 제안은 거절하세요</li><li>네이버 인플루언서 도전</li><li>AI 도구를 쓸 때의 선</li><li>수입 기록과 세금</li><li>100일 성장 계획</li><li>가상 사례</li><li>자주 묻는 질문</li><li>부록: 기록표·점검표</li></ol></section><p><a href="/store#buy-naver-blog">14,900원 바로 받기</a></p></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>

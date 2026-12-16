@@ -24,16 +24,16 @@
 /* Layout: evening reading desk — sticky header with search, value-prop hero with a fan of real covers, shelves, then proof. Lamp yellow = "담기" only. */
 :root{
   --bg:#F7F7F4; --card:#FFFFFF; --ink:#18202B; --muted:#5C6672; --line:#E0E2DD; --soft:#EFEFEA;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --accent:#2D4FC4; --ex:#B4432B; --ex-bg:#FBE9E4; --ok:#2F7D4F;
+  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --accent:#2D4FC4; --ex:#B4432B; --ex-bg:#FBE9E4; --ok:#2F7D4F; --lamp-soft:#FBF0D9; --sale:#C2361F;
   --f-book:"Gowun Batang","Nanum Myeongjo",serif;
   --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0F141C; --card:#171F2A; --ink:#E7EAEF; --muted:#9AA4B0; --line:#283241; --soft:#1C2531;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --accent:#8AA0F5; --ex:#F28B73; --ex-bg:#3A1F19; --ok:#6CCB92; color-scheme:dark}}
+  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --accent:#8AA0F5; --ex:#F28B73; --ex-bg:#3A1F19; --ok:#6CCB92; --lamp-soft:#2E2715; --sale:#F07A63; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0F141C; --card:#171F2A; --ink:#E7EAEF; --muted:#9AA4B0; --line:#283241; --soft:#1C2531;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --accent:#8AA0F5; --ex:#F28B73; --ex-bg:#3A1F19; --ok:#6CCB92; color-scheme:dark}
+  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --accent:#8AA0F5; --ex:#F28B73; --ex-bg:#3A1F19; --ok:#6CCB92; --lamp-soft:#2E2715; --sale:#F07A63; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
@@ -94,7 +94,7 @@ header.top .in{display:flex;align-items:center;gap:20px;height:64px}
 .facts li{display:flex;gap:6px;align-items:center}
 .facts svg{color:var(--ok);flex:none}
 .fan{position:relative;height:420px}
-.fan a{position:absolute;top:50%;left:50%;width:200px;aspect-ratio:1600/2400;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);transition:transform .25s}
+.fan a{position:absolute;top:50%;left:50%;width:200px;aspect-ratio:1600/2560;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);transition:transform .25s}
 .fan a svg{display:block;width:100%;height:100%}
 .fan a:hover,.fan a:focus-visible{z-index:9}
 @media (prefers-reduced-motion:reduce){.fan a{transition:none}}
@@ -106,7 +106,7 @@ header.top .in{display:flex;align-items:center;gap:20px;height:64px}
 .shelf b{font-size:16px}
 .shelf .cnt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .mini{display:flex;height:72px}
-.mini span{width:48px;aspect-ratio:1600/2400;border-radius:3px;overflow:hidden;box-shadow:0 4px 10px -4px rgba(0,0,0,.3);margin-right:-14px;flex:none}
+.mini span{width:48px;aspect-ratio:1600/2560;border-radius:3px;overflow:hidden;box-shadow:0 4px 10px -4px rgba(0,0,0,.3);margin-right:-14px;flex:none}
 .mini span svg{display:block;width:100%;height:100%}
 .shelf:hover{border-color:var(--ink)}
 @media (max-width:960px){.shelves{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -118,7 +118,7 @@ header.top .in{display:flex;align-items:center;gap:20px;height:64px}
 .goals button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .gres{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .gres a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none}
-.gres .cv{width:64px;aspect-ratio:1600/2400;border-radius:3px;overflow:hidden}
+.gres .cv{width:64px;aspect-ratio:1600/2560;border-radius:3px;overflow:hidden}
 .gres a.setlink{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;background:var(--lamp-soft);border-color:var(--lamp)}
 .gres .setlink .go{font-weight:700;white-space:nowrap}
 .gres .cv svg{display:block;width:100%;height:100%}
@@ -129,7 +129,7 @@ header.top .in{display:flex;align-items:center;gap:20px;height:64px}
 /* feature */
 .feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .feature .l{display:grid;place-items:center;padding:36px;background:var(--cbg,#FFF4E0)}
-.feature .l .cv{width:min(240px,60vw);aspect-ratio:1600/2400;border-radius:6px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(0,0,0,.4)}
+.feature .l .cv{width:min(240px,60vw);aspect-ratio:1600/2560;border-radius:6px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(0,0,0,.4)}
 .feature .l .cv svg{display:block;width:100%;height:100%}
 .feature .r{padding:36px;display:grid;gap:14px;align-content:center}
 .feature .meta{font-size:14px;color:var(--muted);font-weight:600}
@@ -146,18 +146,18 @@ header.top .in{display:flex;align-items:center;gap:20px;height:64px}
 
 /* all books */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:40px;font-size:14px;font-weight:600}
 .chips button small{color:var(--muted);font-weight:500;margin-left:4px;font-variant-numeric:tabular-nums}
 .chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chips button[aria-pressed="true"] small{color:inherit;opacity:.7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:24px 16px}
 .card{display:grid;gap:8px;align-content:start}
-.card .cv{display:block;aspect-ratio:1600/2400;border-radius:5px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.card .cv{display:block;aspect-ratio:1600/2560;border-radius:5px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
 .card .cv svg{display:block;width:100%;height:100%}
 .card b{font-size:15px;line-height:1.45}
 .card .pp{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .card .pp strong{color:var(--ink)}
-.card .add{justify-self:start;border:1.5px solid var(--lamp);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.card .add{justify-self:start;border:1.5px solid var(--lamp);background:transparent;border-radius:999px;padding:8px 16px;min-height:40px;font-size:14px;font-weight:700}
 .card .add[aria-pressed="true"]{background:var(--lamp);color:var(--lamp-ink)}
 .empty{color:var(--muted);padding:24px 0}
 .more{margin-top:24px;text-align:center}
@@ -220,7 +220,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .x{border:0;background:transparent;font-size:24px;line-height:1;padding:4px 8px}
 .sheet ul{list-style:none;padding:0;margin:16px 0;flex:1;overflow:auto;display:grid;gap:12px;align-content:start}
 .sheet li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
-.sheet li .cv{width:44px;aspect-ratio:1600/2400;border-radius:3px;overflow:hidden}
+.sheet li .cv{width:44px;aspect-ratio:1600/2560;border-radius:3px;overflow:hidden}
 .sheet li .cv svg{display:block;width:100%;height:100%}
 .sheet li button{border:0;background:transparent;color:var(--muted);font-size:13px;text-decoration:underline}
 .sheet .tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;border-top:1px solid var(--line);padding-top:14px;font-variant-numeric:tabular-nums}
@@ -296,7 +296,7 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
           <span class="acts"><span class="btn lamp">합격플랜 보기</span><span class="from nw">시험 22종, <b id="xmin">9,900원</b>부터</span></span>
         </a>
         <a class="door book" href="#books">
-          <h2>부업·<wbr>재테크·<wbr>주식·<wbr>커리어 실전 전자책 <span id="nbooks2">57</span>권</h2>
+          <h2>부업·<wbr>재테크·<wbr>주식·<wbr>커리어 실전 전자책 <span id="nbooks2">60</span>권</h2>
           <p>40~100쪽이라 끝까지 읽혀요. 결제하면 EPUB·PDF를 바로 받아요.</p>
           <span class="acts"><span class="btn ink">전자책 둘러보기</span></span>
         </a>
@@ -306,7 +306,7 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
 
   <section class="xshelf" aria-labelledby="xh">
     <div class="in">
-      <div class="shead"><div><h2 id="xh">많이 찾는 시험</h2><p>구매 전에 모의고사 1회를 무료로 풀어 볼 수 있어요.</p></div><a class="tlink" href="/exams">20종 전체 보기</a></div>
+      <div class="shead"><div><h2 id="xh">많이 찾는 시험</h2><p>구매 전에 모의고사 1회를 무료로 풀어 볼 수 있어요.</p></div><a class="tlink" href="/exams">22종 전체 보기</a></div>
       <div class="xrow" id="xrow"><a class="xc" href="/exam/care"><img src="/exam/img/care-0s.webp" srcset="/exam/img/care-0s.webp 652w, /exam/img/care-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" fetchpriority="high" decoding="async"><b>요양보호사</b><small>교재 18단원 · 모의고사 10회</small><span>119,000원</span></a><a class="xc" href="/exam/ged-high"><img src="/exam/img/ged-high-0s.webp" srcset="/exam/img/ged-high-0s.webp 652w, /exam/img/ged-high-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" fetchpriority="high" decoding="async"><b>고졸 검정고시</b><small>교재 34단원 · 모의고사 10회</small><span>99,000원</span></a><a class="xc" href="/exam/survey2"><img src="/exam/img/survey2-0s.webp" srcset="/exam/img/survey2-0s.webp 652w, /exam/img/survey2-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" fetchpriority="high" decoding="async"><b>사회조사분석사 2급</b><small>교재 13단원 · 모의고사 10회</small><span>59,000원</span></a><a class="xc" href="/exam/ged-us"><img src="/exam/img/ged-us-0s.webp" srcset="/exam/img/ged-us-0s.webp 652w, /exam/img/ged-us-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" loading="lazy" decoding="async"><b>GED(미국 검정고시)</b><small>교재 21단원 · 모의고사 과목별 10회, 총 40회</small><span>119,000원</span></a><a class="xc" href="/exam/sonhae"><img src="/exam/img/sonhae-0s.webp" srcset="/exam/img/sonhae-0s.webp 652w, /exam/img/sonhae-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" loading="lazy" decoding="async"><b>손해평가사 1차</b><small>교재 13단원 · 모의고사 10회</small><span>79,000원</span></a><a class="xc" href="/exam/nclex"><img src="/exam/img/nclex-0s.webp" srcset="/exam/img/nclex-0s.webp 652w, /exam/img/nclex-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" loading="lazy" decoding="async"><b>NCLEX(미국 간호사)</b><small>교재 9단원 · 모의고사 10회</small><span>119,000원</span></a></div>
     </div>
   </section>

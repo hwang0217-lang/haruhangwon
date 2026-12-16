@@ -13,3 +13,10 @@ header.hh .hh-cart{display:inline-flex;align-items:center;gap:8px;border:1px sol
 header.hh .hh-c{min-width:22px;height:22px;border-radius:11px;background:var(--hh-ink);color:var(--hh-bg);font-size:12px;display:inline-grid;place-items:center;padding:0 6px;font-variant-numeric:tabular-nums}
 @media (max-width:560px){header.hh .hh-in{gap:12px;height:58px}header.hh .hh-nav{gap:12px;font-size:14px}header.hh .hh-cart .t{display:none}header.hh .hh-more{display:none}header.hh .hh-cart{padding:7px 10px}}
 @media (max-width:360px){header.hh .hh-nav{gap:10px;font-size:13px}header.hh .hh-logo{font-size:18px}}
+
+/* 공통 하단 정보(사업자 정보·약관): 합격플랜 목록·상세·무료 체험 페이지 */
+footer.hf{--hf-bg:#FFFFFF;--hf-ink:#18202B;--hf-muted:#5C6672;--hf-line:#E0E2DD;border-top:1px solid var(--hf-line);background:var(--hf-bg);color:var(--hf-muted);font:12px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin-top:48px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) footer.hf{--hf-bg:#171F2A;--hf-ink:#E7EAEF;--hf-muted:#9AA4B0;--hf-line:#283241}}
+:root[data-theme="dark"] footer.hf{--hf-bg:#171F2A;--hf-ink:#E7EAEF;--hf-muted:#9AA4B0;--hf-line:#283241}
+footer.hf .hf-in{max-width:1120px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;box-sizing:border-box}
+footer.hf b{color:var(--hf-ink)}footer.hf a{color:inherit}footer.hf .hf-l{grid-column:1/-1}

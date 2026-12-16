@@ -90,7 +90,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +188,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +201,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -211,7 +212,7 @@ footer b{color:var(--ink)}
 </head>
 <body>
 <header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>연봉, 말 한마디 차이로 달라진다</h1><p class="subtitle">연봉 협상·이직 처우 협의 실전 대본</p><p>17장 · 71쪽 · EPUB·PDF · 14,900원</p></div></section><article class="main"><ul class="summary"><li>연봉 인상률 1~2%포인트 차이가 10년 뒤 어떤 차이를 만드는지 숫자로 보여 주고, 내 시장 가치를 조사하는 방법을 안내합니다.</li><li>성과를 숫자로 바꾸는 공식, 한 장 자료, 면담 대본과 반론 대답, 연봉 외 보상 협상까지 지금 회사에서 쓰는 방법을 정리했습니다.</li><li>이직 희망 연봉 질문, 오퍼 검토·조정 메일, 카운터 오퍼, 프리랜서 단가 협상, 1년 연봉 로드맵을 담았습니다.</li></ul><section><h2>목차</h2><ol><li>연봉은 협상의 결과다</li><li>내 시장 가치 알아보기</li><li>성과를 숫자로 만드는 법</li><li>연봉 협상 면담 준비</li><li>협상 대본: 지금 회사</li><li>반론에 답하기</li><li>연봉 말고 받을 수 있는 것</li><li>이직 처우 협의의 구조</li><li>오퍼 협상 대본</li><li>카운터 오퍼와 퇴사 협상</li><li>승진과 직무 이동으로 연봉 올리기</li><li>연봉 구조와 실수령액 이해하기</li><li>글로 하는 협상: 메일 템플릿</li><li>프리랜서·계약직 단가 협상</li><li>1년 연봉 상승 로드맵</li><li>가상 사례로 보는 협상</li><li>연봉 협상 자주 묻는 질문</li></ol></section><p><a href="/store#buy-salary-up">14,900원 바로 받기</a></p></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>

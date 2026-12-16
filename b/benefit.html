@@ -90,7 +90,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +188,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +201,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -211,7 +212,7 @@ footer b{color:var(--ink)}
 </head>
 <body>
 <header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>몰라서 못 받은 지원금 찾기</h1><p class="subtitle">근로장려금·청년 월세·교통비 환급·출산 지원까지 내 몫을 신청하는 순서</p><p>28장 · 70쪽 · EPUB·PDF · 12,900원</p></div></section><article class="main"><ul class="summary"><li>지원금을 주는 주체와 방식, 정부24·복지로·홈택스·온통청년 조회 순서, 기준 중위소득과 소득인정액처럼 헷갈리는 기준 읽는 법을 정리합니다.</li><li>근로·자녀장려금 기준과 신청 시기, 청년 월세·자산 형성·내일배움카드·교통비 환급, 부모급여·아동수당·첫만남이용권·지자체 출산 지원을 담았습니다.</li><li>에너지·문화 바우처, 주거·긴급 지원, 1년 신청 달력, 지원금 사기 구별법, 세금과의 관계, 가상 사례와 기록표까지 정리했습니다.</li></ul><section><h2>목차</h2><ol><li>지원금의 구조</li><li>시작 전 현실 점검</li><li>조회 창구</li><li>기준 읽는 법</li><li>근로장려금의 구조</li><li>근로장려금 신청</li><li>자녀장려금</li><li>장려금 자주 놓치는 경우</li><li>청년 지원의 큰 그림</li><li>청년 월세 지원</li><li>청년 자산 형성</li><li>교육·훈련 지원</li><li>교통비 환급</li><li>출산·육아 지원의 큰 그림</li><li>부모급여·아동수당</li><li>지자체 출산 지원</li><li>육아휴직과 부모 지원</li><li>에너지·문화 바우처</li><li>주거 지원</li><li>긴급 지원</li><li>부모님 혜택 대신 찾기</li><li>1인 가구가 챙길 것</li><li>1년 신청 달력</li><li>사기 구별</li><li>지원금과 세금</li><li>가상 사례</li><li>자주 묻는 질문</li><li>부록: 점검표·기록표</li></ol></section><p><a href="/store#buy-benefit">12,900원 바로 받기</a></p></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>

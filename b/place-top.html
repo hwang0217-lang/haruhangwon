@@ -90,7 +90,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +188,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +201,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -211,7 +212,7 @@ footer b{color:var(--ink)}
 </head>
 <body>
 <header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>손님이 지도에서 먼저 찾는 가게</h1><p class="subtitle">등록·사진·리뷰·소식·예약까지, 사장님이 직접 하는 네이버 플레이스 관리</p><p>26장 · 71쪽 · EPUB·PDF · 17,900원</p></div></section><article class="main"><ul class="summary"><li>손님이 지도에서 가게를 고르는 다섯 단계, 순위에 반영되는 것으로 알려진 요소, 등록·소유 인증과 기본 정보 채우기를 정리합니다.</li><li>손님이 쓰는 말로 키워드 정리, 휴대폰 사진 촬영법, 메뉴·가격 등록, 정당하게 리뷰를 모으고 답글 쓰는 법, 소식·예약·쿠폰·문의 응대를 담았습니다.</li><li>플레이스 광고를 작게 시험하는 법, 위험한 대행사 제안 구별, 하면 안 되는 일, 통계 읽기, 90일 계획과 업종별 가상 사례까지 정리했습니다.</li></ul><section><h2>목차</h2><ol><li>지도 검색의 구조</li><li>시작 전 현실 점검</li><li>순위를 정하는 요소</li><li>경쟁 가게 살펴보기</li><li>등록하기</li><li>기본 정보 채우기</li><li>키워드 정리</li><li>사진</li><li>메뉴와 가격</li><li>리뷰 모으기</li><li>리뷰 답글</li><li>소식 올리기</li><li>예약과 쿠폰</li><li>톡톡과 문의 응대</li><li>업종별 세팅 포인트</li><li>단골 만들기와 재방문</li><li>플레이스 광고</li><li>대행사 전화 구별하기</li><li>하면 안 되는 일</li><li>숫자 읽기</li><li>다른 채널과 함께</li><li>개업 전 지도 준비</li><li>90일 계획</li><li>업종별 가상 사례</li><li>자주 묻는 질문</li><li>부록: 점검표·기록표</li></ol></section><p><a href="/store#buy-place-top">17,900원 바로 받기</a></p></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>
