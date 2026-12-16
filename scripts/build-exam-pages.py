@@ -26,6 +26,7 @@ SEO = {
  'survey2': ('사회조사분석사 2급 필기 독학 모의고사', '사회조사분석사 2급 필기를 혼자 준비하는 모의고사 10회와 쉬운 해설 교재. 조사방법론·통계를 바로 채점하며 익혀요. 무료 체험판 모의고사 1회 제공.'),
  'kita': ('국제무역사 1급 독학 모의고사·교재', '국제무역사 1급 시험을 혼자 준비하는 모의고사 10회와 쉬운 해설 교재. 무역 실무·법규를 실제 시험처럼 풀고 바로 채점해요. 무료 체험판 모의고사 1회 제공.'),
  'kor-teach': ('한국어교육능력검정 필기 독학 모의고사', '한국어교육능력검정시험 필기를 혼자 준비하는 모의고사 10회와 쉬운 해설 교재. 영역별로 바로 채점해 약한 부분을 알려 줘요. 무료 체험판 모의고사 1회 제공.'),
+ 'fire2': ('소방안전관리자 2급 독학 문제·모의고사·교재', '소방안전관리자 2급을 강습 5일 동안 하루 1시간으로 준비하는 교재와 과목별 모의고사 10회. 해설마다 근거 법령과 기준 날짜를 붙였어요. 설치 없이 휴대폰에서 큰 글씨로 풀고 바로 채점해요. 무료 체험판 모의고사 1회 제공.'),
  'tour': ('관광통역안내사·국내여행안내사 필기 모의고사', '관광통역안내사·국내여행안내사 필기를 혼자 준비하는 모의고사 10회와 쉬운 해설 교재. 국사·관광법규를 바로 채점하며 익혀요. 무료 체험판 모의고사 1회 제공.'),
 }
 
@@ -90,10 +91,13 @@ def how(x):
         diff=' 난이도별 점수도 나와요.'; wrong='<li><h3>6. 틀린 문제만 다시 풀기</h3><p>오답 노트에 틀린 문제가 모여요. "오답만 다시 풀기"로 풀어서 맞히면 목록에서 빠져요.</p></li>'
         set7='<li><b>글자 크기</b>를 보통, 크게, 아주 크게 중에서 고를 수 있어요.</li><li>"결과 복사하기"로 점수 요약을 복사해 가족이나 선생님에게 보낼 수 있어요.</li>'
         reset=' 처음부터 다시 하려면 "기록 모두 지우기"를 눌러요.'
+    mix = x.get('howmix', mix)
+    lead = x.get('howlead', '설치도, 회원가입도, 인터넷도 필요 없어요. 파일 하나를 브라우저로 열면 그 안에 교재, 모의고사, 채점, 기록이 다 들어 있어요.')
+    open1 = x.get('howopen', '결제하면 결제 완료 화면에서 바로 내려받아요. zip 파일의 압축을 풀고 안에 있는 HTML 파일을 더블클릭하면 크롬이나 엣지에서 바로 열려요(<a href="#open">기기별 여는 방법</a>). 한 번 받은 뒤에는 인터넷이 끊겨도 그대로 쓸 수 있어요.')
     return f'''<section class="how" id="how"><h2>이렇게 작동해요</h2>
-<p class="lead">설치도, 회원가입도, 인터넷도 필요 없어요. 파일 하나를 브라우저로 열면 그 안에 교재, 모의고사, 채점, 기록이 다 들어 있어요.</p>
+<p class="lead">{lead}</p>
 <ol class="steps">
-<li><h3>1. 받고 열기</h3><p>결제하면 결제 완료 화면에서 바로 내려받아요. zip 파일의 압축을 풀고 안에 있는 HTML 파일을 더블클릭하면 크롬이나 엣지에서 바로 열려요(<a href="#open">기기별 여는 방법</a>). 한 번 받은 뒤에는 인터넷이 끊겨도 그대로 쓸 수 있어요.</p></li>
+<li><h3>1. 받고 열기</h3><p>{open1}</p></li>
 <li><h3>2. 첫 화면에서 "지금 할 일" 따라가기</h3><p>첫 화면이 지금 해야 할 공부 하나를 골라 줘요. 순서는 <b>교재 → 단원 문제 → 모의고사 → 약점 복습 → 실전</b>이에요. 처음 공부하는 사람도 기초부터 따라갈 수 있어요.</p>
 <ul><li>과목마다 교재 1단원부터 차례로 읽어요.</li><li>단원 끝의 단원 문제(10문항)로 이해했는지 확인해요. 70% 넘게 맞히면 다음 단원으로 가요.</li><li>교재를 끝내면 1회 모의고사로 실력을 확인하고, 60%보다 낮은 영역은 교재로 돌아가 복습해요.</li><li>2~8회로 연습하고, 9~10회는 시간 제한을 켜고 실전처럼 풀어요.</li><li>과목별로 몇 회까지 풀었는지, 최근 점수가 몇 점인지 한눈에 보여요.</li></ul>{fig(dash, '첫 화면: 지금 할 일과 과목별 진행')}</li>
 <li><h3>3. 교재로 공부하기</h3><p>단원마다 <b>핵심 용어 → 쉬운 개념 설명 → 예시 → 자주 하는 실수 → 확인 문제 → 단원 문제</b> 순서예요. 꼭 외울 문장과 숫자에는 형광펜이 칠해져 있어서, 시간이 없을 때는 형광펜만 훑어도 돼요. 단원 문제를 70% 넘게 맞히면 단원 완료로 표시되고, 틀린 문제는 해설과 함께 오답노트에 모여요.</p>{fig(book, '교재: 핵심 문장 형광펜')}</li>
@@ -124,7 +128,7 @@ def how(x):
 <li><b>내 파일 → 다운로드</b>에서 파일을 눌러요.</li>
 <li><b>삼성 인터넷</b> 또는 <b>Chrome</b>을 골라요. 카톡 미리보기나 HTML 뷰어에서는 작동하지 않아요.</li></ol>
 <p><b>아이폰·아이패드</b></p><ol>
-<li>내려받은 파일은 아이폰 파일 앱·카톡 미리보기에서 작동하지 않아요. 컴퓨터나 안드로이드 기기로 열어 주세요.</li>
+<li>내려받은 파일은 아이폰 파일 앱·카톡 미리보기에서 작동하지 않아요. 대신 결제 완료 화면·구매 내역의 <b>{"휴대폰으로 바로 열기" if x["id"] == "fire2" else "아이폰·아이패드로 열기"}</b>를 누르면 사파리에서 똑같이 쓸 수 있어요.</li>
 <li>무료 체험판은 위의 <b>바로 풀어 보기</b>를 누르면 아이폰 사파리에서도 풀어 볼 수 있어요.</li></ol>
 <p><b>기록 저장</b></p><ol>
 <li>점수·진도는 그 기기, 그 브라우저에 자동 저장돼요. 로그인은 없어요.</li>
@@ -141,7 +145,13 @@ def won(n):
 
 def value(x):
     tot = x['book'] + x['course']; me = x['krw']
-    if tot > me:
+    if x.get('alt'):
+        # 강습처럼 강의가 필수인 시험: 문제집·유료 앱과 나란히 비교 (alt = [[이름, 가격 글자, 막대 기준 금액], ...], altnote = 조사 출처)
+        mx = max(a[2] for a in x['alt'])
+        rows = ''.join(f'<div class="row"><span class="lb">{E(a[0])}</span><span class="bar"><i style="width:{max(6, round(a[2] / mx * 100))}%"></i></span><b>{E(a[1])}</b></div>' for a in x['alt'])
+        cmp = f'''<div class="cmp">{rows}<div class="row me"><span class="lb">{E(x["name"])} 합격플랜</span><span class="bar"><i style="width:{max(6, round(me / mx * 100))}%"></i></span><b>{won(me)}</b></div>
+<p class="est">{E(x.get("altnote", ""))}</p></div>'''
+    elif tot > me:
         save = (tot - me) // 10000
         cmp = f'''<div class="cmp" role="img" aria-label="교재와 강의를 따로 사면 약 {won(tot)}, 합격플랜은 {won(me)}">
 <div class="row"><span class="lb">교재 + 인강·학원 강의</span><span class="bar"><i style="width:100%"></i></span><b>약 {won(tot)}</b></div>
@@ -156,7 +166,7 @@ def value(x):
            ('채점', '바로 채점', '실제 합격선 + 약점 단원 안내')]
     tiles = ''.join(f'<li><span>{a}</span><b>{b}</b><small>{c}</small></li>' for a, b, c in inc)
     return f'''<section class="value" aria-labelledby="vh">
-<h2 id="vh">비싼 학원·인강 대신, 집에서 끝내는 합격 플랜</h2>
+<h2 id="vh">{E(x.get("vh", "비싼 학원·인강 대신, 집에서 끝내는 합격 플랜"))}</h2>
 <p class="vsub">교재부터 모의고사 10회까지 다 들어 있어요.</p>
 <div class="vgrid">{cmp}<ul class="inc">{tiles}</ul></div>
 <div class="vcta"><a class="btn lamp" href="/trial/{x["id"]}.html" target="_blank" rel="noopener">무료 체험판 바로 풀어 보기</a><a class="btn ghostd" href="#buy">가격 보기</a></div>
@@ -202,7 +212,7 @@ def page(x):
 for x in D:
     open(os.path.join(ROOT, f'exam/{x["id"]}.html'), 'w', encoding='utf-8').write(page(x))
 # exams.html 목록(EXAMS)과 홈(index.html) '많이 찾는 시험' 미리 그리기도 같은 데이터로 갱신
-G = {'care':'국내 자격증','survey2':'국내 자격증','sonhae':'국내 자격증','kor-teach':'국내 자격증','haengjeong':'국내 자격증','youth3':'국내 자격증','tour':'국내 자격증','nongpum':'국내 자격증','bose':'국내 자격증','kita':'국내 자격증',
+G = {'care':'국내 자격증','survey2':'국내 자격증','sonhae':'국내 자격증','kor-teach':'국내 자격증','haengjeong':'국내 자격증','youth3':'국내 자격증','tour':'국내 자격증','nongpum':'국내 자격증','bose':'국내 자격증','kita':'국내 자격증','fire2':'국내 자격증',
      'ged-high':'검정고시','ged-mid':'검정고시','ged-elem':'검정고시'}
 EX = [{"id": x['id'], "name": x['name'], "sub": x['sub'], "krw": x['krw'], "usd": x['usd'], "buy": x['buy'], "g": G.get(x['id'], '해외·이민')} for x in D]
 fp = os.path.join(ROOT, 'exams.html'); h = open(fp, encoding='utf-8').read()
