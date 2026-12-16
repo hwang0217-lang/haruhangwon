@@ -8,7 +8,7 @@ GROUPS = [
     ("검정고시", "학교 밖 청소년, 다시 공부하는 어른, 어르신", ["ged-high", "ged-mid", "ged-elem"]),
     ("이민·체류", "영주·귀화, 시민권, 한국 운전면허", ["kiip", "us-citizen", "ca-citizen", "drive"]),
     ("미국 진학·취업", "영어 시험을 한국어 해설로", ["ged-us", "act", "nclex"]),
-    ("자격증", "직장인·중장년 자격증 필기", ["care", "fire2", "survey2", "sonhae", "kor-teach", "haengjeong", "youth3", "tour", "nongpum", "bose", "kita"]),
+    ("자격증", "직장인·중장년 자격증 필기", ["care", "fire1", "fire2", "survey2", "sonhae", "kor-teach", "haengjeong", "youth3", "tour", "nongpum", "bose", "kita"]),
 ]
 by = {x["id"]: x for x in D}
 assert sorted(sum((g[2] for g in GROUPS), [])) == sorted(by), "data.json 시험이 GROUPS에 다 있어야 해요"
@@ -28,7 +28,7 @@ page = f'''<!doctype html>
 <title>무료 모의고사 1회 체험 · 검정고시·KIIP·시민권·자격증 | 하루한권</title>
 <meta name="description" content="회원가입 없이 모의고사 1회와 교재 첫 단원을 무료로 풀어 보세요. 실제 시험 시간 타이머, 바로 채점, 약한 단원 안내까지 정식판과 같은 화면이에요.">
 <meta property="og:title" content="무료 모의고사 1회 체험 · 하루한권 합격플랜">
-<meta property="og:description" content="회원가입 없이 모의고사 1회와 교재 첫 단원을 무료로. 시험 21종.">
+<meta property="og:description" content="회원가입 없이 모의고사 1회와 교재 첫 단원을 무료로. 시험 22종.">
 <meta property="og:url" content="https://www.haruhangwon.kr/free">
 <meta property="og:image" content="https://www.haruhangwon.kr/og/home.png">
 <link rel="canonical" href="https://www.haruhangwon.kr/free">
@@ -62,7 +62,7 @@ h2{{font-size:20px;margin:36px 0 2px}}.gs{{color:var(--muted);margin:0 0 12px;fo
 <main class="in">
 <section class="hero">
 <h1>모의고사 1회, 무료로 먼저 풀어 보세요</h1>
-<p class="lead">사기 전에 직접 풀어 보고 결정하세요. 시험 21종 모두 모의고사 1회와 교재 첫 단원을 무료로 드려요. 정식판과 같은 화면이라 타이머, 채점, 약한 단원 안내를 그대로 써 볼 수 있어요.</p>
+<p class="lead">사기 전에 직접 풀어 보고 결정하세요. 시험 22종 모두 모의고사 1회와 교재 첫 단원을 무료로 드려요. 정식판과 같은 화면이라 타이머, 채점, 약한 단원 안내를 그대로 써 볼 수 있어요.</p>
 <ul class="pts"><li>회원가입 없음</li><li>체험에 이메일 필요 없음</li><li>설치 없음</li><li>휴대폰·컴퓨터 모두 가능</li></ul>
 </section>
 <section><h2>이렇게 해요</h2><div class="how"><div><b>시험을 골라요</b><br>아래에서 준비하는 시험의 "바로 풀어 보기"를 눌러요.</div><div><b>실전처럼 풀어요</b><br>실제 시험 시간에 맞춘 타이머로 1회를 풀어요.</div><div><b>바로 채점돼요</b><br>점수, 합격선, 약한 단원을 바로 보여 줘요.</div><div><b>마음에 들면 정식판</b><br>모의고사 10회와 교재 전체가 들어 있어요. 안 사도 괜찮아요.</div></div></section>
