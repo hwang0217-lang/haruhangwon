@@ -33,8 +33,8 @@ page = f'''<!doctype html>
 <meta property="og:url" content="https://www.haruhangwon.kr/free">
 <meta property="og:image" content="https://www.haruhangwon.kr/og/home.png">
 <link rel="canonical" href="https://www.haruhangwon.kr/free">
+<link rel="stylesheet" href="/tokens.css">
 <style>
-:root{{--bg:#F7F7F4;--card:#fff;--ink:#18202B;--muted:#5C6672;--line:#E0E2DD;--soft:#EFEFEA;--lamp:#F2B84B;--lamp-ink:#1D1606;--accent:#2D4FC4;--ok:#2F7D4F;--f-book:"Gowun Batang",serif;--f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);line-height:1.7;word-break:keep-all}}
 .in{{max-width:1120px;margin:0 auto;padding:0 16px}}
 .hero{{padding:44px 0 8px}}h1{{font-family:var(--f-book);font-size:clamp(28px,4.6vw,44px);margin:0 0 12px;line-height:1.25;text-wrap:balance}}
@@ -48,7 +48,7 @@ h2{{font-size:20px;margin:36px 0 2px}}.gs{{color:var(--muted);margin:0 0 12px;fo
 .btn.go{{background:var(--lamp);color:var(--lamp-ink);border-color:var(--lamp)}}
 .how{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px;counter-reset:s}}.how div{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}}.how div::before{{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;margin:0 8px 6px 0}}
 .alert{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:36px}}.alert h2{{margin-top:0}}
-.alert form{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}.alert input[type=email],.alert select{{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:200px}}
+.alert form{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}.alert input[type=email],.alert select{{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:200px}}
 .alert label.ck{{flex-basis:100%;font-size:13px;color:var(--muted)}}.msg{{font-size:14px;margin:8px 0 0}}
 .note{{color:var(--muted);font-size:13px;margin:36px 0;border-top:1px solid var(--line);padding-top:16px}}
 :focus-visible{{outline:3px solid var(--accent);outline-offset:3px}}

@@ -122,6 +122,16 @@
   ],
   "redirects": [
     {
+      "source": "/book",
+      "destination": "/store",
+      "permanent": true
+    },
+    {
+      "source": "/book.html",
+      "destination": "/store",
+      "permanent": true
+    },
+    {
       "source": "/((?!app/|api/app|app-home).*)",
       "has": [
         {

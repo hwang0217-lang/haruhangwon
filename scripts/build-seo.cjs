@@ -53,6 +53,15 @@ for (const [f, u] of [["index.html", "/"], ["store.html", "/store"]]) {
 // 2-1) 홈 첫 화면 책 수 (JS가 늦게 떠도 맞는 숫자)
 { const f = path.join(R, "index.html"); fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/<span id="nbooks2">\d+<\/span>/, `<span id="nbooks2">${BOOKS.length}</span>`)); }
 
+// 2-2) 결제 완료·구매 내역용 경량 책 정보 books-meta.js (표지 그리기에 필요한 값 + 표지 함수만)
+{
+  const src = fs.readFileSync(path.join(R, "books.js"), "utf8");
+  const fnStart = src.indexOf("const won = "), fnEnd = src.indexOf("/* 첫 방문 목표");
+  if (fnStart < 0 || fnEnd < 0) throw new Error("books.js에서 표지 함수 구간을 찾지 못했어요");
+  const meta = BOOKS.map(b => ({ id: b.id, cat: b.cat, title: b.title, sub: b.sub, price: b.price, pages: b.pages, cover: b.cover }));
+  fs.writeFileSync(path.join(R, "books-meta.js"), `/* 자동 생성: node scripts/build-seo.cjs (books.js를 고치면 다시 실행). 결제 완료·구매 내역 화면 전용 경량 책 정보 */\nconst BOOKS = ${JSON.stringify(meta)};\n${src.slice(fnStart, fnEnd).trim()}\n`);
+}
+
 // 3) sitemap.xml, robots.txt
 const EXAMS = JSON.parse(fs.readFileSync(path.join(R, "exam/data.json"), "utf8"));
 const urls = ["/", "/store", "/exams", "/free", ...EXAMS.map(x => `/exam/${x.id}`), ...BOOKS.map(b => `/b/${b.id}`), "/terms", "/privacy"];

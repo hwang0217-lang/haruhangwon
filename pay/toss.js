@@ -1,14 +1,12 @@
 /* 토스페이먼츠 결제 공통 (스토어 장바구니, /checkout). 키가 test_ck/live_ck면 결제창, test_gck/live_gck면 결제위젯 */
 const HRPAY=(()=>{
   let cfg=null, widgets=null;
-  const onSite=location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent");
   async function config(){if(cfg&&cfg.ready)return cfg;try{cfg=await fetch("/api/pay/config",{cache:"no-store"}).then(r=>r.json())}catch(e){cfg={ready:false}}return cfg}
   function load(){return window.TossPayments?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://js.tosspayments.com/v2/standard";s.onload=ok;s.onerror=()=>no(new Error("결제 모듈을 불러오지 못했어요."));document.head.appendChild(s)})}
   const orderId=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");const r=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>"abcdefghijkmnpqrstuvwxyz23456789"[x%32]).join("");return `HR${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`};
   // 결제 폼을 그린 직후 호출: 결제 가능 여부 문구, 위젯 키면 결제수단·약관 그리기
   async function setup(sum,{pm,agr,btn,msg}){
     widgets=null;
-    if(!onSite){msg("미리보기 화면에서는 결제가 되지 않아요.");btn.disabled=true;return}
     const c=await config();
     if(!c.ready){msg("결제 연결을 준비하고 있어요. 잠시 후 다시 시도해 주세요.");btn.disabled=true;return}
     if(c.mode==="test")msg("테스트 결제 모드예요. 실제로 돈이 빠져나가지 않고, 실제 파일 대신 안내 파일을 받아요.");
@@ -33,5 +31,5 @@ const HRPAY=(()=>{
     return TossPayments(c.clientKey).payment({customerKey:TossPayments.ANONYMOUS}).requestPayment({method:"CARD",amount:{currency:"KRW",value:q.amount},card:{flowMode:"DEFAULT"},...req});
   }
   const cancelled=e=>e&&/CANCEL/.test(e.code||"");
-  return {setup,pay,cancelled,onSite};
+  return {setup,pay,cancelled};
 })();

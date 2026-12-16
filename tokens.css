@@ -1,0 +1,37 @@
+/* 하루한권 공용 디자인 토큰. 모든 고객 페이지가 페이지 스타일보다 먼저 불러옴.
+   색·글꼴·버튼 모서리는 여기서만 바꿔요. (공통 헤더 hdr.css, 체험판 앱 /trial/* 는 각자 값을 가짐) */
+:root{
+  /* 표면·글자 */
+  --bg:#F7F7F4; --card:#FFFFFF; --soft:#EFEFEA; --ink:#18202B; --muted:#5C6672; --line:#E0E2DD;
+  /* 주 CTA(구매·담기) = 램프 노랑 */
+  --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#FBF0D9; --lamp-text:#9A6508;
+  /* 정보·포커스 */
+  --accent:#2446C7; --accent-ink:#FFFFFF; --accent-soft:#E6EBFB; --sel:#C9D4FA;
+  /* 상태 */
+  --sale:#C2361F; --badge:#B3301B; --ok:#22784A; --ex:#B4432B; --ex-bg:#FBE9E4; --mark:#FFF1A8;
+  /* 진한 패널, 책 종이 */
+  --night:#141C2B; --night-ink:#EEF0F4; --paper:#FBF8F1; --paper-ink:#2A2620;
+  /* 글꼴 */
+  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
+  --f-display:"Black Han Sans","Do Hyeon","IBM Plex Sans KR",sans-serif;
+  /* 버튼 모서리: 주 CTA는 알약, 보조 버튼은 10px */
+  --r-cta:999px; --r-btn:10px;
+  /* 손가락으로 누르기 쉬운 최소 높이 */
+  --tap:44px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F141C; --card:#171F2A; --soft:#1C2531; --ink:#E7EAEF; --muted:#9AA4B0; --line:#283241;
+  --lamp-soft:#2E2715; --lamp-text:#F2B84B;
+  --accent:#8AA0F5; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sel:#2F3F73;
+  --sale:#F07A63; --ok:#6CCB92; --ex:#F28B73; --ex-bg:#3A1F19; --mark:#5A4A12;
+  --night:#0A0F18; --paper:#1F1D19; --paper-ink:#EDE6D8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F141C; --card:#171F2A; --soft:#1C2531; --ink:#E7EAEF; --muted:#9AA4B0; --line:#283241;
+  --lamp-soft:#2E2715; --lamp-text:#F2B84B;
+  --accent:#8AA0F5; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sel:#2F3F73;
+  --sale:#F07A63; --ok:#6CCB92; --ex:#F28B73; --ex-bg:#3A1F19; --mark:#5A4A12;
+  --night:#0A0F18; --paper:#1F1D19; --paper-ink:#EDE6D8; color-scheme:dark}
+
+/* 장바구니 시트·미리보기 모달이 열린 동안 뒤 화면 스크롤 잠금 */
+body.modal-open{overflow:hidden}
