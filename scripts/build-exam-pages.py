@@ -162,6 +162,14 @@ def value(x):
 <div class="vcta"><a class="btn lamp" href="/trial/{x["id"]}.html" target="_blank" rel="noopener">무료 체험판 바로 풀어 보기</a><a class="btn ghostd" href="#buy">가격 보기</a></div>
 </section>'''
 
+def lite(x):
+    # 싼 선택지: 교재 없이 모의고사만 (data.json의 lite)
+    l = x.get('lite')
+    if not l: return ''
+    return (f'<div class="lite" id="lite"><b>교재 없이 모의고사만 풀고 싶다면</b>'
+            f'<p>{E(l["name"])}: {E(l["desc"])}</p>'
+            f'<a class="btn" href="/checkout?item=x-{x["id"]}-lite">모의고사팩 {l["krw"]:,}원 구매하기</a></div>')
+
 def page(x):
     secs = ''.join(f'<section><h2>{E(h)}</h2>{block(t)}</section>' for h, t in x['secs'])
     buy = f'<a class="btn buy" href="{E(x["buy"])}">구매하기</a>' if x.get('buy') else '<a class="btn buy" aria-disabled="true">결제 준비 중</a>'
@@ -184,7 +192,7 @@ def page(x):
 <div class="buybox"><h1>{title_html(x)}</h1><p class="lead">{E(x["one"])}</p>
 <div class="price"><span>{x["krw"]:,}원</span><small>해외 결제 ${x["usd"]}</small></div>
 <div class="acts">{buy}<a class="btn" href="/trial/{x["id"]}.html" target="_blank" rel="noopener">체험판 바로 풀어 보기</a><a class="btn" href="/trial/{x["id"]}.html" download="{x["name"].replace(" ","")}_무료체험판.html">체험판 파일 받기</a></div>
-<p class="small">체험판: 모의고사 1회 + 교재 첫 단원 · <a href="#open">기기별 여는 방법</a> · <a href="#how">어떻게 작동하나요?</a></p></div></div>
+<p class="small">체험판: 모의고사 1회 + 교재 첫 단원 · <a href="#open">기기별 여는 방법</a> · <a href="#how">어떻게 작동하나요?</a></p>{lite(x)}</div></div>
 {how(x)}
 <section class="rvx" data-rv="x-{x["id"]}" hidden></section>
 <div class="desc">{secs}{ref}</div>

@@ -32,7 +32,7 @@ form input[type=email],form input[type=text]{border:1px solid var(--line);backgr
 (async()=>{
   const id=new URLSearchParams(location.search).get("item")||"", out=$("#out");
   let item=null;
-  if(id.startsWith("x-")){try{const d=await fetch("/exam/data.json").then(r=>r.json());const x=d.find(x=>"x-"+x.id===id);if(x)item={id,exam:x.id,title:x.name+" 합격플랜",sub:x.desc,price:x.krw,files:["zip"],back:"/exam/"+x.id}}catch(e){}}
+  if(id.startsWith("x-")){try{const d=await fetch("/exam/data.json").then(r=>r.json());const x=d.find(x=>"x-"+x.id===id),l=d.find(x=>x.lite&&"x-"+x.id+"-lite"===id);if(x)item={id,exam:x.id,title:x.name+" 합격플랜",sub:x.desc,price:x.krw,files:["zip"],back:"/exam/"+x.id};else if(l)item={id,exam:l.id+"-lite",img:l.id,title:l.lite.name,sub:l.lite.desc,price:l.lite.krw,files:["zip"],back:"/exam/"+l.id}}catch(e){}}
   else{const b=BOOKS.find(b=>b.id===id);if(b)item={id,title:b.title,sub:b.sub,price:b.price,files:["pdf","epub"],back:"/b/"+b.id}}
   if(!item){out.innerHTML='<h1>상품을 찾지 못했어요</h1><p><a class="btn primary" href="/">처음으로</a></p>';return}
   const won=n=>n.toLocaleString("ko-KR")+"원";

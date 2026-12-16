@@ -5,6 +5,8 @@
     if (!id || !/^https?:$/.test(location.protocol)) return;
     var name = me.dataset.name || "합격플랜", price = Number(me.dataset.krw || 0), mocks = me.dataset.mocks || "10회";
     var buyUrl = "/checkout?item=x-" + id + "&utm_source=trial", pageUrl = "/exam/" + id;
+    /* 싼 선택지(교재 없이 모의고사만)가 있는 시험은 data-lite-krw */
+    var liteKrw = Number(me.dataset.liteKrw || 0), liteUrl = "/checkout?item=x-" + id + "-lite&utm_source=trial";
     var won = function (n) { return n.toLocaleString("ko-KR") + "원"; };
     var track = function (e) { try { window.hrTrack && window.hrTrack(e); } catch (x) {} };
     var css = document.createElement("style");
@@ -17,6 +19,7 @@
       ".hrCta .hrRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.hrCta a.hrLink{font-weight:700}" +
       ".hrLead{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(127,127,127,.4)}.hrLead input[type=email]{flex:1 1 200px;min-width:0;padding:9px 10px;border:1px solid #999;border-radius:8px;font:inherit}" +
       ".hrLead button{padding:9px 14px;border-radius:8px;border:0;background:#16202A;color:#fff;font:inherit;font-weight:700;cursor:pointer}.hrLead label.hrAgree{display:flex;gap:6px;align-items:flex-start;font-size:.85rem;margin-top:8px;line-height:1.5}.hrLead .hrMsg{font-size:.9rem;margin-top:6px;font-weight:700}" +
+      ".hrCta a.hrLite{display:block;text-align:center;font-weight:700;padding:12px 16px;margin:8px 0 4px;border:1.5px solid currentColor;border-radius:10px;text-decoration:none;color:inherit}#hrBar a.hrLiteBar{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}@media (max-width:480px){#hrBar.hasLite button.hrGhost{display:none}}" +
       ".hrRes .hrInc{margin:10px 0;padding-left:20px}.hrRes .hrInc li{margin:4px 0}.hrCta a.hrBig{display:block;text-align:center;font-size:1.05rem;padding:14px 16px;margin:12px 0 4px}.hrRes .hrNote{opacity:.75;margin:4px 0 0;font-size:.85rem}.hrMore{margin-top:12px}.hrMore summary{cursor:pointer;font-size:.9rem;opacity:.8}" +
       "#hrDlg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}#hrDlg .hrCta{background:var(--paper,#fff);color:inherit;max-width:560px;width:calc(100% - 24px);margin:0 0 90px}";
     document.head.appendChild(css);
@@ -40,8 +43,9 @@
           .catch(function () { msg.textContent = "연결이 불안정해요. 잠시 뒤 다시 해 주세요."; f.querySelector("button").disabled = false; });
       });
     }
+    function liteBtn() { return liteKrw ? '<a class="hrLite" href="' + liteUrl + '">교재 없이 모의고사만 · ' + won(liteKrw) + "</a>" : ""; }
     function cta(title, body) {
-      return '<section class="hrCta"><h2>' + title + "</h2><p>" + body + '</p><div class="hrRow"><a class="hrBuy" href="' + buyUrl + '">정식판 구매하기' + (price ? " · " + won(price) : "") + '</a><a class="hrLink" href="' + pageUrl + '">무엇이 들어 있나 보기</a></div>' + leadForm() + "</section>";
+      return '<section class="hrCta"><h2>' + title + "</h2><p>" + body + '</p><div class="hrRow"><a class="hrBuy" href="' + buyUrl + '">정식판 구매하기' + (price ? " · " + won(price) : "") + '</a><a class="hrLink" href="' + pageUrl + '">무엇이 들어 있나 보기</a></div>' + liteBtn() + leadForm() + "</section>";
     }
 
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -60,6 +64,7 @@
       return '<section class="hrCta hrRes"><h2>' + head + "</h2><p>" + lines.join("</p><p>") + "</p>" +
         '<ul class="hrInc"><li>모의고사 ' + esc(mocks) + " (체험판과 안 겹치는 " + esc(left) + " 더)</li><li>교재 전체 + 단원 문제</li><li>회차마다 자동 채점과 약한 단원 안내</li></ul>" +
         '<a class="hrBuy hrBig" href="' + buyUrl + '">정식판으로 이어서 공부하기' + (price ? " · " + won(price) : "") + "</a>" +
+        liteBtn() +
         '<p class="small hrNote">결제하면 바로 받아요. 받기 전이면 7일 안에 전액 환불돼요.</p>' +
         '<div class="hrRow"><a class="hrLink" href="' + pageUrl + '">무엇이 들어 있나 보기</a></div>' +
         '<details class="hrMore"><summary>지금 말고 나중에 — 시험 일정 알림 받기</summary>' + leadForm() + "</details></section>";
@@ -67,9 +72,10 @@
 
     var bar = document.createElement("div");
     bar.id = "hrBar";
-    bar.innerHTML = "<span>정식판: 모의고사 " + mocks + " + 교재 전체" + (price ? " · " + won(price) : "") + '</span><a href="' + buyUrl + '">구매하기</a><button type="button" class="hrGhost">시험 알림 받기</button>';
+    if (liteKrw) bar.className = "hasLite";
+    bar.innerHTML = "<span>정식판: 모의고사 " + mocks + " + 교재 전체" + (price ? " · " + won(price) : "") + '</span><a href="' + buyUrl + '">구매하기</a>' + (liteKrw ? '<a class="hrLiteBar" href="' + liteUrl + '">모의고사만 ' + won(liteKrw) + "</a>" : "") + '<button type="button" class="hrGhost">시험 알림 받기</button>';
     document.body.appendChild(bar);
-    bar.querySelector("a").addEventListener("click", function () { track("tbuy"); });
+    [].forEach.call(bar.querySelectorAll("a"), function (a) { a.addEventListener("click", function () { track("tbuy"); }); });
     bar.querySelector("button").addEventListener("click", function () {
       var d = document.createElement("div"); d.id = "hrDlg";
       d.innerHTML = cta(name + " 시험 알림", "체험판을 풀어 본 뒤 천천히 정해도 괜찮아요. 접수 시기를 놓치지 않게 알려 드릴게요.");
@@ -93,7 +99,7 @@
       else if (hero) hero.parentNode.insertBefore(wrap, hero.nextSibling);
       else app.appendChild(wrap);
       bindLead(wrap);
-      wrap.querySelector("a.hrBuy").addEventListener("click", function () { track("tbuy"); });
+      [].forEach.call(wrap.querySelectorAll("a.hrBuy, a.hrLite"), function (a) { a.addEventListener("click", function () { track("tbuy"); }); });
       if (isResult) { var key = location.hash + ebt; if (!done[key]) { done[key] = 1; track("tdone"); } }
     }
     roots.forEach(function (r) { new MutationObserver(function () { check(r); }).observe(r, { childList: true }); check(r); });
