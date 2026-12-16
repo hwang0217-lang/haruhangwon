@@ -4,7 +4,7 @@ import { login, logout, guard, json } from "../lib/admin.js";
 import { pipe, kvReady, hobj, kst, TTL } from "../lib/kv.js";
 import { catalog, toss, testMode } from "../lib/pay.js";
 import { listLeads, deleteLead } from "../lib/lead.js";
-import { naverDay } from "../lib/naver-ad.js";
+import { naverDay, naverKeywords } from "../lib/naver-ad.js";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { allReviews, setHidden } from "../lib/review.js";
 
@@ -158,6 +158,11 @@ async function handle(request) {
   if (request.method === "GET" && a === "report") {
     if (!reportKeyOk(q.get("key"))) return json(401, { message: "보고 키가 맞지 않아요." });
     try { return await report(q); } catch (e) { console.error("report", e); return json(500, { message: String(e.message || e) }); }
+  }
+  // 신간 주제 조사용 네이버 월간 검색량: GET ?a=kw&key=...&kw=키워드1,키워드2
+  if (request.method === "GET" && a === "kw") {
+    if (!reportKeyOk(q.get("key"))) return json(401, { message: "보고 키가 맞지 않아요." });
+    return json(200, await naverKeywords((q.get("kw") || "").split(",")));
   }
   if (request.method === "POST" && a === "login") return login(request);
   if (request.method === "POST" && a === "logout") return logout();
