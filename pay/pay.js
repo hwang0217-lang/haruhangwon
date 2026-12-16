@@ -7,7 +7,7 @@ const FILE_HINT={pdf:"PDF는 폰·컴퓨터 어디서나",epub:"EPUB는 전자�
 function coverOf(x){if(x.exam)return `<img src="/exam/img/${encodeURIComponent(x.img||x.exam)}-0.webp" alt="" width="44" height="33">`;const b=typeof BOOKS!=="undefined"?BOOKS.find(y=>y.id===x.id):null;return b?coverSVG(b):""}
 function booksHtml(order){
   RV_ORDERS[order.orderId]=order;
-  return `<div>${order.books.map(x=>`<div class="row"><span class="cv">${coverOf(x)}</span><span><b>${esc(x.title)}</b><span class="dl">${(x.files||["pdf","epub"]).map((f,i)=>`<a class="btn${i?"":" primary"}" href="${fileUrl(order,x.id,f)}">${FILE_LABEL[f]||f}</a>`).join("")}${x.app?`<a class="btn" href="${x.app}" target="_blank" rel="noopener">${x.exam==="fire2"?"휴대폰으로 바로 열기":"아이폰·아이패드로 열기"}</a>`:""}<button type="button" class="btn rv-open" data-rvo="${esc(order.orderId)}" data-rvid="${esc(x.id)}">후기 쓰기</button></span><span class="note">${(x.files||["pdf","epub"]).map(f=>FILE_HINT[f]).filter(Boolean).join(" · ")}</span></span></div>`).join("")}</div>`;
+  return `<div>${order.books.map(x=>`<div class="row"><span class="cv">${coverOf(x)}</span><span><b>${esc(x.title)}</b><span class="dl">${(x.files||["pdf","epub"]).map((f,i)=>`<a class="btn${i?"":" primary"}" href="${fileUrl(order,x.id,f)}">${FILE_LABEL[f]||f}</a>`).join("")}${x.app?`<a class="btn" href="${x.app}" target="_blank" rel="noopener">${/^fire[12]$/.test(x.exam)?"휴대폰으로 바로 열기":"아이폰·아이패드로 열기"}</a>`:""}<button type="button" class="btn rv-open" data-rvo="${esc(order.orderId)}" data-rvid="${esc(x.id)}">후기 쓰기</button></span><span class="note">${(x.files||["pdf","epub"]).map(f=>FILE_HINT[f]).filter(Boolean).join(" · ")}</span></span></div>`).join("")}</div>`;
 }
 function orderMeta(o){
   const t=o.approvedAt?new Date(o.approvedAt).toLocaleString("ko-KR"):"";
