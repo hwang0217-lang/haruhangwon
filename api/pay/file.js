@@ -1,6 +1,13 @@
-import { json, paidOrder, ticketOrder, readPaid, catalog, testMode } from "../../lib/pay.js";
+import { json as jsonRes, paidOrder, ticketOrder, readPaid, catalog, testMode } from "../../lib/pay.js";
 // 책 파일 내려받기: 토스에 결제 완료를 확인한 주문의 책만 풀어서 보냄
+// 버튼을 눌러 브라우저 화면으로 들어온 경우엔 JSON 대신 읽을 수 있는 안내 화면을 보여 줌
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const page = (status, msg) => new Response(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>파일을 받지 못했어요 | 하루한권</title><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/pay/pay.css"><link rel="stylesheet" href="/hdr.css"><link rel="stylesheet" href="/ko.css"></head><body><header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store">전자책</a><a href="/orders" aria-current="page">구매 내역</a></nav></div></header><main><div class="wrap"><h1>파일을 받지 못했어요</h1><p class="sub err">${esc(msg)}</p><p class="note">결제한 기기의 구매 내역에서 다시 받거나, 주문번호와 함께 고객센터(<a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a>)로 알려 주세요. 바로 도와드릴게요.</p><p><a class="btn primary" href="/orders">구매 내역으로 가기</a></p></div></main></body></html>`,
+  { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+
 export async function GET(request) {
+  const wantsPage = (request.headers.get("accept") || "").includes("text/html");
+  const json = (status, body) => wantsPage ? page(status, body.message) : jsonRes(status, body);
   const u = new URL(request.url), orderId = u.searchParams.get("order"), id = u.searchParams.get("id"), ext = u.searchParams.get("f");
   const t = u.searchParams.get("t");
   const o = t ? await ticketOrder(t) : await paidOrder(orderId);

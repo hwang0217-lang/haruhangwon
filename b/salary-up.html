@@ -15,27 +15,12 @@
 <link rel="canonical" href="https://www.haruhangwon.kr/b/salary-up">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"연봉, 말 한마디 차이로 달라진다","description":"연봉 인상률 1~2%포인트 차이가 10년 뒤 어떤 차이를 만드는지 숫자로 보여 주고, 내 시장 가치를 조사하는 방법을 안내합니다. 성과를 숫자로 바꾸는 공식, 한 장 자료, 면담 대본과 반론 대답, 연봉 외 보상 협상까지 지금 회사에서 쓰는 방법을 정리했습니다. 이직 희망 연봉 질문, 오퍼 검토·조정 메일, 카운터 오퍼, 프리랜서 단가 협상, 1년 연봉 로드맵을 담았습니다.","image":"https://www.haruhangwon.kr/og/salary-up.png","category":"커리어","brand":{"@type":"Brand","name":"하루한권"},"offers":{"@type":"Offer","url":"https://www.haruhangwon.kr/b/salary-up","priceCurrency":"KRW","price":14900,"availability":"https://schema.org/InStock"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141C2B%27/%3E%3Crect x=%278%27 y=%277%27 width=%2716%27 height=%2718%27 rx=%272%27 fill=%27%23F2B84B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/tokens.css">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>연봉, 말 한마디 차이로 달라진다 | 하루한권</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap">
 <style>
 /* Layout: a bookshop counter — the cover held still on the left with the price, the reading pitch scrolling on the right */
-:root{
-  --bg:#F6F7F9; --card:#FFFFFF; --ink:#16202A; --muted:#56616C; --line:#DFE3E8;
-  --accent:#2446C7; --accent-ink:#FFFFFF; --accent-soft:#E6EBFB; --sale:#B3301B; --paper:#FBF8F1; --paper-ink:#2A2620; --sel:#C9D4FA;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#FBF0D9; --ok:#22784A;
-  --f-display:"Black Han Sans","IBM Plex Sans KR",sans-serif;
-  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
-  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}
 *{box-sizing:border-box}
 ::selection{background:var(--sel);color:var(--ink)}
 html{scrollbar-color:var(--line) var(--bg);scroll-behavior:smooth;scroll-padding-top:120px}
@@ -51,8 +36,8 @@ header .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 :root[data-theme="light"] .logo span{color:#B57A10}
 header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
 header nav a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:10px;padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:var(--r-btn);padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{border-radius:var(--r-cta);background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
 .btn:hover{border-color:var(--ink)}.btn.primary:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* layout */
@@ -90,7 +75,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +173,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +186,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -210,8 +196,8 @@ footer b{color:var(--ink)}
 <script src="/reviews.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>연봉, 말 한마디 차이로 달라진다</h1><p class="subtitle">연봉 협상·이직 처우 협의 실전 대본</p><ul class="metaline"><li>17장 · 71쪽</li><li>EPUB · PDF</li></ul></div></section><aside class="side"><div class="buy"><div class="price"><span class="now">14,900원</span></div><a class="btn primary" href="/checkout?item=salary-up">14,900원 바로 받기</a></div></aside><article class="main"><ul class="summary"><li>연봉 인상률 1~2%포인트 차이가 10년 뒤 어떤 차이를 만드는지 숫자로 보여 주고, 내 시장 가치를 조사하는 방법을 안내합니다.</li><li>성과를 숫자로 바꾸는 공식, 한 장 자료, 면담 대본과 반론 대답, 연봉 외 보상 협상까지 지금 회사에서 쓰는 방법을 정리했습니다.</li><li>이직 희망 연봉 질문, 오퍼 검토·조정 메일, 카운터 오퍼, 프리랜서 단가 협상, 1년 연봉 로드맵을 담았습니다.</li></ul><section><h2>이런 고민, 해 보셨나요?</h2><ul class="pains"><li>연봉 협상 자리에서 무슨 말을 해야 할지 모르겠다.</li><li>이직할 때 희망 연봉을 얼마로 말해야 할지 모르겠다.</li><li>성과는 냈는데 숫자로 설명하기 어렵다.</li><li>오퍼를 받았는데 바로 수락해야 할지 고민이다.</li></ul></section><section><h2>이런 분께 추천합니다</h2><ul class="who"><li>연봉 협상을 앞둔 직장인</li><li>이직 처우 협의 중인 분</li><li>3~10년 차 실무자</li><li>단가를 올리고 싶은 프리랜서</li></ul></section><section id="s-toc"><h2>목차</h2><div class="toc"><div class="ch"><div class="no">01</div><div><b>연봉은 협상의 결과다</b><ul><li>1% 차이가 10년 뒤 만드는 차이</li><li>회사가 연봉을 정하는 방식</li><li>협상은 싸움이 아니다</li></ul></div></div><div class="ch"><div class="no">02</div><div><b>내 시장 가치 알아보기</b><ul><li>시장 가치를 모르면 협상할 수 없다</li><li>연봉 정보를 찾는 곳</li><li>세 개의 숫자 정하기</li></ul></div></div><div class="ch"><div class="no">03</div><div><b>성과를 숫자로 만드는 법</b><ul><li>&quot;열심히 했습니다&quot;는 근거가 아니다</li><li>성과를 숫자로 바꾸는 공식</li><li>숫자가 없는 직무라면</li></ul></div></div><div class="ch"><div class="no">04</div><div><b>연봉 협상 면담 준비</b><ul><li>언제 이야기할까</li><li>누구와 이야기할까</li><li>한 장 자료 구성</li></ul></div></div><div class="ch"><div class="no">05</div><div><b>협상 대본: 지금 회사</b><ul><li>면담 요청하기</li><li>시작: 성과로 열기</li><li>본론: 숫자를 먼저 말하기</li></ul></div></div><div class="ch"><div class="no">06</div><div><b>반론에 답하기</b><ul><li>자주 듣는 반론과 대답</li><li>침묵을 견디기</li><li>반론 연습표</li></ul></div></div><div class="ch"><div class="no">07</div><div><b>연봉 말고 받을 수 있는 것</b><ul><li>총보상으로 보기</li><li>약속은 기록으로</li></ul></div></div><div class="ch"><div class="no">08</div><div><b>이직 처우 협의의 구조</b><ul><li>이직이 연봉을 크게 바꾸는 이유</li><li>처우 협의 흐름</li><li>희망 연봉 질문에 답하기</li></ul></div></div><div class="ch"><div class="no">09</div><div><b>오퍼 협상 대본</b><ul><li>오퍼를 받으면 바로 수락하지 않는다</li><li>오퍼 검토 체크리스트</li><li>조정 요청하기</li></ul></div></div><div class="ch"><div class="no">10</div><div><b>카운터 오퍼와 퇴사 협상</b><ul><li>카운터 오퍼란</li><li>이직을 협상 카드로 쓰는 것</li><li>깔끔하게 떠나기</li></ul></div></div><div class="ch"><div class="no">11</div><div><b>승진과 직무 이동으로 연봉 올리기</b><ul><li>연봉 밴드의 천장</li><li>승진 준비</li><li>사내 직무 이동</li></ul></div></div><div class="ch"><div class="no">12</div><div><b>연봉 구조와 실수령액 이해하기</b><ul><li>연봉이라는 말의 여러 뜻</li><li>실수령액은 왜 적을까</li><li>연봉 인상과 실수령 증가 (가상 계산)</li></ul></div></div><div class="ch"><div class="no">13</div><div><b>글로 하는 협상: 메일 템플릿</b><ul><li>왜 글로 남기나</li><li>템플릿 1: 면담 전 자료 보내기</li><li>템플릿 2: 면담 후 합의 정리</li></ul></div></div><div class="ch"><div class="no">14</div><div><b>프리랜서·계약직 단가 협상</b><ul><li>단가는 연봉보다 협상 여지가 크다</li><li>내 최저 단가 계산</li><li>단가 협상 문장</li></ul></div></div><div class="ch"><div class="no">15</div><div><b>1년 연봉 상승 로드맵</b><ul><li>협상은 1년짜리 프로젝트</li><li>분기별 점검 질문</li><li>이직을 함께 준비하는 경우</li></ul></div></div><div class="ch"><div class="no">16</div><div><b>가상 사례로 보는 협상</b><ul><li>가상 사례 1: 3년 차 마케터 J씨</li><li>가상 사례 2: 이직하는 개발자 K씨</li><li>가상 사례 3: 협상이 어려운 회사의 L씨</li></ul></div></div><div class="ch"><div class="no">17</div><div><b>연봉 협상 자주 묻는 질문</b><ul></ul></div></div></div></section><section><h2>읽고 나면 이렇게 됩니다</h2><ul class="outcomes"><li>목표·기대·최저선 세 숫자와 한 장 자료를 만듭니다.</li><li>면담 대본과 반론 대답을 연습합니다.</li><li>오퍼 비교표와 메일 템플릿으로 처우 협의를 진행합니다.</li></ul></section><section id="faq"><h2>자주 묻는 질문</h2><div class="faqbox"><details><summary>연봉 인상을 보장하나요?</summary><p>아닙니다. 회사마다 보상 체계가 달라 결과를 보장할 수 없으며, 준비와 대화 방법을 안내합니다.</p></details><details><summary>신입에게도 도움이 되나요?</summary><p>신입은 협상 여지가 작은 편이지만 성과 기록, 오퍼 검토, 처우 확인 방법은 그대로 쓸 수 있습니다.</p></details></div></section></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>
@@ -234,14 +220,13 @@ const COMMON_FAQ=[
 const ARROW='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const LOCK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>';
 const WHEN=["오늘","이번 주","한 달 뒤"];
-const STORE=location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")?"/store":"#";
 function priceHtml(b){return `<div class="price">${b.was?`<span class="off">${off(b)}%</span>`:""}<span class="now">${won(b.price)}</span><span class="once">${b.was?`<s>${won(b.was)}</s>`:""}<span>한 번 결제 · 평생 소장</span></span></div>`}
 const chHtml=(c,i)=>`<div class="ch"><div class="no">${String(i+1).padStart(2,"0")}</div><div><b>${c[0]}</b><ul>${c.slice(1).map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`;
 function render(){
   const id=(location.hash||"").slice(1)||window.BOOK_ID||"";
   const b=BOOKS.find(x=>x.id===id)||BOOKS[0];
   document.title=b.title+" | 하루한권";
-  const buyHref=STORE==="#"?"#"+b.id:"/store#buy-"+b.id;
+  const buyHref="/checkout?item="+encodeURIComponent(b.id);
   app.innerHTML=`
   <section class="top">
     <div class="cover">${coverSVG(b)}</div>
@@ -256,7 +241,7 @@ function render(){
       <div class="head"><div class="cover">${coverSVG(b)}</div><b>${b.title}</b></div>
       ${priceHtml(b)}
       <a class="btn primary" href="${buyHref}">${won(b.price)} 바로 받기 ${ARROW}</a>
-      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="${STORE==="#"?"#"+b.id:"/store#set-"+g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
+      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="/store#set-${g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
       <button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}">${HEART}<span>찜하기</span></button>
       <div class="gethead">${LOCK}<span>결제하면 바로 열리는 파일 2개</span></div>
       <ul class="getfiles">
@@ -306,7 +291,7 @@ function render(){
     </section>
     <section>
       <h2>같은 분야 다른 책</h2>
-      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="${STORE==="#"?"#"+x.id:"/b/"+x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
+      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="/b/${x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
     </section>
   </article>`;
   bar.innerHTML=`<span class="thumb">${coverSVG(b)}</span><span class="pb"><b>${b.was?`<span>${off(b)}%</span>`:""}${won(b.price)}</b><small>EPUB·PDF 즉시 · 7일 환불</small></span><button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}" aria-label="찜하기">${HEART}</button><a class="btn primary" href="${buyHref}">바로 받기</a>`;

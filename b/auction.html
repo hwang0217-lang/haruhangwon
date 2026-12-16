@@ -15,27 +15,12 @@
 <link rel="canonical" href="https://www.haruhangwon.kr/b/auction">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"시세보다 싸게? 법원 경매 첫 입찰","description":"법원 경매가 어떻게 진행되는지, 유찰과 최저매각가격, 경매의 장점과 위험을 먼저 정리합니다. 매각물건명세서·현황조사서·감정평가서 읽기, 말소기준권리와 임차인 대항력으로 인수할 위험을 거르는 권리분석을 가상 예시로 연습합니다. 현장 조사, 총비용 계산, 최대 입찰가 정하기, 입찰표 작성 실수 방지, 낙찰 후 절차와 협의 명도, 모의 입찰 훈련까지 담았습니다.","image":"https://www.haruhangwon.kr/og/auction.png","category":"부동산","brand":{"@type":"Brand","name":"하루한권"},"offers":{"@type":"Offer","url":"https://www.haruhangwon.kr/b/auction","priceCurrency":"KRW","price":17900,"availability":"https://schema.org/InStock"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141C2B%27/%3E%3Crect x=%278%27 y=%277%27 width=%2716%27 height=%2718%27 rx=%272%27 fill=%27%23F2B84B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/tokens.css">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>시세보다 싸게? 법원 경매 첫 입찰 | 하루한권</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap">
 <style>
 /* Layout: a bookshop counter — the cover held still on the left with the price, the reading pitch scrolling on the right */
-:root{
-  --bg:#F6F7F9; --card:#FFFFFF; --ink:#16202A; --muted:#56616C; --line:#DFE3E8;
-  --accent:#2446C7; --accent-ink:#FFFFFF; --accent-soft:#E6EBFB; --sale:#B3301B; --paper:#FBF8F1; --paper-ink:#2A2620; --sel:#C9D4FA;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#FBF0D9; --ok:#22784A;
-  --f-display:"Black Han Sans","IBM Plex Sans KR",sans-serif;
-  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
-  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}
 *{box-sizing:border-box}
 ::selection{background:var(--sel);color:var(--ink)}
 html{scrollbar-color:var(--line) var(--bg);scroll-behavior:smooth;scroll-padding-top:120px}
@@ -51,8 +36,8 @@ header .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 :root[data-theme="light"] .logo span{color:#B57A10}
 header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
 header nav a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:10px;padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:var(--r-btn);padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{border-radius:var(--r-cta);background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
 .btn:hover{border-color:var(--ink)}.btn.primary:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* layout */
@@ -90,7 +75,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +173,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +186,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -210,8 +196,8 @@ footer b{color:var(--ink)}
 <script src="/reviews.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>시세보다 싸게? 법원 경매 첫 입찰</h1><p class="subtitle">권리분석·입찰표·명도까지 직장인 입문</p><ul class="metaline"><li>19장 · 72쪽</li><li>EPUB · PDF</li></ul></div></section><aside class="side"><div class="buy"><div class="price"><span class="now">17,900원</span></div><a class="btn primary" href="/checkout?item=auction">17,900원 바로 받기</a></div></aside><article class="main"><ul class="summary"><li>법원 경매가 어떻게 진행되는지, 유찰과 최저매각가격, 경매의 장점과 위험을 먼저 정리합니다.</li><li>매각물건명세서·현황조사서·감정평가서 읽기, 말소기준권리와 임차인 대항력으로 인수할 위험을 거르는 권리분석을 가상 예시로 연습합니다.</li><li>현장 조사, 총비용 계산, 최대 입찰가 정하기, 입찰표 작성 실수 방지, 낙찰 후 절차와 협의 명도, 모의 입찰 훈련까지 담았습니다.</li></ul><section><h2>이런 고민, 해 보셨나요?</h2><ul class="pains"><li>경매로 싸게 사고 싶은데 어디서부터 공부해야 할지 모르겠다.</li><li>권리분석이 너무 어렵다.</li><li>낙찰 후 명도가 걱정된다.</li><li>입찰가를 어떻게 정하는지 모르겠다.</li></ul></section><section><h2>이런 분께 추천합니다</h2><ul class="who"><li>경매에 처음 관심이 생긴 직장인</li><li>실거주 아파트를 경매로 알아보는 분</li><li>권리분석 기초를 정리하고 싶은 분</li><li>모의 입찰부터 연습하고 싶은 분</li></ul></section><section id="s-toc"><h2>목차</h2><div class="toc"><div class="ch"><div class="no">01</div><div><b>경매는 어떻게 돌아가나</b><ul><li>경매가 생기는 이유</li><li>경매 진행 흐름</li><li>경매와 공매</li></ul></div></div><div class="ch"><div class="no">02</div><div><b>경매의 장점과 위험</b><ul><li>경매로 얻을 수 있는 것</li><li>반드시 알아야 할 위험</li><li>경매가 맞는 사람</li></ul></div></div><div class="ch"><div class="no">03</div><div><b>물건 찾기와 사건 번호 읽기</b><ul><li>어디서 찾나</li><li>사건 번호 읽기</li><li>처음 볼 물건 고르는 기준</li></ul></div></div><div class="ch"><div class="no">04</div><div><b>법원 서류 3종 읽기</b><ul><li>매각물건명세서</li><li>현황조사서</li><li>감정평가서</li></ul></div></div><div class="ch"><div class="no">05</div><div><b>권리분석 1: 말소기준권리</b><ul><li>권리분석의 목적</li><li>말소기준권리란</li><li>기본 원칙</li></ul></div></div><div class="ch"><div class="no">06</div><div><b>권리분석 2: 임차인</b><ul><li>임차인 분석이 가장 중요하다</li><li>대항력 판단</li><li>선순위 임차인이 있다면</li></ul></div></div><div class="ch"><div class="no">07</div><div><b>배당 순서 이해하기</b><ul><li>왜 배당을 알아야 하나</li><li>배당 순서 (단순화)</li><li>가상 배당 계산</li></ul></div></div><div class="ch"><div class="no">08</div><div><b>경매 공부 30일 계획</b><ul><li>첫 입찰 전 30일</li><li>매일 30분 루틴</li><li>공부할 때 기록할 것</li></ul></div></div><div class="ch"><div class="no">09</div><div><b>초보자가 피해야 할 물건</b><ul><li>피해야 할 신호</li><li>'특수물건'은 공부 뒤에</li><li>첫 물건 필터</li></ul></div></div><div class="ch"><div class="no">10</div><div><b>현장 조사</b><ul><li>왜 현장에 가야 하나</li><li>현장 조사 체크리스트</li><li>점유자 접촉은 신중하게</li></ul></div></div><div class="ch"><div class="no">11</div><div><b>비용 계산과 대출</b><ul><li>낙찰가 외에 드는 돈</li><li>총비용 계산표</li><li>경락잔금대출</li></ul></div></div><div class="ch"><div class="no">12</div><div><b>입찰가 정하기</b><ul><li>입찰가를 정하는 순서</li><li>낙찰가율 참고</li><li>끝자리 전략</li></ul></div></div><div class="ch"><div class="no">13</div><div><b>입찰 당일과 입찰표 쓰기</b><ul><li>준비물</li><li>당일 순서</li><li>입찰표 작성 주의</li></ul></div></div><div class="ch"><div class="no">14</div><div><b>낙찰 후 절차</b><ul><li>낙찰부터 소유권 이전까지</li><li>매각불허가가 될 수 있는 경우</li><li>대금 미납의 결과</li></ul></div></div><div class="ch"><div class="no">15</div><div><b>명도: 점유자와 이야기하기</b><ul><li>명도란</li><li>명도의 두 길</li><li>인도명령</li></ul></div></div><div class="ch"><div class="no">16</div><div><b>낙찰 이후 활용 계획</b><ul><li>세 가지 선택</li><li>세금 확인</li></ul></div></div><div class="ch"><div class="no">17</div><div><b>모의 입찰 훈련</b><ul><li>실제 돈 없이 연습하기</li><li>모의 입찰 기록표</li><li>법정 견학</li></ul></div></div><div class="ch"><div class="no">18</div><div><b>가상 사례로 보는 첫 입찰</b><ul><li>가상 사례 1: 여섯 번 떨어진 S씨</li><li>가상 사례 2: 피해 간 T씨</li><li>가상 사례 3: 협의 명도한 U씨</li></ul></div></div><div class="ch"><div class="no">19</div><div><b>경매 자주 묻는 질문</b><ul></ul></div></div></div></section><section><h2>읽고 나면 이렇게 됩니다</h2><ul class="outcomes"><li>말소기준권리와 임차인 대항력을 스스로 판단합니다.</li><li>총비용 계산표로 최대 입찰가를 정합니다.</li><li>모의 입찰 5건으로 첫 실전 입찰을 준비합니다.</li></ul></section><section id="faq"><h2>자주 묻는 질문</h2><div class="faqbox"><details><summary>경매로 시세보다 싸게 살 수 있나요?</summary><p>가능성은 있지만 보장되지 않습니다. 권리·비용·명도를 잘못 계산하면 오히려 비싸게 살 수 있어 그 계산법을 다룹니다.</p></details><details><summary>유치권 같은 특수물건도 다루나요?</summary><p>초보자가 피해야 할 신호로 소개하며, 특수물건 투자 방법은 다루지 않습니다.</p></details></div></section></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>
@@ -234,14 +220,13 @@ const COMMON_FAQ=[
 const ARROW='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const LOCK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>';
 const WHEN=["오늘","이번 주","한 달 뒤"];
-const STORE=location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")?"/store":"#";
 function priceHtml(b){return `<div class="price">${b.was?`<span class="off">${off(b)}%</span>`:""}<span class="now">${won(b.price)}</span><span class="once">${b.was?`<s>${won(b.was)}</s>`:""}<span>한 번 결제 · 평생 소장</span></span></div>`}
 const chHtml=(c,i)=>`<div class="ch"><div class="no">${String(i+1).padStart(2,"0")}</div><div><b>${c[0]}</b><ul>${c.slice(1).map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`;
 function render(){
   const id=(location.hash||"").slice(1)||window.BOOK_ID||"";
   const b=BOOKS.find(x=>x.id===id)||BOOKS[0];
   document.title=b.title+" | 하루한권";
-  const buyHref=STORE==="#"?"#"+b.id:"/store#buy-"+b.id;
+  const buyHref="/checkout?item="+encodeURIComponent(b.id);
   app.innerHTML=`
   <section class="top">
     <div class="cover">${coverSVG(b)}</div>
@@ -256,7 +241,7 @@ function render(){
       <div class="head"><div class="cover">${coverSVG(b)}</div><b>${b.title}</b></div>
       ${priceHtml(b)}
       <a class="btn primary" href="${buyHref}">${won(b.price)} 바로 받기 ${ARROW}</a>
-      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="${STORE==="#"?"#"+b.id:"/store#set-"+g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
+      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="/store#set-${g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
       <button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}">${HEART}<span>찜하기</span></button>
       <div class="gethead">${LOCK}<span>결제하면 바로 열리는 파일 2개</span></div>
       <ul class="getfiles">
@@ -306,7 +291,7 @@ function render(){
     </section>
     <section>
       <h2>같은 분야 다른 책</h2>
-      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="${STORE==="#"?"#"+x.id:"/b/"+x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
+      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="/b/${x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
     </section>
   </article>`;
   bar.innerHTML=`<span class="thumb">${coverSVG(b)}</span><span class="pb"><b>${b.was?`<span>${off(b)}%</span>`:""}${won(b.price)}</b><small>EPUB·PDF 즉시 · 7일 환불</small></span><button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}" aria-label="찜하기">${HEART}</button><a class="btn primary" href="${buyHref}">바로 받기</a>`;

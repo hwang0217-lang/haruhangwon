@@ -15,27 +15,12 @@
 <link rel="canonical" href="https://www.haruhangwon.kr/b/emoticon">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"낙서 한 장, 이모티콘 작가 데뷔까지","description":"출시된 이모티콘 분석으로 '누가, 언제, 어떤 대화에서 쓸까'를 찾고 한 문장 기획을 만드는 법부터 시작합니다. 캐릭터 시트, 32칸 대사표, 작은 화면에서 읽히는 그림 원칙, 움직이는 이모티콘의 프레임·용량 관리까지 제작 과정을 담았습니다. 제안서 쓰기, 미승인 원인 점검표, 승인 후 계약서 확인, 저작권·글꼴·AI 이미지 주의, 세금과 8주 계획까지 정리했습니다.","image":"https://www.haruhangwon.kr/og/emoticon.png","category":"부업","brand":{"@type":"Brand","name":"하루한권"},"offers":{"@type":"Offer","url":"https://www.haruhangwon.kr/b/emoticon","priceCurrency":"KRW","price":14900,"availability":"https://schema.org/InStock"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141C2B%27/%3E%3Crect x=%278%27 y=%277%27 width=%2716%27 height=%2718%27 rx=%272%27 fill=%27%23F2B84B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/tokens.css">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>낙서 한 장, 이모티콘 작가 데뷔까지 | 하루한권</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap">
 <style>
 /* Layout: a bookshop counter — the cover held still on the left with the price, the reading pitch scrolling on the right */
-:root{
-  --bg:#F6F7F9; --card:#FFFFFF; --ink:#16202A; --muted:#56616C; --line:#DFE3E8;
-  --accent:#2446C7; --accent-ink:#FFFFFF; --accent-soft:#E6EBFB; --sale:#B3301B; --paper:#FBF8F1; --paper-ink:#2A2620; --sel:#C9D4FA;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#FBF0D9; --ok:#22784A;
-  --f-display:"Black Han Sans","IBM Plex Sans KR",sans-serif;
-  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
-  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}
 *{box-sizing:border-box}
 ::selection{background:var(--sel);color:var(--ink)}
 html{scrollbar-color:var(--line) var(--bg);scroll-behavior:smooth;scroll-padding-top:120px}
@@ -51,8 +36,8 @@ header .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 :root[data-theme="light"] .logo span{color:#B57A10}
 header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
 header nav a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:10px;padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:var(--r-btn);padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{border-radius:var(--r-cta);background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
 .btn:hover{border-color:var(--ink)}.btn.primary:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* layout */
@@ -90,7 +75,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +173,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +186,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -210,8 +196,8 @@ footer b{color:var(--ink)}
 <script src="/reviews.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>낙서 한 장, 이모티콘 작가 데뷔까지</h1><p class="subtitle">캐릭터 기획·제작·제안부터 승인 후 관리까지</p><ul class="metaline"><li>17장 · 76쪽</li><li>EPUB · PDF</li></ul></div></section><aside class="side"><div class="buy"><div class="price"><span class="now">14,900원</span></div><a class="btn primary" href="/checkout?item=emoticon">14,900원 바로 받기</a></div></aside><article class="main"><ul class="summary"><li>출시된 이모티콘 분석으로 '누가, 언제, 어떤 대화에서 쓸까'를 찾고 한 문장 기획을 만드는 법부터 시작합니다.</li><li>캐릭터 시트, 32칸 대사표, 작은 화면에서 읽히는 그림 원칙, 움직이는 이모티콘의 프레임·용량 관리까지 제작 과정을 담았습니다.</li><li>제안서 쓰기, 미승인 원인 점검표, 승인 후 계약서 확인, 저작권·글꼴·AI 이미지 주의, 세금과 8주 계획까지 정리했습니다.</li></ul><section><h2>이런 고민, 해 보셨나요?</h2><ul class="pains"><li>그림 실력이 부족해서 시작을 못 하겠다.</li><li>제안했는데 미승인 메일만 받았다.</li><li>32개를 뭘로 채워야 할지 모르겠다.</li><li>승인되면 계약서와 세금은 어떻게 하나 막막하다.</li></ul></section><section><h2>이런 분께 추천합니다</h2><ul class="who"><li>이모티콘 작가에 도전하고 싶은 직장인·학생</li><li>미승인을 받고 원인을 찾는 분</li><li>육아 중 집에서 할 부업을 찾는 분</li><li>캐릭터로 굿즈·SNS 사업을 키우고 싶은 분</li></ul></section><section id="s-toc"><h2>목차</h2><div class="toc"><div class="ch"><div class="no">01</div><div><b>이모티콘 부업의 현실</b><ul><li>왜 이모티콘인가</li><li>알고 시작해야 할 현실</li><li>이 책이 안내하는 길</li></ul></div></div><div class="ch"><div class="no">02</div><div><b>이모티콘 플랫폼 한눈에 보기</b><ul><li>대표적인 판매 경로</li><li>플랫폼마다 다른 것</li><li>어디서부터 시작할까</li></ul></div></div><div class="ch"><div class="no">03</div><div><b>팔리는 이모티콘은 쓰임이 있다</b><ul><li>쓰임이란</li><li>쓰임을 찾는 세 가지 방법</li><li>인기 이모티콘 분석표</li></ul></div></div><div class="ch"><div class="no">04</div><div><b>캐릭터 만들기</b><ul><li>캐릭터 한 장 설정표</li><li>작은 화면에서 읽히는 캐릭터</li><li>그림 실력이 걱정된다면</li></ul></div></div><div class="ch"><div class="no">05</div><div><b>대사 목록 짜기</b><ul><li>왜 대사부터 정하나</li><li>대사 분류와 비율</li><li>대사 쓰기 원칙</li></ul></div></div><div class="ch"><div class="no">06</div><div><b>도구와 작업 환경</b><ul><li>필요한 장비</li><li>그리기 앱 고르는 기준</li><li>캔버스 설정</li></ul></div></div><div class="ch"><div class="no">07</div><div><b>멈춰 있는 이모티콘 그리기</b><ul><li>작업 순서</li><li>32개를 일관되게 그리는 요령</li><li>글자 넣기</li></ul></div></div><div class="ch"><div class="no">08</div><div><b>움직이는 이모티콘 만들기</b><ul><li>움직임이 주는 차이</li><li>기본 개념</li><li>쉬운 움직임부터</li></ul></div></div><div class="ch"><div class="no">09</div><div><b>제안서 준비와 제출</b><ul><li>제출 전 준비물</li><li>제목 짓기</li><li>설명 쓰기</li></ul></div></div><div class="ch"><div class="no">10</div><div><b>미승인 메일을 받았을 때</b><ul><li>미승인은 끝이 아니다</li><li>원인 추정 점검표</li><li>다시 제안하는 세 가지 방법</li></ul></div></div><div class="ch"><div class="no">11</div><div><b>승인 후 출시 준비</b><ul><li>승인 메일 다음 단계</li><li>계약서에서 꼭 볼 것</li><li>최종 파일 작업 점검</li></ul></div></div><div class="ch"><div class="no">12</div><div><b>출시 후 알리기와 관리</b><ul><li>출시 첫 주가 중요한 이유</li><li>알리는 방법</li><li>판매 기록</li></ul></div></div><div class="ch"><div class="no">13</div><div><b>저작권·상표·계약 주의</b><ul><li>내가 만든 캐릭터의 권리</li><li>남의 권리를 침해하지 않기</li><li>공동 작업이라면</li></ul></div></div><div class="ch"><div class="no">14</div><div><b>수입과 세금</b><ul><li>수입이 들어오는 구조</li><li>세금의 기본</li><li>경비로 인정될 수 있는 것</li></ul></div></div><div class="ch"><div class="no">15</div><div><b>하루 1시간 8주 계획</b><ul><li>전체 흐름</li><li>주간 체크</li><li>시간이 부족할 때</li></ul></div></div><div class="ch"><div class="no">16</div><div><b>가상 사례</b><ul><li>가상 사례 1: 직장인 A씨의 세 번째 제안</li><li>가상 사례 2: 육아 중인 B씨의 틈새 기획</li><li>가상 사례 3: 대학생 C씨의 움직임 연습</li></ul></div></div><div class="ch"><div class="no">17</div><div><b>자주 묻는 질문</b><ul><li>시작과 실력</li><li>제안과 심사</li><li>수입</li></ul></div></div></div></section><section><h2>읽고 나면 이렇게 됩니다</h2><ul class="outcomes"><li>한 문장 기획서와 캐릭터 시트를 완성합니다.</li><li>실제 대화 기반 32칸 대사표를 만듭니다.</li><li>8주 계획표로 첫 제안까지 진행합니다.</li></ul></section><section id="faq"><h2>자주 묻는 질문</h2><div class="faqbox"><details><summary>승인을 보장하나요?</summary><p>아닙니다. 승인은 플랫폼 심사에 달려 있으며, 이 책은 승인 가능성을 높이는 기획·제작 방법과 미승인 후 고치는 법을 안내합니다.</p></details><details><summary>제안 규격은 최신인가요?</summary><p>규격은 자주 바뀌므로 책에는 예시만 담고, 제작 전에 공식 가이드를 다시 확인하도록 안내합니다.</p></details></div></section></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>
@@ -234,14 +220,13 @@ const COMMON_FAQ=[
 const ARROW='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const LOCK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>';
 const WHEN=["오늘","이번 주","한 달 뒤"];
-const STORE=location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")?"/store":"#";
 function priceHtml(b){return `<div class="price">${b.was?`<span class="off">${off(b)}%</span>`:""}<span class="now">${won(b.price)}</span><span class="once">${b.was?`<s>${won(b.was)}</s>`:""}<span>한 번 결제 · 평생 소장</span></span></div>`}
 const chHtml=(c,i)=>`<div class="ch"><div class="no">${String(i+1).padStart(2,"0")}</div><div><b>${c[0]}</b><ul>${c.slice(1).map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`;
 function render(){
   const id=(location.hash||"").slice(1)||window.BOOK_ID||"";
   const b=BOOKS.find(x=>x.id===id)||BOOKS[0];
   document.title=b.title+" | 하루한권";
-  const buyHref=STORE==="#"?"#"+b.id:"/store#buy-"+b.id;
+  const buyHref="/checkout?item="+encodeURIComponent(b.id);
   app.innerHTML=`
   <section class="top">
     <div class="cover">${coverSVG(b)}</div>
@@ -256,7 +241,7 @@ function render(){
       <div class="head"><div class="cover">${coverSVG(b)}</div><b>${b.title}</b></div>
       ${priceHtml(b)}
       <a class="btn primary" href="${buyHref}">${won(b.price)} 바로 받기 ${ARROW}</a>
-      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="${STORE==="#"?"#"+b.id:"/store#set-"+g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
+      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="/store#set-${g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
       <button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}">${HEART}<span>찜하기</span></button>
       <div class="gethead">${LOCK}<span>결제하면 바로 열리는 파일 2개</span></div>
       <ul class="getfiles">
@@ -306,7 +291,7 @@ function render(){
     </section>
     <section>
       <h2>같은 분야 다른 책</h2>
-      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="${STORE==="#"?"#"+x.id:"/b/"+x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
+      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="/b/${x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
     </section>
   </article>`;
   bar.innerHTML=`<span class="thumb">${coverSVG(b)}</span><span class="pb"><b>${b.was?`<span>${off(b)}%</span>`:""}${won(b.price)}</b><small>EPUB·PDF 즉시 · 7일 환불</small></span><button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}" aria-label="찜하기">${HEART}</button><a class="btn primary" href="${buyHref}">바로 받기</a>`;

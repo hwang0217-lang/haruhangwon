@@ -15,27 +15,12 @@
 <link rel="canonical" href="https://www.haruhangwon.kr/b/gym-90">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"헬스장 첫 90일 몸 만들기","description":"주 3회, 한 번에 60분 안쪽으로 끝나는 전신 루틴 A·B와 대체 동작표를 드립니다. 언제 얼마나 무게를 올릴지 정해 둔 12주 진행표로 혼자서도 꾸준히 늘립니다. 체중별 단백질 표, 직장인 1주 식단표, 편의점 조합과 90일 기록장을 수록했습니다.","image":"https://www.haruhangwon.kr/og/gym-90.png","category":"건강","brand":{"@type":"Brand","name":"하루한권"},"offers":{"@type":"Offer","url":"https://www.haruhangwon.kr/b/gym-90","priceCurrency":"KRW","price":12900,"availability":"https://schema.org/InStock"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141C2B%27/%3E%3Crect x=%278%27 y=%277%27 width=%2716%27 height=%2718%27 rx=%272%27 fill=%27%23F2B84B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/tokens.css">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>헬스장 첫 90일 몸 만들기 | 하루한권</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap">
 <style>
 /* Layout: a bookshop counter — the cover held still on the left with the price, the reading pitch scrolling on the right */
-:root{
-  --bg:#F6F7F9; --card:#FFFFFF; --ink:#16202A; --muted:#56616C; --line:#DFE3E8;
-  --accent:#2446C7; --accent-ink:#FFFFFF; --accent-soft:#E6EBFB; --sale:#B3301B; --paper:#FBF8F1; --paper-ink:#2A2620; --sel:#C9D4FA;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#FBF0D9; --ok:#22784A;
-  --f-display:"Black Han Sans","IBM Plex Sans KR",sans-serif;
-  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
-  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}
 *{box-sizing:border-box}
 ::selection{background:var(--sel);color:var(--ink)}
 html{scrollbar-color:var(--line) var(--bg);scroll-behavior:smooth;scroll-padding-top:120px}
@@ -51,8 +36,8 @@ header .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 :root[data-theme="light"] .logo span{color:#B57A10}
 header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
 header nav a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:10px;padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:var(--r-btn);padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{border-radius:var(--r-cta);background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
 .btn:hover{border-color:var(--ink)}.btn.primary:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* layout */
@@ -90,7 +75,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +173,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +186,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -210,8 +196,8 @@ footer b{color:var(--ink)}
 <script src="/reviews.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>헬스장 첫 90일 몸 만들기</h1><p class="subtitle">주 3회 전신 루틴과 단백질 식단표</p><ul class="metaline"><li>8장 · 58쪽</li><li>EPUB · PDF</li></ul></div></section><aside class="side"><div class="buy"><div class="price"><span class="now">12,900원</span></div><a class="btn primary" href="/checkout?item=gym-90">12,900원 바로 받기</a></div></aside><article class="main"><ul class="summary"><li>주 3회, 한 번에 60분 안쪽으로 끝나는 전신 루틴 A·B와 대체 동작표를 드립니다.</li><li>언제 얼마나 무게를 올릴지 정해 둔 12주 진행표로 혼자서도 꾸준히 늘립니다.</li><li>체중별 단백질 표, 직장인 1주 식단표, 편의점 조합과 90일 기록장을 수록했습니다.</li></ul><section><h2>이런 고민, 해 보셨나요?</h2><ul class="pains"><li>헬스장에 가도 뭘 해야 할지 몰라 러닝머신만 걷다 온다.</li><li>PT는 비싸서 혼자 해 보고 싶은데 자세가 걱정된다.</li><li>몇 주 하다가 늘 그만둔다.</li><li>단백질을 얼마나, 어떻게 먹어야 할지 모르겠다.</li></ul></section><section><h2>이런 분께 추천합니다</h2><ul class="who"><li>헬스장을 처음 등록한 성인</li><li>PT 없이 혼자 운동을 시작하려는 분</li><li>주 3회 정도만 시간을 낼 수 있는 직장인</li><li>예전에 운동하다 그만둔 분</li></ul></section><section id="s-toc"><h2>목차</h2><div class="toc"><div class="ch"><div class="no">01</div><div><b>시작 전 점검</b><ul><li>몸 상태 먼저 확인하기</li><li>목표를 하나로 정하기</li><li>첫 기록 남기기</li></ul></div></div><div class="ch"><div class="no">02</div><div><b>첫 2주, 헬스장과 친해지기</b><ul><li>준비물과 기본 매너</li><li>첫 2주는 익히는 기간</li><li>매번 하는 워밍업 8분</li></ul></div></div><div class="ch"><div class="no">03</div><div><b>주 3회 전신 루틴 A·B</b><ul><li>루틴 구성</li><li>대체 동작표</li><li>시간이 없는 날의 30분 버전</li></ul></div></div><div class="ch"><div class="no">04</div><div><b>동작 가이드: 7가지 기본 동작</b><ul><li>스쿼트·벤치프레스</li><li>루마니안 데드리프트·로우·랫풀다운</li><li>자세 점검 체크리스트</li></ul></div></div><div class="ch"><div class="no">05</div><div><b>무게 올리는 법과 12주 진행표</b><ul><li>횟수 먼저, 무게는 나중</li><li>정체기와 쉬어 가는 주</li><li>12주 진행표</li></ul></div></div><div class="ch"><div class="no">06</div><div><b>단백질 식단표</b><ul><li>하루에 얼마나</li><li>음식별 단백질 표</li><li>직장인 1주 식단표와 편의점 조합</li></ul></div></div><div class="ch"><div class="no">07</div><div><b>회복: 잠, 통증, 쉬는 날</b><ul><li>근육통과 통증 구분하기</li><li>부위별 불편할 때 대처</li><li>바쁜 주를 버티는 법</li></ul></div></div><div class="ch"><div class="no">08</div><div><b>90일 기록장</b><ul><li>출석 도장판</li><li>운동 기록지 A·B</li><li>4주마다 변화 기록과 90일 돌아보기</li></ul></div></div></div></section><section><h2>읽고 나면 이렇게 됩니다</h2><ul class="outcomes"><li>오늘 첫 기록을 남기고 운동 요일과 시간을 정합니다.</li><li>첫 2주 동안 루틴 A·B의 7가지 동작을 몸에 익힙니다.</li><li>12주 진행표와 기록장으로 36번 출석을 채웁니다.</li></ul></section><section id="faq"><h2>자주 묻는 질문</h2><div class="faqbox"><details><summary>운동을 한 번도 안 해 봤어도 되나요?</summary><p>네. 첫 2주는 빈 봉이나 가벼운 덤벨로 동작만 익히고, 시작 무게 정하는 법도 표로 드립니다.</p></details><details><summary>여성도 같은 루틴을 해도 되나요?</summary><p>네. 무게는 각자 시작 무게에서 출발하므로 성별과 관계없이 같은 원리로 진행합니다.</p></details></div></section></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>
@@ -234,14 +220,13 @@ const COMMON_FAQ=[
 const ARROW='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const LOCK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>';
 const WHEN=["오늘","이번 주","한 달 뒤"];
-const STORE=location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")?"/store":"#";
 function priceHtml(b){return `<div class="price">${b.was?`<span class="off">${off(b)}%</span>`:""}<span class="now">${won(b.price)}</span><span class="once">${b.was?`<s>${won(b.was)}</s>`:""}<span>한 번 결제 · 평생 소장</span></span></div>`}
 const chHtml=(c,i)=>`<div class="ch"><div class="no">${String(i+1).padStart(2,"0")}</div><div><b>${c[0]}</b><ul>${c.slice(1).map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`;
 function render(){
   const id=(location.hash||"").slice(1)||window.BOOK_ID||"";
   const b=BOOKS.find(x=>x.id===id)||BOOKS[0];
   document.title=b.title+" | 하루한권";
-  const buyHref=STORE==="#"?"#"+b.id:"/store#buy-"+b.id;
+  const buyHref="/checkout?item="+encodeURIComponent(b.id);
   app.innerHTML=`
   <section class="top">
     <div class="cover">${coverSVG(b)}</div>
@@ -256,7 +241,7 @@ function render(){
       <div class="head"><div class="cover">${coverSVG(b)}</div><b>${b.title}</b></div>
       ${priceHtml(b)}
       <a class="btn primary" href="${buyHref}">${won(b.price)} 바로 받기 ${ARROW}</a>
-      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="${STORE==="#"?"#"+b.id:"/store#set-"+g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
+      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="/store#set-${g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
       <button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}">${HEART}<span>찜하기</span></button>
       <div class="gethead">${LOCK}<span>결제하면 바로 열리는 파일 2개</span></div>
       <ul class="getfiles">
@@ -306,7 +291,7 @@ function render(){
     </section>
     <section>
       <h2>같은 분야 다른 책</h2>
-      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="${STORE==="#"?"#"+x.id:"/b/"+x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
+      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="/b/${x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
     </section>
   </article>`;
   bar.innerHTML=`<span class="thumb">${coverSVG(b)}</span><span class="pb"><b>${b.was?`<span>${off(b)}%</span>`:""}${won(b.price)}</b><small>EPUB·PDF 즉시 · 7일 환불</small></span><button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}" aria-label="찜하기">${HEART}</button><a class="btn primary" href="${buyHref}">바로 받기</a>`;

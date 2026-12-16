@@ -17,23 +17,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.haruhangwon.kr/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141C2B%27/%3E%3Crect x=%278%27 y=%277%27 width=%2716%27 height=%2718%27 rx=%272%27 fill=%27%23F2B84B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/tokens.css">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>하루한권 · 시험 합격플랜과 실전 전자책</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap">
 <style>
 /* Layout: evening reading desk — sticky header with search, value-prop hero with a fan of real covers, shelves, then proof. Lamp yellow = "담기" only. */
-:root{
-  --bg:#F7F7F4; --card:#FFFFFF; --ink:#18202B; --muted:#5C6672; --line:#E0E2DD; --soft:#EFEFEA;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --accent:#2D4FC4; --ex:#B4432B; --ex-bg:#FBE9E4; --ok:#2F7D4F;
-  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
-  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F141C; --card:#171F2A; --ink:#E7EAEF; --muted:#9AA4B0; --line:#283241; --soft:#1C2531;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --accent:#8AA0F5; --ex:#F28B73; --ex-bg:#3A1F19; --ok:#6CCB92; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F141C; --card:#171F2A; --ink:#E7EAEF; --muted:#9AA4B0; --line:#283241; --soft:#1C2531;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --accent:#8AA0F5; --ex:#F28B73; --ex-bg:#3A1F19; --ok:#6CCB92; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
@@ -54,7 +43,7 @@ section{padding-block:64px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 24px;border:1.5px solid transparent;font-size:16px;line-height:1.2}
 .btn.ink{background:var(--ink);color:var(--bg)}
 .btn.lamp{background:var(--lamp);color:var(--lamp-ink)}
-.btn.ghost{border-color:var(--line);background:var(--card)}
+.btn.ghost{border-color:var(--line);background:var(--card);border-radius:var(--r-btn)}
 .btn.sm{padding:8px 14px;font-size:14px}
 .tlink{font-weight:600;text-decoration:underline}
 
@@ -69,11 +58,11 @@ header.top .in{display:flex;align-items:center;gap:20px;height:64px}
 .search svg{position:absolute;left:15px;top:13px;color:var(--muted)}
 .nav{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:15px}
 .nav a{text-decoration:none;white-space:nowrap}
-.cartb{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.cartb{min-height:var(--tap);display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
 .cartb .c{min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;display:inline-grid;place-items:center;padding:0 6px;font-variant-numeric:tabular-nums}
-.sbtn{display:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:40px;height:40px;place-items:center}
+.sbtn{display:none;border:1px solid var(--line);background:var(--card);border-radius:999px;width:44px;height:44px;place-items:center}
 @media (max-width:560px){.nav .navmore{display:none}.nav{gap:12px;font-size:14px}header.top .in{gap:12px}}
-@media (max-width:380px){.nav{gap:9px;font-size:13px}.logo{font-size:18px}.sbtn{width:36px;height:36px}}
+@media (max-width:380px){.nav{gap:9px;font-size:13px}.logo{font-size:18px}.sbtn{width:44px;height:44px}}
 @media (max-width:760px){
   header.top .search{display:none;position:absolute;left:16px;right:16px;top:70px;max-width:none}
   header.top.open .search{display:block}
@@ -86,19 +75,21 @@ header.top .in{display:flex;align-items:center;gap:20px;height:64px}
 .hero{padding-block:56px 28px}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
 
-.hero h1{font-family:var(--f-book);font-weight:700;font-size:clamp(32px,4.6vw,52px);letter-spacing:-.5px;margin:12px 0 16px}
-.hero h1 em{font-style:normal;box-shadow:inset 0 -.32em var(--lamp)}
+.hero .h1{font-family:var(--f-book);font-weight:700;font-size:clamp(32px,4.6vw,52px);letter-spacing:-.5px;margin:12px 0 16px}
+.hero .h1 em{font-style:normal;box-shadow:inset 0 -.32em var(--lamp)}
 .hero .sub{font-size:clamp(16px,1.6vw,18px);color:var(--muted);max-width:34em}
 .hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
 .facts{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
 .facts li{display:flex;gap:6px;align-items:center}
 .facts svg{color:var(--ok);flex:none}
 .fan{position:relative;height:420px}
-.fan a{position:absolute;top:50%;left:50%;width:200px;aspect-ratio:1600/2400;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);transition:transform .25s}
+.fan a{position:absolute;top:50%;left:50%;width:200px;aspect-ratio:1600/2560;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);transition:transform .25s}
 .fan a svg{display:block;width:100%;height:100%}
 .fan a:hover,.fan a:focus-visible{z-index:9}
 @media (prefers-reduced-motion:reduce){.fan a{transition:none}}
 @media (max-width:860px){.hero .in{grid-template-columns:1fr}.fan{height:300px;overflow-x:clip}.fan a{width:150px}}
+@media (max-width:560px){.fan{--k:.62;height:250px}.fan a{width:118px}}
+@media (max-width:380px){.fan{--k:.52;height:220px}.fan a{width:100px}}
 
 /* shelves */
 .shelves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
@@ -106,7 +97,7 @@ header.top .in{display:flex;align-items:center;gap:20px;height:64px}
 .shelf b{font-size:16px}
 .shelf .cnt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .mini{display:flex;height:72px}
-.mini span{width:48px;aspect-ratio:1600/2400;border-radius:3px;overflow:hidden;box-shadow:0 4px 10px -4px rgba(0,0,0,.3);margin-right:-14px;flex:none}
+.mini span{width:48px;aspect-ratio:1600/2560;border-radius:3px;overflow:hidden;box-shadow:0 4px 10px -4px rgba(0,0,0,.3);margin-right:-14px;flex:none}
 .mini span svg{display:block;width:100%;height:100%}
 .shelf:hover{border-color:var(--ink)}
 @media (max-width:960px){.shelves{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -114,11 +105,11 @@ header.top .in{display:flex;align-items:center;gap:20px;height:64px}
 
 /* goals */
 .goals{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
-.goals button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px}
+.goals button{min-height:var(--tap);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px}
 .goals button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .gres{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .gres a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none}
-.gres .cv{width:64px;aspect-ratio:1600/2400;border-radius:3px;overflow:hidden}
+.gres .cv{width:64px;aspect-ratio:1600/2560;border-radius:3px;overflow:hidden}
 .gres a.setlink{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;background:var(--lamp-soft);border-color:var(--lamp)}
 .gres .setlink .go{font-weight:700;white-space:nowrap}
 .gres .cv svg{display:block;width:100%;height:100%}
@@ -129,7 +120,7 @@ header.top .in{display:flex;align-items:center;gap:20px;height:64px}
 /* feature */
 .feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .feature .l{display:grid;place-items:center;padding:36px;background:var(--cbg,#FFF4E0)}
-.feature .l .cv{width:min(240px,60vw);aspect-ratio:1600/2400;border-radius:6px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(0,0,0,.4)}
+.feature .l .cv{width:min(240px,60vw);aspect-ratio:1600/2560;border-radius:6px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(0,0,0,.4)}
 .feature .l .cv svg{display:block;width:100%;height:100%}
 .feature .r{padding:36px;display:grid;gap:14px;align-content:center}
 .feature .meta{font-size:14px;color:var(--muted);font-weight:600}
@@ -146,44 +137,24 @@ header.top .in{display:flex;align-items:center;gap:20px;height:64px}
 
 /* all books */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:var(--tap);font-size:14px;font-weight:600}
 .chips button small{color:var(--muted);font-weight:500;margin-left:4px;font-variant-numeric:tabular-nums}
 .chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chips button[aria-pressed="true"] small{color:inherit;opacity:.7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:24px 16px}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
 .card{display:grid;gap:8px;align-content:start}
-.card .cv{display:block;aspect-ratio:1600/2400;border-radius:5px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.card .cv{display:block;aspect-ratio:1600/2560;border-radius:5px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
 .card .cv svg{display:block;width:100%;height:100%}
-.card b{font-size:15px;line-height:1.45}
+.card b{font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .prem{justify-self:start;font-size:11px;font-weight:700;color:var(--night-ink);background:var(--night);border-radius:999px;padding:1px 8px}
 .card .pp{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .card .pp strong{color:var(--ink)}
-.card .add{justify-self:start;border:1.5px solid var(--lamp);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.card .add{justify-self:start;border:1.5px solid var(--lamp);background:transparent;border-radius:999px;padding:8px 16px;min-height:var(--tap);font-size:14px;font-weight:700}
 .card .add[aria-pressed="true"]{background:var(--lamp);color:var(--lamp-ink)}
 .empty{color:var(--muted);padding:24px 0}
 .more{margin-top:24px;text-align:center}
 
-/* proof */
-.proof{background:var(--card);border-block:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
-.stat{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:4px;background:var(--bg)}
-.stat .v{font-size:clamp(26px,3vw,34px);font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.stat .k{color:var(--muted);font-size:14px}
-.basis{font-size:13px;color:var(--muted);margin:-16px 0 28px}
-.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.rv{border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px;background:var(--bg);align-content:start}
-.rv .who{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center}
-.rv .who small{display:block;color:var(--muted);font-size:13px}
-.rv .stars{color:var(--lamp);letter-spacing:2px;font-size:15px}
-.rv .bk{font-size:13px;color:var(--muted)}
-.rv q{quotes:none}
-.author{margin-top:28px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
-.author .av{width:96px;height:96px}
-.author p{color:var(--muted);font-size:15px;margin-top:4px}
-.notice{margin:-8px 0 24px;padding:12px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px;color:var(--muted)}
-.notice b{color:var(--ink)}
-.policy{margin-top:12px;font-size:13px;color:var(--muted)}
-@media (max-width:860px){.reviews,.stats{grid-template-columns:1fr}}
-@media (max-width:480px){.author{grid-template-columns:1fr}}
 
 /* steps + faq */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -200,15 +171,6 @@ details[open] summary::after{content:"−"}
 details p{color:var(--muted);margin-top:8px;font-size:15px}
 @media (max-width:760px){.faq{grid-template-columns:1fr}}
 
-/* letter */
-.letter{background:var(--night);color:var(--night-ink)}
-.letter .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
-.letter p{opacity:.8;margin-top:6px}
-.letter form{display:flex;gap:8px;flex-wrap:wrap}
-.letter input{flex:1;min-width:0;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--night-ink);padding:0 18px;font:inherit}
-.letter button{height:48px;border-radius:999px;border:1.5px solid var(--night-ink);background:transparent;color:var(--night-ink);font-weight:700;padding:0 20px}
-.letter .ok{font-size:14px;margin-top:8px;opacity:.85}
-@media (max-width:760px){.letter .in{grid-template-columns:1fr}}
 
 footer{padding-block:40px 120px;font-size:13px;color:var(--muted)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
@@ -220,7 +182,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .x{border:0;background:transparent;font-size:24px;line-height:1;padding:4px 8px}
 .sheet ul{list-style:none;padding:0;margin:16px 0;flex:1;overflow:auto;display:grid;gap:12px;align-content:start}
 .sheet li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
-.sheet li .cv{width:44px;aspect-ratio:1600/2400;border-radius:3px;overflow:hidden}
+.sheet li .cv{width:44px;aspect-ratio:1600/2560;border-radius:3px;overflow:hidden}
 .sheet li .cv svg{display:block;width:100%;height:100%}
 .sheet li button{border:0;background:transparent;color:var(--muted);font-size:13px;text-decoration:underline}
 .sheet .tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;border-top:1px solid var(--line);padding-top:14px;font-variant-numeric:tabular-nums}
@@ -236,9 +198,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .bar span{font-size:14px;font-variant-numeric:tabular-nums}
 /* 아래 고정 장바구니 줄이 맨 끝 내용(푸터)을 가리지 않게 */
 body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;font-size:14px;z-index:90}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;font-size:14px;z-index:90;max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.demo{background:var(--soft);font-size:13px;color:var(--muted);text-align:center;padding:6px 16px}
 
 /* two product lines: exam plans lead, e-books follow */
 .doors{padding-block:40px 8px}
@@ -287,6 +248,7 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
 </header>
 
 <main id="home">
+  <h1 class="sr">하루한권: 시험 합격플랜과 부업·재테크·주식·커리어 실전 전자책</h1>
   <section class="doors" aria-label="하루한권 상품">
     <div class="in">
       <div class="grid">
@@ -296,7 +258,7 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
           <span class="acts"><span class="btn lamp">합격플랜 보기</span><span class="from nw">시험 22종, <b id="xmin">9,900원</b>부터</span></span>
         </a>
         <a class="door book" href="#books">
-          <h2>부업·<wbr>재테크·<wbr>주식·<wbr>커리어 실전 전자책 <span id="nbooks2">57</span>권</h2>
+          <h2>부업·<wbr>재테크·<wbr>주식·<wbr>커리어 실전 전자책 <span id="nbooks2">60</span>권</h2>
           <p>40~100쪽이라 끝까지 읽혀요. 결제하면 EPUB·PDF를 바로 받아요.</p>
           <span class="acts"><span class="btn ink">전자책 둘러보기</span></span>
         </a>
@@ -306,7 +268,7 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
 
   <section class="xshelf" aria-labelledby="xh">
     <div class="in">
-      <div class="shead"><div><h2 id="xh">많이 찾는 시험</h2><p>구매 전에 모의고사 1회를 무료로 풀어 볼 수 있어요.</p></div><a class="tlink" href="/exams">20종 전체 보기</a></div>
+      <div class="shead"><div><h2 id="xh">많이 찾는 시험</h2><p>구매 전에 모의고사 1회를 무료로 풀어 볼 수 있어요.</p></div><a class="tlink" href="/exams">22종 전체 보기</a></div>
       <div class="xrow" id="xrow"><a class="xc" href="/exam/care"><img src="/exam/img/care-0s.webp" srcset="/exam/img/care-0s.webp 652w, /exam/img/care-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" fetchpriority="high" decoding="async"><b>요양보호사</b><small>교재 18단원 · 모의고사 10회</small><span>119,000원</span></a><a class="xc" href="/exam/ged-high"><img src="/exam/img/ged-high-0s.webp" srcset="/exam/img/ged-high-0s.webp 652w, /exam/img/ged-high-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" fetchpriority="high" decoding="async"><b>고졸 검정고시</b><small>교재 34단원 · 모의고사 10회</small><span>99,000원</span></a><a class="xc" href="/exam/survey2"><img src="/exam/img/survey2-0s.webp" srcset="/exam/img/survey2-0s.webp 652w, /exam/img/survey2-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" fetchpriority="high" decoding="async"><b>사회조사분석사 2급</b><small>교재 13단원 · 모의고사 10회</small><span>59,000원</span></a><a class="xc" href="/exam/ged-us"><img src="/exam/img/ged-us-0s.webp" srcset="/exam/img/ged-us-0s.webp 652w, /exam/img/ged-us-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" loading="lazy" decoding="async"><b>GED(미국 검정고시)</b><small>교재 21단원 · 모의고사 과목별 10회, 총 40회</small><span>119,000원</span></a><a class="xc" href="/exam/sonhae"><img src="/exam/img/sonhae-0s.webp" srcset="/exam/img/sonhae-0s.webp 652w, /exam/img/sonhae-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" loading="lazy" decoding="async"><b>손해평가사 1차</b><small>교재 13단원 · 모의고사 10회</small><span>79,000원</span></a><a class="xc" href="/exam/nclex"><img src="/exam/img/nclex-0s.webp" srcset="/exam/img/nclex-0s.webp 652w, /exam/img/nclex-0.webp 1304w" sizes="(max-width:600px) 46vw, 200px" alt="" width="652" height="488" loading="lazy" decoding="async"><b>NCLEX(미국 간호사)</b><small>교재 9단원 · 모의고사 10회</small><span>119,000원</span></a></div>
     </div>
   </section>
@@ -314,7 +276,7 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
   <div class="hero bookhead" id="books">
     <div class="in">
       <div>
-        <h1><em>하루 저녁</em>이면 다 읽는<br><span style="white-space:nowrap">부업·재테크</span> 실전서</h1>
+        <h2 class="h1"><em>하루 저녁</em>이면 다 읽는<br><span style="white-space:nowrap">부업·재테크</span> 실전서</h2>
         <p class="sub">40~100쪽이라 끝까지 읽혀요. 장마다 다음 날 해 볼 체크리스트가 있고, 결제하면 EPUB·PDF를 바로 받아요.</p>
         <div class="acts">
           <a class="btn ink" href="#all">전자책 전체 둘러보기</a>
@@ -420,7 +382,7 @@ document.querySelector('.hero .btn.ink').textContent=`${BOOKS.length}권 둘러�
 /* hero fan: 진짜 표지 5권, 움직이지 않음 */
 const FAN=["buy-agent","naver-blog","us-surge","job-pass","shorts"];
 const POS=[[-150,-10,-12],[-75,-25,-6],[0,-35,0],[75,-25,6],[150,-10,12]];
-$("#fan").innerHTML=FAN.map(by).filter(Boolean).map((b,i)=>{const[x,y,r]=POS[i];return `<a href="/b/${b.id}" aria-label="${b.title} 자세히" style="transform:translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) rotate(${r}deg);z-index:${i===2?5:5-Math.abs(i-2)}">${coverSVG(b)}</a>`}).join("");
+$("#fan").innerHTML=FAN.map(by).filter(Boolean).map((b,i)=>{const[x,y,r]=POS[i];return `<a href="/b/${b.id}" aria-label="${b.title} 자세히" style="transform:translate(calc(-50% + ${x}px * var(--k,1)),calc(-50% + ${y}px * var(--k,1))) rotate(${r}deg);z-index:${i===2?5:5-Math.abs(i-2)}">${coverSVG(b)}</a>`}).join("");
 
 /* shelves */
 $("#shelves").innerHTML=SHELVES.map(s=>{const bs=BOOKS.filter(s.f);return `<button class="shelf" type="button" data-shelf="${s.k}"><span class="mini" aria-hidden="true">${bs.slice(0,3).map(b=>`<span>${coverSVG(b)}</span>`).join("")}</span><b>${s.t}</b><span class="cnt">${bs.length}권</span></button>`}).join("");
@@ -447,7 +409,7 @@ function renderChips(){$("#chips").innerHTML=[{k:"all",t:"전체",n:BOOKS.length
 function match(b){if(shelf!=="all"&&!SHELVES.find(s=>s.k===shelf).f(b))return false;if(!q)return true;const h=(b.title+" "+b.sub+" "+b.cat+" "+b.cover.hook).toLowerCase();return q.toLowerCase().split(/\s+/).every(w=>h.includes(w))}
 function renderGrid(){const list=BOOKS.filter(match);const lim=showAll||q||shelf!=="all"?list.length:12;
   $("#allsum").textContent=q?`"${q}" 검색 결과 ${list.length}권`:"";
-  $("#grid").innerHTML=list.length?list.slice(0,lim).map(b=>`<div class="card"><a class="cv" href="/b/${b.id}" aria-label="${b.title} 자세히">${coverSVG(b)}</a><a href="/b/${b.id}" style="text-decoration:none"><b>${b.title}</b></a><span class="pp"><strong>${won(b.price)}</strong> · ${b.pages}쪽</span><button class="add" type="button" data-add="${b.id}" aria-pressed="${cart.includes(b.id)}">${cart.includes(b.id)?"담김":"담기"}</button></div>`).join(""):`<p class="empty">"${q}"에 맞는 책이 없어요. 다른 말로 찾거나 분야를 눌러 보세요.</p>`;
+  $("#grid").innerHTML=list.length?list.slice(0,lim).map(b=>`<div class="card"><a class="cv" href="/b/${b.id}" aria-label="${b.title} 자세히">${coverSVG(b)}</a>${b.price>=100000?`<span class="prem">프리미엄</span>`:""}<a href="/b/${b.id}" style="text-decoration:none"><b>${b.title}</b></a><span class="pp"><strong>${won(b.price)}</strong> · ${b.pages}쪽</span><button class="add" type="button" data-add="${b.id}" aria-pressed="${cart.includes(b.id)}">${cart.includes(b.id)?"담김":"담기"}</button></div>`).join(""):`<p class="empty">"${q}"에 맞는 책이 없어요. 다른 말로 찾거나 분야를 눌러 보세요.</p>`;
   $("#more").innerHTML=list.length>lim?`<button class="btn ghost" type="button" id="moreb">${list.length-lim}권 더 보기</button>`:"";}
 
 /* cart (시안: 이 페이지에만) */
@@ -465,8 +427,8 @@ function renderSheet(){const d=cartDeals(cart,BUMP()),tot=d.total;
   ${d.lines.map(l=>`<div class="tot" style="font-size:14px;font-weight:400;color:var(--sale)"><span>${l.t}</span><span>−${won(l.off)}</span></div>`).join("")}<div class="tot"><span>합계</span><span>${won(tot)}</span></div>
   ${cart.length?`<a class="btn lamp" href="/store#buy-${cart[cart.length-1]}">${won(tot)} 결제하러 가기</a>`:""}`}
 let lastFocus=null;
-function openLayer(id){lastFocus=document.activeElement;$("#scrim").hidden=false;$(id).hidden=false;const f=$(id).querySelector("button");f&&f.focus()}
-function closeLayers(){["#scrim","#sheet","#modal"].forEach(s=>$(s).hidden=true);lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function openLayer(id){lastFocus=document.activeElement;document.body.classList.add("modal-open");$("#scrim").hidden=false;$(id).hidden=false;const f=$(id).querySelector("button");f&&f.focus()}
+function closeLayers(){document.body.classList.remove("modal-open");["#scrim","#sheet","#modal"].forEach(s=>$(s).hidden=true);lastFocus&&lastFocus.focus&&lastFocus.focus()}
 function openPreview(id){const b=by(id);if(!b)return;
   $("#pvbox").innerHTML=`<div class="lbl">첫 장 무료 미리보기 · ${b.pages}쪽 중 일부</div><h3 id="pv-h">${b.toc[0][0]}<button class="x" type="button" data-close aria-label="닫기">×</button></h3><p class="txt">${b.preview}</p>
   <div><b style="font-size:14px">이어지는 목차</b><ol>${b.toc.slice(1,5).map(c=>`<li>${c[0]}</li>`).join("")}<li>…외 ${Math.max(0,b.toc.length-5)}개 장</li></ol></div>

@@ -2,6 +2,7 @@
 data.json의 buy(결제 링크)를 채우고 다시 실행하면 구매 버튼이 켜져요. exams.html 목록도 같은 값을 써요."""
 import json, html, re, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FOOT = open(os.path.join(ROOT, 'scripts/footer.html'), encoding='utf-8').read().strip()  # 공통 하단 정보(사업자·약관) 템플릿
 D = json.load(open(os.path.join(ROOT, 'exam/data.json'), encoding='utf-8'))
 E = html.escape
 
@@ -167,7 +168,7 @@ def value(x):
            ('채점', '바로 채점', '실제 합격선 + 약점 단원 안내')]
     tiles = ''.join(f'<li><span>{a}</span><b>{b}</b><small>{c}</small></li>' for a, b, c in inc)
     return f'''<section class="value" aria-labelledby="vh">
-<h2 id="vh">{E(x.get("vh", "비싼 학원·인강 대신, 집에서 끝내는 합격 플랜"))}</h2>
+<p id="vh" class="vh">{E(x.get("vh", "비싼 학원·인강 대신, 집에서 끝내는 합격 플랜"))}</p>
 <p class="vsub">교재부터 모의고사 10회까지 다 들어 있어요.</p>
 <div class="vgrid">{cmp}<ul class="inc">{tiles}</ul></div>
 <div class="vcta"><a class="btn lamp" href="/trial/{x["id"]}.html" target="_blank" rel="noopener">무료 체험판 바로 풀어 보기</a><a class="btn ghostd" href="#buy">가격 보기</a></div>
@@ -193,22 +194,33 @@ def page(x):
 <meta property="og:title" content="{E(st)} | {E(t)}"><meta property="og:description" content="{E(sd)}">
 <meta property="og:image" content="https://www.haruhangwon.kr/exam/img/{x["pics"][0][0]}"><meta property="og:url" content="https://www.haruhangwon.kr/exam/{x["id"]}">
 <link rel="canonical" href="https://www.haruhangwon.kr/exam/{x["id"]}">
+<script type="application/ld+json">{ld(x, st)}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<style>{CSS}</style><link rel="stylesheet" href="/hdr.css"><link rel="stylesheet" href="/ko.css"><script src="/a.js" defer></script><script src="/hdr.js" defer></script><script src="/reviews.js" defer></script></head><body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<link rel="stylesheet" href="/tokens.css"><style>{CSS}</style><link rel="stylesheet" href="/hdr.css"><link rel="stylesheet" href="/ko.css"><script src="/a.js" defer></script><script src="/hdr.js" defer></script><script src="/reviews.js" defer></script></head><body>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
 <main class="in">
 <p class="crumb"><a href="/exams">합격플랜</a> › {E(x["name"])}</p>
 {value(x)}
 <div class="top" id="buy"><div class="cover">{fig(x["pics"][0], t)}</div>
 <div class="buybox"><h1>{title_html(x)}</h1><p class="lead">{E(x["one"])}</p>
-<div class="price"><span>{x["krw"]:,}원</span><small>해외 결제 ${x["usd"]}</small></div>
+<div class="price"><span>{x["krw"]:,}원</span><small>참고 환산가 ${x["usd"]} · 결제는 원화로 진행돼요</small></div>
 <div class="acts">{buy}<a class="btn" href="/trial/{x["id"]}.html" target="_blank" rel="noopener">체험판 바로 풀어 보기</a><a class="btn" href="/trial/{x["id"]}.html" download="{x["name"].replace(" ","")}_무료체험판.html">체험판 파일 받기</a></div>
 <p class="small">체험판: 모의고사 1회 + 교재 첫 단원 · <a href="#open">기기별 여는 방법</a> · <a href="#how">어떻게 작동하나요?</a></p>{lite(x)}</div></div>
 {how(x)}
 <section class="rvx" data-rv="x-{x["id"]}" hidden></section>
 <div class="desc">{secs}{ref}</div>
 <p class="note">모든 문제와 교재는 시험 범위와 형식에 맞춰 새로 만든 연습 자료이며, 시험 주관 기관과 관계가 없어요.{" GED®는 American Council on Education의 등록 상표이며 이 상품과 관계가 없어요." if x["id"]=="ged-us" else ""}</p>
-</main></body></html>'''
+</main>
+<div class="mbar" id="mbar" hidden><span class="mp"><b>{x["krw"]:,}원</b><small>{E(x["name"])} 합격플랜</small></span><a class="btn" href="/trial/{x["id"]}.html" target="_blank" rel="noopener">무료 체험</a>{buy}</div>
+<script>(function(){{var b=document.getElementById("mbar"),a=document.querySelector("#buy .acts");if(!b||!a||!window.IntersectionObserver)return;new IntersectionObserver(function(e){{b.hidden=e[0].isIntersecting}}).observe(a)}})();</script>
+{FOOT}
+</body></html>'''
+
+def ld(x, st):
+    o = {"@context": "https://schema.org", "@type": "Product", "name": f'{x["name"]} 합격플랜', "description": x["one"],
+         "image": f'https://www.haruhangwon.kr/exam/img/{x["pics"][0][0]}', "brand": {"@type": "Brand", "name": "하루한권"},
+         "offers": {"@type": "Offer", "url": f'https://www.haruhangwon.kr/exam/{x["id"]}', "priceCurrency": "KRW", "price": x["krw"], "availability": "https://schema.org/InStock"}}
+    return json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 
 for x in D:
     open(os.path.join(ROOT, f'exam/{x["id"]}.html'), 'w', encoding='utf-8').write(page(x))
@@ -228,6 +240,7 @@ def xc(x, i):
             f'<small>교재 {x["units"]}단원 · 모의고사 {E(x["mocks"])}</small><span>{x["krw"]:,}원</span></a>')
 fp = os.path.join(ROOT, 'index.html'); h = open(fp, encoding='utf-8').read()
 h = re.sub(r'<div class="xrow" id="xrow">.*?</div>\n', lambda m: '<div class="xrow" id="xrow">' + ''.join(xc(by[i], n) for n, i in enumerate(PICK)) + '</div>\n', h, count=1, flags=re.S)
+h = re.sub(r'<a class="tlink" href="/exams">\d+종 전체 보기</a>', f'<a class="tlink" href="/exams">{len(D)}종 전체 보기</a>', h, count=1)
 mn = min(x['krw'] for x in D)
 h = re.sub(r'<b id="xmin">[^<]*</b>', f'<b id="xmin">{mn:,}원</b>', h, count=1)
 open(fp, 'w', encoding='utf-8').write(h)

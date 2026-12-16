@@ -15,27 +15,12 @@
 <link rel="canonical" href="https://www.haruhangwon.kr/b/resell">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"집 안에 잠든 돈 100만 원 꺼내기","description":"30분 집 안 탐색으로 팔 물건을 찾고, 값이 빨리 떨어지는 물건부터 정리하는 순서를 안내합니다. 판매 완료 시세 5분 조사, 팔리는 사진 7원칙, 제목·본문 공식, 가격 내리는 규칙, 문의 응대 문구까지 실전 방법을 담았습니다. 직거래·택배 안전 수칙, 사기 유형, 물건별 노하우, 카드 포인트·휴면 계좌 같은 숨은 돈 찾기와 세금 기준까지 정리했습니다.","image":"https://www.haruhangwon.kr/og/resell.png","category":"부업","brand":{"@type":"Brand","name":"하루한권"},"offers":{"@type":"Offer","url":"https://www.haruhangwon.kr/b/resell","priceCurrency":"KRW","price":12900,"availability":"https://schema.org/InStock"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141C2B%27/%3E%3Crect x=%278%27 y=%277%27 width=%2716%27 height=%2718%27 rx=%272%27 fill=%27%23F2B84B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/tokens.css">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>집 안에 잠든 돈 100만 원 꺼내기 | 하루한권</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap">
 <style>
 /* Layout: a bookshop counter — the cover held still on the left with the price, the reading pitch scrolling on the right */
-:root{
-  --bg:#F6F7F9; --card:#FFFFFF; --ink:#16202A; --muted:#56616C; --line:#DFE3E8;
-  --accent:#2446C7; --accent-ink:#FFFFFF; --accent-soft:#E6EBFB; --sale:#B3301B; --paper:#FBF8F1; --paper-ink:#2A2620; --sel:#C9D4FA;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#FBF0D9; --ok:#22784A;
-  --f-display:"Black Han Sans","IBM Plex Sans KR",sans-serif;
-  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
-  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}
 *{box-sizing:border-box}
 ::selection{background:var(--sel);color:var(--ink)}
 html{scrollbar-color:var(--line) var(--bg);scroll-behavior:smooth;scroll-padding-top:120px}
@@ -51,8 +36,8 @@ header .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 :root[data-theme="light"] .logo span{color:#B57A10}
 header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
 header nav a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:10px;padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:var(--r-btn);padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{border-radius:var(--r-cta);background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
 .btn:hover{border-color:var(--ink)}.btn.primary:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* layout */
@@ -90,7 +75,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +173,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +186,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -210,8 +196,8 @@ footer b{color:var(--ink)}
 <script src="/reviews.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>집 안에 잠든 돈 100만 원 꺼내기</h1><p class="subtitle">중고거래 시세·사진·가격·안전거래 실전</p><ul class="metaline"><li>17장 · 67쪽</li><li>EPUB · PDF</li></ul></div></section><aside class="side"><div class="buy"><div class="price"><span class="now">12,900원</span></div><a class="btn primary" href="/checkout?item=resell">12,900원 바로 받기</a></div></aside><article class="main"><ul class="summary"><li>30분 집 안 탐색으로 팔 물건을 찾고, 값이 빨리 떨어지는 물건부터 정리하는 순서를 안내합니다.</li><li>판매 완료 시세 5분 조사, 팔리는 사진 7원칙, 제목·본문 공식, 가격 내리는 규칙, 문의 응대 문구까지 실전 방법을 담았습니다.</li><li>직거래·택배 안전 수칙, 사기 유형, 물건별 노하우, 카드 포인트·휴면 계좌 같은 숨은 돈 찾기와 세금 기준까지 정리했습니다.</li></ul><section><h2>이런 고민, 해 보셨나요?</h2><ul class="pains"><li>올려도 안 팔린다.</li><li>가격을 얼마로 정해야 할지 모르겠다.</li><li>중고거래 사기가 걱정된다.</li><li>집에 안 쓰는 물건이 많은데 정리할 엄두가 안 난다.</li></ul></section><section><h2>이런 분께 추천합니다</h2><ul class="who"><li>이사·정리를 앞둔 분</li><li>아이 물건을 정리하는 부모</li><li>중고거래를 처음 해 보는 분</li><li>빚 상환·비상금을 빨리 만들고 싶은 분</li></ul></section><section id="s-toc"><h2>목차</h2><div class="toc"><div class="ch"><div class="no">01</div><div><b>집 안의 돈 찾기</b><ul><li>30분 집 안 탐색</li><li>팔 물건 고르는 기준</li><li>값이 빨리 떨어지는 물건부터</li></ul></div></div><div class="ch"><div class="no">02</div><div><b>플랫폼 고르기</b><ul><li>대표 중고거래 플랫폼 유형</li><li>물건별 추천 경로</li><li>수수료와 정책 확인</li></ul></div></div><div class="ch"><div class="no">03</div><div><b>시세 조사 5분 루틴</b><ul><li>가격을 감으로 정하면 손해</li><li>5분 루틴</li><li>시세 조사표</li></ul></div></div><div class="ch"><div class="no">04</div><div><b>팔리는 사진 찍기</b><ul><li>사진이 첫인상의 대부분</li><li>사진 촬영 7원칙</li><li>물건별 사진 목록</li></ul></div></div><div class="ch"><div class="no">05</div><div><b>팔리는 글 쓰기</b><ul><li>제목 공식</li><li>본문 구성</li><li>본문 예시 (가상)</li></ul></div></div><div class="ch"><div class="no">06</div><div><b>가격 정하는 기술</b><ul><li>세 가지 가격 전략</li><li>끝자리 심리</li><li>가격 내리는 규칙</li></ul></div></div><div class="ch"><div class="no">07</div><div><b>문의 응대와 흥정</b><ul><li>빠른 답장이 판매 속도</li><li>자주 오는 질문과 답</li><li>흥정 대응</li></ul></div></div><div class="ch"><div class="no">08</div><div><b>직거래 안전하게</b><ul><li>장소와 시간</li><li>돈 받는 법</li><li>직거래 체크리스트</li></ul></div></div><div class="ch"><div class="no">09</div><div><b>택배 거래와 안전결제</b><ul><li>택배 거래 순서</li><li>포장 요령</li><li>택배비 정하기</li></ul></div></div><div class="ch"><div class="no">10</div><div><b>사기 유형과 대처</b><ul><li>판매자가 조심할 사기</li><li>구매자 입장에서도 알아 두기</li><li>사기가 의심되면</li></ul></div></div><div class="ch"><div class="no">11</div><div><b>물건별 판매 노하우</b><ul><li>전자기기</li><li>의류·신발·가방</li><li>유아용품</li></ul></div></div><div class="ch"><div class="no">12</div><div><b>정리 루틴과 다시 쌓이지 않게</b><ul><li>한 달 판매 계획</li><li>하루 15분 루틴</li><li>판매금은 목적 통장으로</li></ul></div></div><div class="ch"><div class="no">13</div><div><b>숨은 돈 2: 포인트·기프티콘·환불</b><ul><li>물건 말고도 잠든 돈이 있다</li><li>카드 포인트</li><li>휴면 계좌와 잠든 돈</li></ul></div></div><div class="ch"><div class="no">14</div><div><b>살 때도 중고로: 아끼는 만큼 버는 것</b><ul><li>중고로 사면 좋은 물건</li><li>새것이 나은 물건</li><li>중고로 살 때 확인할 것</li></ul></div></div><div class="ch"><div class="no">15</div><div><b>중고거래와 세금</b><ul><li>개인 물건 판매는 대체로 세금이 없다</li><li>사업이 될 수 있는 경우</li><li>기록은 남겨 두기</li></ul></div></div><div class="ch"><div class="no">16</div><div><b>가상 사례: 한 달 정리 기록</b><ul><li>가상 사례 1: 이사 앞둔 M씨</li><li>가상 사례 2: 아이 물건을 정리한 N씨</li><li>가상 사례 3: 옷장을 비운 O씨</li></ul></div></div><div class="ch"><div class="no">17</div><div><b>중고거래 자주 묻는 질문</b><ul></ul></div></div></div></section><section><h2>읽고 나면 이렇게 됩니다</h2><ul class="outcomes"><li>팔 물건 목록과 시세표를 만듭니다.</li><li>사진·글·가격 공식으로 첫 판매 글 5개를 올립니다.</li><li>판매 기록장으로 100만 원 목표를 추적합니다.</li></ul></section><section id="faq"><h2>자주 묻는 질문</h2><div class="faqbox"><details><summary>100만 원을 보장하나요?</summary><p>아닙니다. 100만 원은 목표이며 결과는 팔 수 있는 물건의 양과 시세에 따라 달라집니다.</p></details><details><summary>되팔기 부업도 다루나요?</summary><p>개인 물건 정리가 중심이며, 반복적인 되팔기는 사업소득이 될 수 있다는 세금 기준을 함께 안내합니다.</p></details></div></section></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>
@@ -234,14 +220,13 @@ const COMMON_FAQ=[
 const ARROW='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const LOCK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>';
 const WHEN=["오늘","이번 주","한 달 뒤"];
-const STORE=location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")?"/store":"#";
 function priceHtml(b){return `<div class="price">${b.was?`<span class="off">${off(b)}%</span>`:""}<span class="now">${won(b.price)}</span><span class="once">${b.was?`<s>${won(b.was)}</s>`:""}<span>한 번 결제 · 평생 소장</span></span></div>`}
 const chHtml=(c,i)=>`<div class="ch"><div class="no">${String(i+1).padStart(2,"0")}</div><div><b>${c[0]}</b><ul>${c.slice(1).map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`;
 function render(){
   const id=(location.hash||"").slice(1)||window.BOOK_ID||"";
   const b=BOOKS.find(x=>x.id===id)||BOOKS[0];
   document.title=b.title+" | 하루한권";
-  const buyHref=STORE==="#"?"#"+b.id:"/store#buy-"+b.id;
+  const buyHref="/checkout?item="+encodeURIComponent(b.id);
   app.innerHTML=`
   <section class="top">
     <div class="cover">${coverSVG(b)}</div>
@@ -256,7 +241,7 @@ function render(){
       <div class="head"><div class="cover">${coverSVG(b)}</div><b>${b.title}</b></div>
       ${priceHtml(b)}
       <a class="btn primary" href="${buyHref}">${won(b.price)} 바로 받기 ${ARROW}</a>
-      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="${STORE==="#"?"#"+b.id:"/store#set-"+g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
+      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="/store#set-${g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
       <button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}">${HEART}<span>찜하기</span></button>
       <div class="gethead">${LOCK}<span>결제하면 바로 열리는 파일 2개</span></div>
       <ul class="getfiles">
@@ -306,7 +291,7 @@ function render(){
     </section>
     <section>
       <h2>같은 분야 다른 책</h2>
-      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="${STORE==="#"?"#"+x.id:"/b/"+x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
+      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="/b/${x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
     </section>
   </article>`;
   bar.innerHTML=`<span class="thumb">${coverSVG(b)}</span><span class="pb"><b>${b.was?`<span>${off(b)}%</span>`:""}${won(b.price)}</b><small>EPUB·PDF 즉시 · 7일 환불</small></span><button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}" aria-label="찜하기">${HEART}</button><a class="btn primary" href="${buyHref}">바로 받기</a>`;

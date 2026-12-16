@@ -15,27 +15,12 @@
 <link rel="canonical" href="https://www.haruhangwon.kr/b/jeonse">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"전세 보증금, 이 서류 안 보면 날린다","description":"보증금을 잃는 네 가지 구조(깡통전세, 선순위 권리, 사기, 집주인 사정)와 위험 신호 10가지부터 짚습니다. 등기부등본 갑구·을구, 건축물대장, 전세가율, 집주인 세금 체납, 신탁 주택까지 계약 전 확인할 서류를 하나씩 읽는 법을 안내합니다. 특약 문장, 송금 원칙, 전입신고·확정일자, 보증보험, 만기 미반환 시 임차권등기명령까지 계약 전·중·후 체크리스트를 담았습니다.","image":"https://www.haruhangwon.kr/og/jeonse.png","category":"부동산","brand":{"@type":"Brand","name":"하루한권"},"offers":{"@type":"Offer","url":"https://www.haruhangwon.kr/b/jeonse","priceCurrency":"KRW","price":14900,"availability":"https://schema.org/InStock"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141C2B%27/%3E%3Crect x=%278%27 y=%277%27 width=%2716%27 height=%2718%27 rx=%272%27 fill=%27%23F2B84B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/tokens.css">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>전세 보증금, 이 서류 안 보면 날린다 | 하루한권</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap">
 <style>
 /* Layout: a bookshop counter — the cover held still on the left with the price, the reading pitch scrolling on the right */
-:root{
-  --bg:#F6F7F9; --card:#FFFFFF; --ink:#16202A; --muted:#56616C; --line:#DFE3E8;
-  --accent:#2446C7; --accent-ink:#FFFFFF; --accent-soft:#E6EBFB; --sale:#B3301B; --paper:#FBF8F1; --paper-ink:#2A2620; --sel:#C9D4FA;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#FBF0D9; --ok:#22784A;
-  --f-display:"Black Han Sans","IBM Plex Sans KR",sans-serif;
-  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
-  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}
 *{box-sizing:border-box}
 ::selection{background:var(--sel);color:var(--ink)}
 html{scrollbar-color:var(--line) var(--bg);scroll-behavior:smooth;scroll-padding-top:120px}
@@ -51,8 +36,8 @@ header .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 :root[data-theme="light"] .logo span{color:#B57A10}
 header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
 header nav a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:10px;padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:var(--r-btn);padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{border-radius:var(--r-cta);background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
 .btn:hover{border-color:var(--ink)}.btn.primary:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* layout */
@@ -90,7 +75,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +173,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +186,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -210,8 +196,8 @@ footer b{color:var(--ink)}
 <script src="/reviews.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>전세 보증금, 이 서류 안 보면 날린다</h1><p class="subtitle">계약 전·중·후 보증금 지키는 체크리스트</p><ul class="metaline"><li>18장 · 73쪽</li><li>EPUB · PDF</li></ul></div></section><aside class="side"><div class="buy"><div class="price"><span class="now">14,900원</span></div><a class="btn primary" href="/checkout?item=jeonse">14,900원 바로 받기</a></div></aside><article class="main"><ul class="summary"><li>보증금을 잃는 네 가지 구조(깡통전세, 선순위 권리, 사기, 집주인 사정)와 위험 신호 10가지부터 짚습니다.</li><li>등기부등본 갑구·을구, 건축물대장, 전세가율, 집주인 세금 체납, 신탁 주택까지 계약 전 확인할 서류를 하나씩 읽는 법을 안내합니다.</li><li>특약 문장, 송금 원칙, 전입신고·확정일자, 보증보험, 만기 미반환 시 임차권등기명령까지 계약 전·중·후 체크리스트를 담았습니다.</li></ul><section><h2>이런 고민, 해 보셨나요?</h2><ul class="pains"><li>처음 전세 계약이라 무엇을 확인해야 할지 모르겠다.</li><li>등기부등본을 떼어 봐도 읽을 줄 모르겠다.</li><li>전세사기 뉴스를 보면 불안하다.</li><li>만기에 보증금을 못 받으면 어떻게 하는지 모르겠다.</li></ul></section><section><h2>이런 분께 추천합니다</h2><ul class="who"><li>첫 전세 계약을 앞둔 분</li><li>빌라·오피스텔 전세를 보는 분</li><li>재계약·이사를 앞둔 세입자</li><li>부모님·자녀의 전세 계약을 돕는 분</li></ul></section><section id="s-toc"><h2>목차</h2><div class="toc"><div class="ch"><div class="no">01</div><div><b>보증금을 잃는 구조</b><ul><li>보증금은 왜 못 돌려받나</li><li>경매가 되면 순서대로 받는다</li><li>안전한 전세의 세 가지 조건</li></ul></div></div><div class="ch"><div class="no">02</div><div><b>집 보기 전에 할 일</b><ul><li>내 예산과 대출 계획</li><li>시세 확인하는 곳</li><li>전세가율 계산하기</li></ul></div></div><div class="ch"><div class="no">03</div><div><b>등기부등본 읽기</b><ul><li>등기부등본이란</li><li>언제 떼나</li><li>표제부: 어떤 집인가</li></ul></div></div><div class="ch"><div class="no">04</div><div><b>건축물대장과 집의 상태</b><ul><li>건축물대장에서 볼 것</li><li>근린생활시설과 위반건축물</li><li>집 상태 점검</li></ul></div></div><div class="ch"><div class="no">05</div><div><b>집주인 확인하기</b><ul><li>진짜 집주인인가</li><li>집주인의 세금 체납 확인</li><li>선순위 임차인 정보 요구</li></ul></div></div><div class="ch"><div class="no">06</div><div><b>신탁 주택 주의</b><ul><li>신탁 주택이란</li><li>왜 위험한가</li><li>그래도 계약해야 한다면</li></ul></div></div><div class="ch"><div class="no">07</div><div><b>중개사와 계약서</b><ul><li>공인중개사 확인</li><li>중개대상물 확인·설명서</li><li>표준 계약서 쓰기</li></ul></div></div><div class="ch"><div class="no">08</div><div><b>꼭 넣어야 할 특약</b><ul><li>특약은 나를 지키는 문장</li><li>권리 변동 금지 특약</li><li>대출·보증보험 특약</li></ul></div></div><div class="ch"><div class="no">09</div><div><b>돈 보내는 법</b><ul><li>계약금·중도금·잔금</li><li>송금 원칙</li></ul></div></div><div class="ch"><div class="no">10</div><div><b>전입신고와 확정일자</b><ul><li>대항력과 우선변제권</li><li>하는 방법</li><li>전입신고를 빼면 안 되는 이유</li></ul></div></div><div class="ch"><div class="no">11</div><div><b>전세보증금반환보증</b><ul><li>보증보험이란</li><li>가입 조건 (일반적인 항목)</li><li>보증료</li></ul></div></div><div class="ch"><div class="no">12</div><div><b>계약 기간 중 할 일</b><ul><li>1년에 한 번 등기부 확인</li><li>집주인이 바뀌었다면</li><li>계약갱신요구권</li></ul></div></div><div class="ch"><div class="no">13</div><div><b>만기에 돌려받지 못할 때</b><ul><li>1단계: 미리 통보하기</li><li>2단계: 반환 요청과 협의</li><li>3단계: 임차권등기명령</li></ul></div></div><div class="ch"><div class="no">14</div><div><b>전세사기 수법과 피하는 법</b><ul><li>대표적인 수법</li><li>&quot;보증보험 되니까 괜찮아요&quot;의 함정</li><li>피해를 입었다면</li></ul></div></div><div class="ch"><div class="no">15</div><div><b>가상 사례로 보는 체크 포인트</b><ul><li>가상 사례 1: 시세보다 싼 신축 빌라를 본 G씨</li><li>가상 사례 2: 근저당 있는 아파트를 계약한 H씨</li><li>가상 사례 3: 만기에 보증금을 못 받은 I씨</li></ul></div></div><div class="ch"><div class="no">16</div><div><b>전세·반전세·월세 비교 계산</b><ul><li>보증금을 낮추는 것도 안전장치</li><li>비교의 기준: 기회비용</li><li>가상 비교</li></ul></div></div><div class="ch"><div class="no">17</div><div><b>이사 나갈 때 보증금 받는 날</b><ul><li>이사 날 순서</li><li>원상복구 범위</li><li>새 집과 날짜 맞추기</li></ul></div></div><div class="ch"><div class="no">18</div><div><b>전세 자주 묻는 질문</b><ul></ul></div></div></div></section><section><h2>읽고 나면 이렇게 됩니다</h2><ul class="outcomes"><li>전세가율과 선순위 빚을 계산해 위험한 집을 거릅니다.</li><li>계약서 특약과 잔금일 순서를 준비합니다.</li><li>전입신고·확정일자·보증보험으로 보증금 보호 장치를 갖춥니다.</li></ul></section><section id="faq"><h2>자주 묻는 질문</h2><div class="faqbox"><details><summary>법률 자문인가요?</summary><p>아닙니다. 일반 정보이며 판단이 어려우면 대한법률구조공단(132) 등 전문가 상담을 권합니다.</p></details><details><summary>이 책대로 하면 사기를 100% 막나요?</summary><p>어떤 방법도 100%를 보장할 수 없습니다. 다만 확인할 수 있는 위험 신호와 보호 장치를 빠짐없이 점검하도록 돕습니다.</p></details></div></section></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>
@@ -234,14 +220,13 @@ const COMMON_FAQ=[
 const ARROW='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const LOCK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>';
 const WHEN=["오늘","이번 주","한 달 뒤"];
-const STORE=location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")?"/store":"#";
 function priceHtml(b){return `<div class="price">${b.was?`<span class="off">${off(b)}%</span>`:""}<span class="now">${won(b.price)}</span><span class="once">${b.was?`<s>${won(b.was)}</s>`:""}<span>한 번 결제 · 평생 소장</span></span></div>`}
 const chHtml=(c,i)=>`<div class="ch"><div class="no">${String(i+1).padStart(2,"0")}</div><div><b>${c[0]}</b><ul>${c.slice(1).map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`;
 function render(){
   const id=(location.hash||"").slice(1)||window.BOOK_ID||"";
   const b=BOOKS.find(x=>x.id===id)||BOOKS[0];
   document.title=b.title+" | 하루한권";
-  const buyHref=STORE==="#"?"#"+b.id:"/store#buy-"+b.id;
+  const buyHref="/checkout?item="+encodeURIComponent(b.id);
   app.innerHTML=`
   <section class="top">
     <div class="cover">${coverSVG(b)}</div>
@@ -256,7 +241,7 @@ function render(){
       <div class="head"><div class="cover">${coverSVG(b)}</div><b>${b.title}</b></div>
       ${priceHtml(b)}
       <a class="btn primary" href="${buyHref}">${won(b.price)} 바로 받기 ${ARROW}</a>
-      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="${STORE==="#"?"#"+b.id:"/store#set-"+g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
+      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="/store#set-${g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
       <button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}">${HEART}<span>찜하기</span></button>
       <div class="gethead">${LOCK}<span>결제하면 바로 열리는 파일 2개</span></div>
       <ul class="getfiles">
@@ -306,7 +291,7 @@ function render(){
     </section>
     <section>
       <h2>같은 분야 다른 책</h2>
-      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="${STORE==="#"?"#"+x.id:"/b/"+x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
+      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="/b/${x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
     </section>
   </article>`;
   bar.innerHTML=`<span class="thumb">${coverSVG(b)}</span><span class="pb"><b>${b.was?`<span>${off(b)}%</span>`:""}${won(b.price)}</b><small>EPUB·PDF 즉시 · 7일 환불</small></span><button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}" aria-label="찜하기">${HEART}</button><a class="btn primary" href="${buyHref}">바로 받기</a>`;

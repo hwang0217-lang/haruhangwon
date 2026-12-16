@@ -41,6 +41,6 @@ document.addEventListener("submit",async e=>{
   const fd=new FormData(f);btn.disabled=true;m.textContent="올리는 중…";m.classList.remove("err");
   try{const r=await fetch("/api/review",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:o.ticket||"",order:o.orderId,id:f.dataset.id,s:+fd.get("s"),txt:fd.get("txt"),nick:fd.get("nick")})});
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||"올리지 못했어요.");
-    m.textContent="고마워요! 후기가 올라갔어요.";if(window.hrTrack)hrTrack({e:"review",b:f.dataset.id});
+    m.textContent="고마워요! 후기가 올라갔어요.";if(window.hrTrack)hrTrack("review",{items:[f.dataset.id]});
   }catch(err){m.textContent=err.message;m.classList.add("err")}finally{btn.disabled=false}
 });

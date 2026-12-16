@@ -15,27 +15,12 @@
 <link rel="canonical" href="https://www.haruhangwon.kr/b/edit-gig">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"숏폼 편집 외주로 첫 의뢰 받기","description":"숏폼 편집을 맡기는 사람들과 일의 형태, 의뢰를 받을 수 있는 실력의 기준, 2주 연습 계획과 도구 고르는 법을 정리합니다. 컷 편집과 첫 2초 훅, 읽히는 자막, 음악·효과음 라이선스, 세로 화면 구성, 표지, 템플릿, AI 도구 활용, 포트폴리오 세 개와 분야 고르기를 담았습니다. 판매 페이지, 첫 의뢰 제안, 패키지 단가와 시간당 계산, 계약·요청서·수정 관리, 납품 점검, 월 계약, 저작권, 시간 관리, 세금까지 정리했습니다.","image":"https://www.haruhangwon.kr/og/edit-gig.png","category":"부업","brand":{"@type":"Brand","name":"하루한권"},"offers":{"@type":"Offer","url":"https://www.haruhangwon.kr/b/edit-gig","priceCurrency":"KRW","price":15900,"availability":"https://schema.org/InStock"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141C2B%27/%3E%3Crect x=%278%27 y=%277%27 width=%2716%27 height=%2718%27 rx=%272%27 fill=%27%23F2B84B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/tokens.css">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>숏폼 편집 외주로 첫 의뢰 받기 | 하루한권</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap">
 <style>
 /* Layout: a bookshop counter — the cover held still on the left with the price, the reading pitch scrolling on the right */
-:root{
-  --bg:#F6F7F9; --card:#FFFFFF; --ink:#16202A; --muted:#56616C; --line:#DFE3E8;
-  --accent:#2446C7; --accent-ink:#FFFFFF; --accent-soft:#E6EBFB; --sale:#B3301B; --paper:#FBF8F1; --paper-ink:#2A2620; --sel:#C9D4FA;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#FBF0D9; --ok:#22784A;
-  --f-display:"Black Han Sans","IBM Plex Sans KR",sans-serif;
-  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
-  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}
 *{box-sizing:border-box}
 ::selection{background:var(--sel);color:var(--ink)}
 html{scrollbar-color:var(--line) var(--bg);scroll-behavior:smooth;scroll-padding-top:120px}
@@ -51,8 +36,8 @@ header .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 :root[data-theme="light"] .logo span{color:#B57A10}
 header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
 header nav a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:10px;padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:var(--r-btn);padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{border-radius:var(--r-cta);background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
 .btn:hover{border-color:var(--ink)}.btn.primary:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* layout */
@@ -90,7 +75,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +173,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +186,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -210,8 +196,8 @@ footer b{color:var(--ink)}
 <script src="/reviews.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>숏폼 편집 외주로 첫 의뢰 받기</h1><p class="subtitle">무료 도구로 익히는 편집 기본부터 포트폴리오·단가·수정·계약·세금까지</p><ul class="metaline"><li>29장 · 70쪽</li><li>EPUB · PDF</li></ul></div></section><aside class="side"><div class="buy"><div class="price"><span class="now">15,900원</span></div><a class="btn primary" href="/checkout?item=edit-gig">15,900원 바로 받기</a></div></aside><article class="main"><ul class="summary"><li>숏폼 편집을 맡기는 사람들과 일의 형태, 의뢰를 받을 수 있는 실력의 기준, 2주 연습 계획과 도구 고르는 법을 정리합니다.</li><li>컷 편집과 첫 2초 훅, 읽히는 자막, 음악·효과음 라이선스, 세로 화면 구성, 표지, 템플릿, AI 도구 활용, 포트폴리오 세 개와 분야 고르기를 담았습니다.</li><li>판매 페이지, 첫 의뢰 제안, 패키지 단가와 시간당 계산, 계약·요청서·수정 관리, 납품 점검, 월 계약, 저작권, 시간 관리, 세금까지 정리했습니다.</li></ul><section><h2>이런 고민, 해 보셨나요?</h2><ul class="pains"><li>편집을 배웠는데 어디서 일을 받는지 모르겠다.</li><li>포트폴리오가 없어서 의뢰가 안 온다.</li><li>단가를 얼마로 정해야 할지 모르겠다.</li><li>수정 요청이 끝없이 이어진다.</li></ul></section><section><h2>이런 분께 추천합니다</h2><ul class="who"><li>퇴근 후 할 수 있는 부업을 찾는 직장인</li><li>영상 편집을 배웠지만 수익이 없는 분</li><li>재능 마켓에 편집 서비스를 올리려는 분</li><li>자영업자 영상을 도와주고 싶은 분</li></ul></section><section id="s-toc"><h2>목차</h2><div class="toc"><div class="ch"><div class="no">01</div><div><b>숏폼 편집 시장</b><ul><li>누가 맡기나</li><li>왜 편집자가 모자라나</li><li>일의 형태</li></ul></div></div><div class="ch"><div class="no">02</div><div><b>시작 전 현실 점검</b><ul><li>흔한 오해</li><li>드는 시간</li><li>시작 점검</li></ul></div></div><div class="ch"><div class="no">03</div><div><b>필요한 실력</b><ul><li>의뢰인이 원하는 다섯 가지</li><li>실력 점검표</li><li>2주 연습 계획</li></ul></div></div><div class="ch"><div class="no">04</div><div><b>편집 도구</b><ul><li>고르는 기준</li><li>상업적 이용 확인</li><li>하나로 시작</li></ul></div></div><div class="ch"><div class="no">05</div><div><b>컷 편집</b><ul><li>숏폼 컷의 원칙</li><li>순서</li><li>첫 2초 훅</li></ul></div></div><div class="ch"><div class="no">06</div><div><b>자막</b><ul><li>자막이 반이다</li><li>자막 원칙</li><li>자동 자막 활용</li><li>스타일 세트 만들기</li><li>자막 스타일 세 가지 (가상 예)</li></ul></div></div><div class="ch"><div class="no">07</div><div><b>음악과 효과음</b><ul><li>음악 고르기</li><li>음원 출처</li><li>효과음</li></ul></div></div><div class="ch"><div class="no">08</div><div><b>효과와 화면 구성</b><ul><li>세로 화면 재구성</li><li>자주 쓰는 효과</li><li>덜어 내기</li></ul></div></div><div class="ch"><div class="no">09</div><div><b>표지와 첫 화면</b><ul><li>숏폼에도 표지가 있다</li><li>표지 원칙</li></ul></div></div><div class="ch"><div class="no">10</div><div><b>템플릿 만들기</b><ul><li>시간을 줄이는 핵심</li><li>효과</li></ul></div></div><div class="ch"><div class="no">11</div><div><b>AI 도구 활용</b><ul><li>맡길 수 있는 일</li><li>주의</li></ul></div></div><div class="ch"><div class="no">12</div><div><b>포트폴리오</b><ul><li>세 개면 시작할 수 있다</li><li>소스 구하는 법</li><li>전후 비교로 보여 주기</li><li>포트폴리오 목록</li></ul></div></div><div class="ch"><div class="no">13</div><div><b>분야 고르기</b><ul><li>넓게보다 좁게</li><li>분야 후보</li><li>고르는 기준</li></ul></div></div><div class="ch"><div class="no">14</div><div><b>판매 페이지</b><ul><li>어디서 파나</li><li>판매 페이지에 꼭 넣을 것</li><li>한 줄 소개 가상 예</li><li>판매 페이지 본문 뼈대</li><li>판매 페이지 점검</li></ul></div></div><div class="ch"><div class="no">15</div><div><b>첫 의뢰 받기</b><ul><li>처음 다섯 건이 가장 어렵다</li><li>먼저 다가가기</li><li>제안 메시지 가상 예</li></ul></div></div><div class="ch"><div class="no">16</div><div><b>단가 정하기</b><ul><li>단가를 정하는 요소</li><li>패키지 가상 예</li><li>시간당 계산</li></ul></div></div><div class="ch"><div class="no">17</div><div><b>계약과 요청서</b><ul><li>작업 전 정할 것</li><li>요청서 양식</li></ul></div></div><div class="ch"><div class="no">18</div><div><b>수정 관리</b><ul><li>수정이 끝없이 이어지는 이유</li><li>수정 원칙</li><li>안내 문구 가상 예</li></ul></div></div><div class="ch"><div class="no">19</div><div><b>소통</b><ul><li>좋은 편집자의 소통</li><li>답장 시간</li></ul></div></div><div class="ch"><div class="no">20</div><div><b>납품</b><ul><li>납품 점검표</li><li>파일 전달</li></ul></div></div><div class="ch"><div class="no">21</div><div><b>재의뢰와 월 계약</b><ul><li>한 번 맡긴 사람이 다시 맡긴다</li><li>재의뢰를 부르는 습관</li><li>월 계약 제안</li></ul></div></div><div class="ch"><div class="no">22</div><div><b>저작권</b><ul><li>확인할 것</li><li>의뢰인이 준 소스</li></ul></div></div><div class="ch"><div class="no">23</div><div><b>시간 관리</b><ul><li>부업의 적은 마감</li><li>원칙</li><li>주간 작업표</li></ul></div></div><div class="ch"><div class="no">24</div><div><b>세금</b><ul><li>기본</li><li>할 일</li><li>수입 기록표</li></ul></div></div><div class="ch"><div class="no">25</div><div><b>넓히기</b><ul><li>다음 단계</li><li>내 계정 운영</li></ul></div></div><div class="ch"><div class="no">26</div><div><b>가상 사례</b><ul><li>가상 사례 1: 음식점 전문 A씨</li><li>가상 사례 2: 수정에 지친 B씨</li><li>가상 사례 3: 음원 문제를 겪은 C씨</li></ul></div></div><div class="ch"><div class="no">27</div><div><b>흔한 실수</b><ul><li>실수 방지 점검</li></ul></div></div><div class="ch"><div class="no">28</div><div><b>자주 묻는 질문</b><ul><li>시작</li><li>운영</li></ul></div></div><div class="ch"><div class="no">29</div><div><b>부록: 점검표·기록표</b><ul><li>의뢰 하나 점검표</li><li>의뢰인 관리표</li><li>마치며</li></ul></div></div></div></section><section><h2>읽고 나면 이렇게 됩니다</h2><ul class="outcomes"><li>분야가 다른 포트폴리오 세 개를 만듭니다.</li><li>패키지 가격과 수정 기준이 들어간 판매 페이지를 엽니다.</li><li>요청서·납품 점검표로 수정을 줄이고 월 계약으로 넓힙니다.</li></ul></section><section id="faq"><h2>자주 묻는 질문</h2><div class="faqbox"><details><summary>의뢰나 수입을 보장하나요?</summary><p>아닙니다. 결과는 실력, 분야, 판매 페이지, 시기에 따라 다르며, 이 책은 편집 외주를 시작하고 운영하는 순서를 안내합니다.</p></details><details><summary>편집을 전혀 몰라도 되나요?</summary><p>네. 무료 도구로 익히는 숏폼 편집 기본과 2주 연습 계획을 함께 담았습니다.</p></details></div></section></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>
@@ -234,14 +220,13 @@ const COMMON_FAQ=[
 const ARROW='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const LOCK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>';
 const WHEN=["오늘","이번 주","한 달 뒤"];
-const STORE=location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")?"/store":"#";
 function priceHtml(b){return `<div class="price">${b.was?`<span class="off">${off(b)}%</span>`:""}<span class="now">${won(b.price)}</span><span class="once">${b.was?`<s>${won(b.was)}</s>`:""}<span>한 번 결제 · 평생 소장</span></span></div>`}
 const chHtml=(c,i)=>`<div class="ch"><div class="no">${String(i+1).padStart(2,"0")}</div><div><b>${c[0]}</b><ul>${c.slice(1).map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`;
 function render(){
   const id=(location.hash||"").slice(1)||window.BOOK_ID||"";
   const b=BOOKS.find(x=>x.id===id)||BOOKS[0];
   document.title=b.title+" | 하루한권";
-  const buyHref=STORE==="#"?"#"+b.id:"/store#buy-"+b.id;
+  const buyHref="/checkout?item="+encodeURIComponent(b.id);
   app.innerHTML=`
   <section class="top">
     <div class="cover">${coverSVG(b)}</div>
@@ -256,7 +241,7 @@ function render(){
       <div class="head"><div class="cover">${coverSVG(b)}</div><b>${b.title}</b></div>
       ${priceHtml(b)}
       <a class="btn primary" href="${buyHref}">${won(b.price)} 바로 받기 ${ARROW}</a>
-      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="${STORE==="#"?"#"+b.id:"/store#set-"+g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
+      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="/store#set-${g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
       <button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}">${HEART}<span>찜하기</span></button>
       <div class="gethead">${LOCK}<span>결제하면 바로 열리는 파일 2개</span></div>
       <ul class="getfiles">
@@ -306,7 +291,7 @@ function render(){
     </section>
     <section>
       <h2>같은 분야 다른 책</h2>
-      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="${STORE==="#"?"#"+x.id:"/b/"+x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
+      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="/b/${x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
     </section>
   </article>`;
   bar.innerHTML=`<span class="thumb">${coverSVG(b)}</span><span class="pb"><b>${b.was?`<span>${off(b)}%</span>`:""}${won(b.price)}</b><small>EPUB·PDF 즉시 · 7일 환불</small></span><button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}" aria-label="찜하기">${HEART}</button><a class="btn primary" href="${buyHref}">바로 받기</a>`;

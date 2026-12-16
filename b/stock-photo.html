@@ -15,27 +15,12 @@
 <link rel="canonical" href="https://www.haruhangwon.kr/b/stock-photo">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"찍어 둔 사진이 돈이 되는 스톡 부업","description":"스톡 사진이 팔리는 구조와 사이트 고르는 기준, 상업용과 에디토리얼의 차이, 구매자가 찾는 '쓰임 있는 사진'의 조건을 안내합니다. 스마트폰 촬영 설정, 심사를 통과하는 초점·노출·구도, 보정과 내보내기, 영어 제목·키워드 쓰는 법, 거절 사유별 대처를 담았습니다. 모델 동의서, 상표·건물·작품 주의, 생성형 AI 이미지 정책, 시즌 달력, 판매 분석, 해외 정산과 세금, 한국적 소재 노트와 8주 계획까지 정리했습니다.","image":"https://www.haruhangwon.kr/og/stock-photo.png","category":"부업","brand":{"@type":"Brand","name":"하루한권"},"offers":{"@type":"Offer","url":"https://www.haruhangwon.kr/b/stock-photo","priceCurrency":"KRW","price":12900,"availability":"https://schema.org/InStock"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141C2B%27/%3E%3Crect x=%278%27 y=%277%27 width=%2716%27 height=%2718%27 rx=%272%27 fill=%27%23F2B84B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/tokens.css">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>찍어 둔 사진이 돈이 되는 스톡 부업 | 하루한권</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap">
 <style>
 /* Layout: a bookshop counter — the cover held still on the left with the price, the reading pitch scrolling on the right */
-:root{
-  --bg:#F6F7F9; --card:#FFFFFF; --ink:#16202A; --muted:#56616C; --line:#DFE3E8;
-  --accent:#2446C7; --accent-ink:#FFFFFF; --accent-soft:#E6EBFB; --sale:#B3301B; --paper:#FBF8F1; --paper-ink:#2A2620; --sel:#C9D4FA;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#FBF0D9; --ok:#22784A;
-  --f-display:"Black Han Sans","IBM Plex Sans KR",sans-serif;
-  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
-  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}
 *{box-sizing:border-box}
 ::selection{background:var(--sel);color:var(--ink)}
 html{scrollbar-color:var(--line) var(--bg);scroll-behavior:smooth;scroll-padding-top:120px}
@@ -51,8 +36,8 @@ header .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 :root[data-theme="light"] .logo span{color:#B57A10}
 header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
 header nav a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:10px;padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:var(--r-btn);padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{border-radius:var(--r-cta);background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
 .btn:hover{border-color:var(--ink)}.btn.primary:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* layout */
@@ -90,7 +75,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +173,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +186,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -210,8 +196,8 @@ footer b{color:var(--ink)}
 <script src="/reviews.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>찍어 둔 사진이 돈이 되는 스톡 부업</h1><p class="subtitle">스톡 사이트 등록·키워드·초상권·세금</p><ul class="metaline"><li>21장 · 71쪽</li><li>EPUB · PDF</li></ul></div></section><aside class="side"><div class="buy"><div class="price"><span class="now">12,900원</span></div><a class="btn primary" href="/checkout?item=stock-photo">12,900원 바로 받기</a></div></aside><article class="main"><ul class="summary"><li>스톡 사진이 팔리는 구조와 사이트 고르는 기준, 상업용과 에디토리얼의 차이, 구매자가 찾는 '쓰임 있는 사진'의 조건을 안내합니다.</li><li>스마트폰 촬영 설정, 심사를 통과하는 초점·노출·구도, 보정과 내보내기, 영어 제목·키워드 쓰는 법, 거절 사유별 대처를 담았습니다.</li><li>모델 동의서, 상표·건물·작품 주의, 생성형 AI 이미지 정책, 시즌 달력, 판매 분석, 해외 정산과 세금, 한국적 소재 노트와 8주 계획까지 정리했습니다.</li></ul><section><h2>이런 고민, 해 보셨나요?</h2><ul class="pains"><li>올리는 족족 거절당한다.</li><li>휴대폰 사진으로도 되는지 모르겠다.</li><li>사람이 나온 사진을 팔아도 되는지 헷갈린다.</li><li>해외 사이트 세금 서류가 어렵다.</li></ul></section><section><h2>이런 분께 추천합니다</h2><ul class="who"><li>사진 찍기를 좋아하는 직장인·학생</li><li>여행·음식 사진이 많은 분</li><li>스톡에 도전했다가 거절이 많았던 분</li><li>한 번 만들어 여러 번 파는 부업을 찾는 분</li></ul></section><section id="s-toc"><h2>목차</h2><div class="toc"><div class="ch"><div class="no">01</div><div><b>스톡 부업의 구조와 현실</b><ul><li>돈이 되는 흐름</li><li>장점과 현실</li><li>나에게 맞는지 점검</li></ul></div></div><div class="ch"><div class="no">02</div><div><b>스톡 사이트 고르기</b><ul><li>사이트 유형</li><li>비교할 항목</li><li>여러 사이트에 올리기</li></ul></div></div><div class="ch"><div class="no">03</div><div><b>상업용과 에디토리얼</b><ul><li>두 가지 용도</li><li>어떤 걸 찍을까</li></ul></div></div><div class="ch"><div class="no">04</div><div><b>팔리는 사진은 쓰임이 있다</b><ul><li>구매자는 누구인가</li><li>쓰임 있는 사진의 조건</li><li>주제 아이디어 (예)</li></ul></div></div><div class="ch"><div class="no">05</div><div><b>장비와 기본 설정</b><ul><li>시작 장비</li><li>스마트폰 촬영 설정</li></ul></div></div><div class="ch"><div class="no">06</div><div><b>심사를 통과하는 촬영</b><ul><li>기술 기준</li><li>구도 원칙</li><li>한 장면 여러 컷</li></ul></div></div><div class="ch"><div class="no">07</div><div><b>보정과 내보내기</b><ul><li>보정 원칙</li><li>내보내기</li><li>파일 관리</li></ul></div></div><div class="ch"><div class="no">08</div><div><b>제목과 키워드</b><ul><li>왜 중요한가</li><li>제목 쓰기</li><li>키워드 쓰기</li></ul></div></div><div class="ch"><div class="no">09</div><div><b>초상권과 모델 동의서</b><ul><li>사람이 나오는 사진</li><li>동의서 받는 법</li></ul></div></div><div class="ch"><div class="no">10</div><div><b>상표·건물·작품 주의</b><ul><li>상업용 사진에서 제거할 것</li><li>제거 방법</li><li>장소 촬영 허가</li></ul></div></div><div class="ch"><div class="no">11</div><div><b>거절 사유와 대처</b><ul><li>흔한 거절 사유</li><li>거절 기록표</li></ul></div></div><div class="ch"><div class="no">12</div><div><b>영상과 일러스트로 넓히기</b><ul><li>스톡 영상</li><li>일러스트·벡터</li></ul></div></div><div class="ch"><div class="no">13</div><div><b>생성형 AI 이미지 정책</b><ul><li>사이트마다 다르다</li></ul></div></div><div class="ch"><div class="no">14</div><div><b>포트폴리오 키우기</b><ul><li>꾸준함이 핵심</li><li>시즌 달력</li></ul></div></div><div class="ch"><div class="no">15</div><div><b>판매 분석</b><ul><li>무엇을 볼까</li><li>잘 팔린 사진 분석</li><li>월간 기록</li></ul></div></div><div class="ch"><div class="no">16</div><div><b>정산과 세금</b><ul><li>정산</li><li>해외 사이트 세금 서류</li><li>국내 신고</li></ul></div></div><div class="ch"><div class="no">17</div><div><b>한국적 소재 찾기 노트</b><ul><li>왜 한국적 소재인가</li><li>소재 목록</li><li>촬영 시 주의</li></ul></div></div><div class="ch"><div class="no">18</div><div><b>8주 시작 계획</b><ul><li>전체 흐름</li><li>주간 루틴 (가상)</li><li>8주 점검표</li></ul></div></div><div class="ch"><div class="no">19</div><div><b>초보가 자주 하는 실수 10가지</b><ul><li>실수 점검 습관</li></ul></div></div><div class="ch"><div class="no">20</div><div><b>가상 사례</b><ul><li>가상 사례 1: 집밥 사진으로 시작한 A씨</li><li>가상 사례 2: 시즌을 미리 준비한 B씨</li><li>가상 사례 3: 동의서를 챙긴 C씨</li></ul></div></div><div class="ch"><div class="no">21</div><div><b>자주 묻는 질문</b><ul><li>시작</li><li>권리</li><li>돈</li></ul></div></div></div></section><section><h2>읽고 나면 이렇게 됩니다</h2><ul class="outcomes"><li>업로드 전 점검표로 승인율을 높입니다.</li><li>키워드 뱅크와 시즌 업로드 달력을 만듭니다.</li><li>8주 계획으로 포트폴리오를 쌓습니다.</li></ul></section><section id="faq"><h2>자주 묻는 질문</h2><div class="faqbox"><details><summary>얼마나 벌 수 있나요?</summary><p>사이트·라이선스·주제에 따라 크게 다르며 금액을 약속하지 않습니다. 포트폴리오를 쌓는 방법과 판매 분석법을 안내합니다.</p></details><details><summary>AI 이미지도 다루나요?</summary><p>사이트별 정책 차이와 표시 의무, 저작권 주의점을 정리했습니다.</p></details></div></section></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>
@@ -234,14 +220,13 @@ const COMMON_FAQ=[
 const ARROW='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const LOCK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>';
 const WHEN=["오늘","이번 주","한 달 뒤"];
-const STORE=location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")?"/store":"#";
 function priceHtml(b){return `<div class="price">${b.was?`<span class="off">${off(b)}%</span>`:""}<span class="now">${won(b.price)}</span><span class="once">${b.was?`<s>${won(b.was)}</s>`:""}<span>한 번 결제 · 평생 소장</span></span></div>`}
 const chHtml=(c,i)=>`<div class="ch"><div class="no">${String(i+1).padStart(2,"0")}</div><div><b>${c[0]}</b><ul>${c.slice(1).map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`;
 function render(){
   const id=(location.hash||"").slice(1)||window.BOOK_ID||"";
   const b=BOOKS.find(x=>x.id===id)||BOOKS[0];
   document.title=b.title+" | 하루한권";
-  const buyHref=STORE==="#"?"#"+b.id:"/store#buy-"+b.id;
+  const buyHref="/checkout?item="+encodeURIComponent(b.id);
   app.innerHTML=`
   <section class="top">
     <div class="cover">${coverSVG(b)}</div>
@@ -256,7 +241,7 @@ function render(){
       <div class="head"><div class="cover">${coverSVG(b)}</div><b>${b.title}</b></div>
       ${priceHtml(b)}
       <a class="btn primary" href="${buyHref}">${won(b.price)} 바로 받기 ${ARROW}</a>
-      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="${STORE==="#"?"#"+b.id:"/store#set-"+g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
+      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="/store#set-${g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
       <button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}">${HEART}<span>찜하기</span></button>
       <div class="gethead">${LOCK}<span>결제하면 바로 열리는 파일 2개</span></div>
       <ul class="getfiles">
@@ -306,7 +291,7 @@ function render(){
     </section>
     <section>
       <h2>같은 분야 다른 책</h2>
-      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="${STORE==="#"?"#"+x.id:"/b/"+x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
+      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="/b/${x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
     </section>
   </article>`;
   bar.innerHTML=`<span class="thumb">${coverSVG(b)}</span><span class="pb"><b>${b.was?`<span>${off(b)}%</span>`:""}${won(b.price)}</b><small>EPUB·PDF 즉시 · 7일 환불</small></span><button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}" aria-label="찜하기">${HEART}</button><a class="btn primary" href="${buyHref}">바로 받기</a>`;

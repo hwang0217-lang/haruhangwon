@@ -12,10 +12,10 @@
     var css = document.createElement("style");
     css.textContent =
       "#hrBar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#16202A;color:#fff;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.92rem;box-shadow:0 -4px 16px rgba(0,0,0,.15)}" +
-      "#hrBar a,#hrBar button,.hrCta a.hrBuy{background:#FFD84D;color:#16202A;font-weight:700;border:0;border-radius:10px;padding:8px 14px;text-decoration:none;cursor:pointer;font:inherit;font-weight:700}" +
+      "#hrBar a,#hrBar button,.hrCta a.hrBuy{background:#F2B84B;color:#16202A;font-weight:700;border:0;border-radius:10px;padding:8px 14px;text-decoration:none;cursor:pointer;font:inherit;font-weight:700}" +
       "#hrBar button.hrGhost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}" +
       "body.in-exam #hrBar{display:none}body{padding-bottom:76px}" +
-      ".hrCta{margin:16px auto;padding:18px;border:2px solid #FFD84D;border-radius:14px;background:rgba(255,216,77,.12)}.hrCta h2{margin:0 0 6px;font-size:1.15rem}.hrCta p{margin:6px 0}" +
+      ".hrCta{margin:16px auto;padding:18px;border:2px solid #F2B84B;border-radius:14px;background:rgba(255,216,77,.12)}.hrCta h2{margin:0 0 6px;font-size:1.15rem}.hrCta p{margin:6px 0}" +
       ".hrCta .hrRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.hrCta a.hrLink{font-weight:700}" +
       ".hrLead{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(127,127,127,.4)}.hrLead input[type=email]{flex:1 1 200px;min-width:0;padding:9px 10px;border:1px solid #999;border-radius:8px;font:inherit}" +
       ".hrLead button{padding:9px 14px;border-radius:8px;border:0;background:#16202A;color:#fff;font:inherit;font-weight:700;cursor:pointer}.hrLead label.hrAgree{display:flex;gap:6px;align-items:flex-start;font-size:.85rem;margin-top:8px;line-height:1.5}.hrLead .hrMsg{font-size:.9rem;margin-top:6px;font-weight:700}" +

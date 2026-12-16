@@ -15,27 +15,12 @@
 <link rel="canonical" href="https://www.haruhangwon.kr/b/place-top">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"손님이 지도에서 먼저 찾는 가게","description":"손님이 지도에서 가게를 고르는 다섯 단계, 순위에 반영되는 것으로 알려진 요소, 등록·소유 인증과 기본 정보 채우기를 정리합니다. 손님이 쓰는 말로 키워드 정리, 휴대폰 사진 촬영법, 메뉴·가격 등록, 정당하게 리뷰를 모으고 답글 쓰는 법, 소식·예약·쿠폰·문의 응대를 담았습니다. 플레이스 광고를 작게 시험하는 법, 위험한 대행사 제안 구별, 하면 안 되는 일, 통계 읽기, 90일 계획과 업종별 가상 사례까지 정리했습니다.","image":"https://www.haruhangwon.kr/og/place-top.png","category":"창업","brand":{"@type":"Brand","name":"하루한권"},"offers":{"@type":"Offer","url":"https://www.haruhangwon.kr/b/place-top","priceCurrency":"KRW","price":17900,"availability":"https://schema.org/InStock"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141C2B%27/%3E%3Crect x=%278%27 y=%277%27 width=%2716%27 height=%2718%27 rx=%272%27 fill=%27%23F2B84B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/tokens.css">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>손님이 지도에서 먼저 찾는 가게 | 하루한권</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap">
 <style>
 /* Layout: a bookshop counter — the cover held still on the left with the price, the reading pitch scrolling on the right */
-:root{
-  --bg:#F6F7F9; --card:#FFFFFF; --ink:#16202A; --muted:#56616C; --line:#DFE3E8;
-  --accent:#2446C7; --accent-ink:#FFFFFF; --accent-soft:#E6EBFB; --sale:#B3301B; --paper:#FBF8F1; --paper-ink:#2A2620; --sel:#C9D4FA;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#FBF0D9; --ok:#22784A;
-  --f-display:"Black Han Sans","IBM Plex Sans KR",sans-serif;
-  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
-  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}
 *{box-sizing:border-box}
 ::selection{background:var(--sel);color:var(--ink)}
 html{scrollbar-color:var(--line) var(--bg);scroll-behavior:smooth;scroll-padding-top:120px}
@@ -51,8 +36,8 @@ header .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 :root[data-theme="light"] .logo span{color:#B57A10}
 header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
 header nav a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:10px;padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:var(--r-btn);padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{border-radius:var(--r-cta);background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
 .btn:hover{border-color:var(--ink)}.btn.primary:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* layout */
@@ -90,7 +75,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +173,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +186,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -210,8 +196,8 @@ footer b{color:var(--ink)}
 <script src="/reviews.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>손님이 지도에서 먼저 찾는 가게</h1><p class="subtitle">등록·사진·리뷰·소식·예약까지, 사장님이 직접 하는 네이버 플레이스 관리</p><ul class="metaline"><li>26장 · 71쪽</li><li>EPUB · PDF</li></ul></div></section><aside class="side"><div class="buy"><div class="price"><span class="now">17,900원</span></div><a class="btn primary" href="/checkout?item=place-top">17,900원 바로 받기</a></div></aside><article class="main"><ul class="summary"><li>손님이 지도에서 가게를 고르는 다섯 단계, 순위에 반영되는 것으로 알려진 요소, 등록·소유 인증과 기본 정보 채우기를 정리합니다.</li><li>손님이 쓰는 말로 키워드 정리, 휴대폰 사진 촬영법, 메뉴·가격 등록, 정당하게 리뷰를 모으고 답글 쓰는 법, 소식·예약·쿠폰·문의 응대를 담았습니다.</li><li>플레이스 광고를 작게 시험하는 법, 위험한 대행사 제안 구별, 하면 안 되는 일, 통계 읽기, 90일 계획과 업종별 가상 사례까지 정리했습니다.</li></ul><section><h2>이런 고민, 해 보셨나요?</h2><ul class="pains"><li>지도에 등록은 했는데 손님이 늘지 않는다.</li><li>상위노출 대행 전화가 너무 많아 무엇을 믿어야 할지 모르겠다.</li><li>단골은 많은데 리뷰가 쌓이지 않는다.</li><li>나쁜 리뷰에 어떻게 답해야 할지 모르겠다.</li></ul></section><section><h2>이런 분께 추천합니다</h2><ul class="who"><li>동네에서 가게를 운영하는 사장님</li><li>새로 가게를 열 예정인 분</li><li>대행사에 맡기기 전에 직접 해 보려는 분</li><li>미용실·학원·공방처럼 예약을 받는 업종</li></ul></section><section id="s-toc"><h2>목차</h2><div class="toc"><div class="ch"><div class="no">01</div><div><b>지도 검색의 구조</b><ul><li>손님이 가게를 고르는 순서</li><li>상위노출보다 넓게 보기</li><li>이 책의 원칙</li></ul></div></div><div class="ch"><div class="no">02</div><div><b>시작 전 현실 점검</b><ul><li>흔한 오해</li><li>들어가는 시간</li><li>시작 전 점검</li></ul></div></div><div class="ch"><div class="no">03</div><div><b>순위를 정하는 요소</b><ul><li>공개된 것과 추정되는 것</li><li>기억할 것</li></ul></div></div><div class="ch"><div class="no">04</div><div><b>경쟁 가게 살펴보기</b><ul><li>왜 보나</li><li>보는 법</li><li>비교표</li><li>무엇을 배울까</li></ul></div></div><div class="ch"><div class="no">05</div><div><b>등록하기</b><ul><li>등록 순서 (요약)</li><li>이미 누가 등록해 둔 경우</li><li>등록 점검표</li></ul></div></div><div class="ch"><div class="no">06</div><div><b>기본 정보 채우기</b><ul><li>빈칸 없이 채울 것</li><li>영업시간이 가장 중요하다</li><li>소개글 고쳐 쓰기 (가상 예)</li></ul></div></div><div class="ch"><div class="no">07</div><div><b>키워드 정리</b><ul><li>손님이 쓰는 말로</li><li>키워드 찾는 법</li><li>넣는 곳</li><li>피할 것</li><li>내 키워드 목록</li><li>키워드 정리표</li></ul></div></div><div class="ch"><div class="no">08</div><div><b>사진</b><ul><li>사진이 클릭을 정한다</li><li>꼭 있어야 할 사진</li><li>휴대폰으로 잘 찍는 법</li><li>갱신 주기</li><li>대표 사진 고르는 기준</li><li>사진에서 피할 것</li></ul></div></div><div class="ch"><div class="no">09</div><div><b>메뉴와 가격</b><ul><li>메뉴 등록 원칙</li><li>서비스 업종이라면</li><li>메뉴 설명 가상 예</li></ul></div></div><div class="ch"><div class="no">10</div><div><b>리뷰 모으기</b><ul><li>리뷰가 중요한 이유</li><li>정당하게 리뷰를 부탁하는 법</li><li>리뷰 이벤트를 할 때</li><li>리뷰가 안 쌓일 때 점검</li></ul></div></div><div class="ch"><div class="no">11</div><div><b>리뷰 답글</b><ul><li>답글은 다음 손님이 읽는다</li><li>좋은 리뷰에 답하기</li><li>나쁜 리뷰에 답하기</li><li>부당한 리뷰</li><li>나쁜 리뷰 답글 가상 예</li></ul></div></div><div class="ch"><div class="no">12</div><div><b>소식 올리기</b><ul><li>소식은 '살아 있는 가게'의 증거</li><li>올릴 거리</li><li>주기</li><li>한 달 소식 계획표 (가상 예)</li><li>소식 글 쓰는 틀</li></ul></div></div><div class="ch"><div class="no">13</div><div><b>예약과 쿠폰</b><ul><li>예약을 열면 좋은 업종</li><li>예약 운영 원칙</li><li>쿠폰</li><li>쿠폰 계산 가상 예</li><li>노쇼 줄이기</li></ul></div></div><div class="ch"><div class="no">14</div><div><b>톡톡과 문의 응대</b><ul><li>빠른 답이 예약을 만든다</li><li>자주 묻는 질문 미리 만들기</li><li>자동 응답</li></ul></div></div><div class="ch"><div class="no">15</div><div><b>업종별 세팅 포인트</b><ul><li>업종마다 손님이 보는 것이 다르다</li><li>식당·카페</li><li>미용·네일·뷰티</li><li>학원·교습소</li><li>병원·의원</li></ul></div></div><div class="ch"><div class="no">16</div><div><b>단골 만들기와 재방문</b><ul><li>지도는 첫 방문, 단골은 가게가 만든다</li><li>재방문을 부르는 장치</li><li>저장과 알림</li><li>재방문 기록표</li><li>불만은 기회</li></ul></div></div><div class="ch"><div class="no">17</div><div><b>플레이스 광고</b><ul><li>광고는 언제</li><li>구조 (요약)</li><li>작게 시험하기</li><li>광고 성과 기록표</li></ul></div></div><div class="ch"><div class="no">18</div><div><b>대행사 전화 구별하기</b><ul><li>이런 제안은 의심하세요</li><li>왜 위험한가</li><li>맡기더라도 확인할 것</li><li>대행사에 물어볼 질문</li></ul></div></div><div class="ch"><div class="no">19</div><div><b>하면 안 되는 일</b><ul><li>금지 행위 목록</li><li>원칙 하나</li></ul></div></div><div class="ch"><div class="no">20</div><div><b>숫자 읽기</b><ul><li>스마트플레이스 통계에서 볼 것</li><li>매달 한 번 기록</li><li>매출과 같이 보기</li></ul></div></div><div class="ch"><div class="no">21</div><div><b>다른 채널과 함께</b><ul><li>지도 하나로 끝나지 않는다</li><li>정보 일치 점검</li><li>블로그 체험단</li></ul></div></div><div class="ch"><div class="no">22</div><div><b>개업 전 지도 준비</b><ul><li>문 열기 전에 해 둘 것</li><li>오픈 첫 달에 집중할 것</li><li>오픈 준비 일정표 (가상 예)</li></ul></div></div><div class="ch"><div class="no">23</div><div><b>90일 계획</b><ul><li>1~30일: 정보 바로잡기</li><li>31~60일: 손님 반응 만들기</li><li>61~90일: 숫자 보고 다듬기</li></ul></div></div><div class="ch"><div class="no">24</div><div><b>업종별 가상 사례</b><ul><li>가상 사례 1: 골목 국밥집 A</li><li>가상 사례 2: 1인 미용실 B</li><li>가상 사례 3: 대행사에 맡긴 C</li></ul></div></div><div class="ch"><div class="no">25</div><div><b>자주 묻는 질문</b><ul><li>등록</li><li>운영</li><li>돈</li></ul></div></div><div class="ch"><div class="no">26</div><div><b>부록: 점검표·기록표</b><ul><li>매주 점검표</li><li>매달 점검표</li><li>리뷰 답글 연습장</li><li>마치며</li></ul></div></div></div></section><section><h2>읽고 나면 이렇게 됩니다</h2><ul class="outcomes"><li>빈칸 없는 가게 정보와 손님이 쓰는 키워드를 정리합니다.</li><li>사진·리뷰·답글·소식을 주 1~2시간 루틴으로 관리합니다.</li><li>통계를 보고 광고를 쓸지 말지 숫자로 판단합니다.</li></ul></section><section id="faq"><h2>자주 묻는 질문</h2><div class="faqbox"><details><summary>상위노출을 보장하나요?</summary><p>아닙니다. 노출 방식은 플랫폼이 정하고 수시로 바뀝니다. 이 책은 사장님이 직접 할 수 있는 정보 관리와 손님 반응 만들기 방법을 다룹니다.</p></details><details><summary>네이버 말고 다른 지도에도 쓸 수 있나요?</summary><p>기본 정보, 사진, 리뷰, 답글 원칙은 다른 지도 서비스에도 그대로 적용됩니다.</p></details></div></section></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>
@@ -234,14 +220,13 @@ const COMMON_FAQ=[
 const ARROW='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const LOCK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>';
 const WHEN=["오늘","이번 주","한 달 뒤"];
-const STORE=location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")?"/store":"#";
 function priceHtml(b){return `<div class="price">${b.was?`<span class="off">${off(b)}%</span>`:""}<span class="now">${won(b.price)}</span><span class="once">${b.was?`<s>${won(b.was)}</s>`:""}<span>한 번 결제 · 평생 소장</span></span></div>`}
 const chHtml=(c,i)=>`<div class="ch"><div class="no">${String(i+1).padStart(2,"0")}</div><div><b>${c[0]}</b><ul>${c.slice(1).map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`;
 function render(){
   const id=(location.hash||"").slice(1)||window.BOOK_ID||"";
   const b=BOOKS.find(x=>x.id===id)||BOOKS[0];
   document.title=b.title+" | 하루한권";
-  const buyHref=STORE==="#"?"#"+b.id:"/store#buy-"+b.id;
+  const buyHref="/checkout?item="+encodeURIComponent(b.id);
   app.innerHTML=`
   <section class="top">
     <div class="cover">${coverSVG(b)}</div>
@@ -256,7 +241,7 @@ function render(){
       <div class="head"><div class="cover">${coverSVG(b)}</div><b>${b.title}</b></div>
       ${priceHtml(b)}
       <a class="btn primary" href="${buyHref}">${won(b.price)} 바로 받기 ${ARROW}</a>
-      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="${STORE==="#"?"#"+b.id:"/store#set-"+g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
+      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="/store#set-${g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
       <button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}">${HEART}<span>찜하기</span></button>
       <div class="gethead">${LOCK}<span>결제하면 바로 열리는 파일 2개</span></div>
       <ul class="getfiles">
@@ -306,7 +291,7 @@ function render(){
     </section>
     <section>
       <h2>같은 분야 다른 책</h2>
-      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="${STORE==="#"?"#"+x.id:"/b/"+x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
+      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="/b/${x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
     </section>
   </article>`;
   bar.innerHTML=`<span class="thumb">${coverSVG(b)}</span><span class="pb"><b>${b.was?`<span>${off(b)}%</span>`:""}${won(b.price)}</b><small>EPUB·PDF 즉시 · 7일 환불</small></span><button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}" aria-label="찜하기">${HEART}</button><a class="btn primary" href="${buyHref}">바로 받기</a>`;

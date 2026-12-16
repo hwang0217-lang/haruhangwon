@@ -1,6 +1,3 @@
-:root{--bg:#F7F7F4;--card:#fff;--ink:#18202B;--muted:#5C6672;--line:#E0E2DD;--soft:#EFEFEA;--lamp:#F2B84B;--lamp-ink:#1D1606;--accent:#2D4FC4;--mark:#FFF1A8;--f-book:"Gowun Batang",serif;--f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F141C;--card:#171F2A;--ink:#E7EAEF;--muted:#9AA4B0;--line:#283241;--soft:#1C2531;--accent:#8AA0F5;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F141C;--card:#171F2A;--ink:#E7EAEF;--muted:#9AA4B0;--line:#283241;--soft:#1C2531;--accent:#8AA0F5;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
 .in{max-width:1040px;margin:0 auto;padding:0 16px}a{color:inherit}
 header{border-bottom:1px solid var(--line)}header .in{display:flex;justify-content:space-between;align-items:center;height:60px}
@@ -14,10 +11,10 @@ h1{font-family:var(--f-book);font-size:clamp(26px,3.6vw,34px);line-height:1.3;ma
 .lead{color:var(--muted);margin:0 0 16px}
 .price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 16px}.price span{font-size:28px;font-weight:700}.price small{color:var(--muted)}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 20px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);background:var(--card)}
-.btn.buy{background:var(--lamp);color:var(--lamp-ink);border-color:var(--lamp)}.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-btn);min-height:var(--tap);padding:12px 20px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);background:var(--card)}
+.btn.buy,.btn.lamp{border-radius:var(--r-cta)}.btn.buy{background:var(--lamp);color:var(--lamp-ink);border-color:var(--lamp)}.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
 .small{font-size:14px;color:var(--muted);margin-top:12px}
-h2{font-size:22px;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}
+h2{font-family:var(--f-book);font-size:24px;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}
 .how{margin-top:48px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
 @media (max-width:640px){.how{padding:20px 16px}}
 .steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:28px}.steps ul{padding-left:20px;margin:8px 0}.steps li li{margin:4px 0}
@@ -28,7 +25,7 @@ h2{font-size:22px;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 .value{background:#141C2B;color:#EEF0F4;border-radius:22px;padding:36px 32px;margin:0 0 36px}
-.value h2{font-family:var(--f-book);font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0;letter-spacing:-.01em}
+.value .vh{font-family:var(--f-book);font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0;letter-spacing:-.01em}
 .value .vsub{font-size:clamp(18px,2.4vw,24px);margin:10px 0 28px;color:#D7DCE4;text-wrap:balance}
 .vgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
 @media (max-width:760px){.vgrid{grid-template-columns:1fr}.value{padding:28px 18px;border-radius:18px}}
@@ -48,3 +45,8 @@ h2{font-size:22px;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}
 .lite b{display:block;font-size:16px}
 .lite p{margin:6px 0 12px;color:var(--muted);font-size:15px}
 .lite .btn{background:var(--card)}
+
+.mbar{display:none}
+@media (max-width:860px){.mbar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
+.mbar .mp{display:grid;line-height:1.25;min-width:0}.mbar .mp b{font-size:18px;font-variant-numeric:tabular-nums}.mbar .mp small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mbar .btn{flex:none;min-height:46px;padding:10px 14px}.mbar .mp{flex:1}
+body:has(.mbar:not([hidden])) footer.hf{padding-bottom:84px}}

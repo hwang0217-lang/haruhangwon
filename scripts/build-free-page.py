@@ -2,6 +2,7 @@
 """무료 모의고사 체험 안내 페이지(/free) 만들기. exam/data.json이 바뀌면 다시 실행: python3 scripts/build-free-page.py"""
 import json, html, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FOOT = open(os.path.join(R, 'scripts/footer.html'), encoding='utf-8').read().strip()  # 공통 하단 정보(사업자·약관) 템플릿
 D = json.load(open(os.path.join(R, "exam/data.json"), encoding="utf-8"))
 E = html.escape
 GROUPS = [
@@ -32,8 +33,8 @@ page = f'''<!doctype html>
 <meta property="og:url" content="https://www.haruhangwon.kr/free">
 <meta property="og:image" content="https://www.haruhangwon.kr/og/home.png">
 <link rel="canonical" href="https://www.haruhangwon.kr/free">
+<link rel="stylesheet" href="/tokens.css">
 <style>
-:root{{--bg:#F7F7F4;--card:#fff;--ink:#18202B;--muted:#5C6672;--line:#E0E2DD;--soft:#EFEFEA;--lamp:#F2B84B;--lamp-ink:#1D1606;--accent:#2D4FC4;--ok:#2F7D4F;--f-book:"Gowun Batang",serif;--f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);line-height:1.7;word-break:keep-all}}
 .in{{max-width:1120px;margin:0 auto;padding:0 16px}}
 .hero{{padding:44px 0 8px}}h1{{font-family:var(--f-book);font-size:clamp(28px,4.6vw,44px);margin:0 0 12px;line-height:1.25;text-wrap:balance}}
@@ -47,7 +48,7 @@ h2{{font-size:20px;margin:36px 0 2px}}.gs{{color:var(--muted);margin:0 0 12px;fo
 .btn.go{{background:var(--lamp);color:var(--lamp-ink);border-color:var(--lamp)}}
 .how{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px;counter-reset:s}}.how div{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}}.how div::before{{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;margin:0 8px 6px 0}}
 .alert{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:36px}}.alert h2{{margin-top:0}}
-.alert form{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}.alert input[type=email],.alert select{{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:200px}}
+.alert form{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}.alert input[type=email],.alert select{{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:200px}}
 .alert label.ck{{flex-basis:100%;font-size:13px;color:var(--muted)}}.msg{{font-size:14px;margin:8px 0 0}}
 .note{{color:var(--muted);font-size:13px;margin:36px 0;border-top:1px solid var(--line);padding-top:16px}}
 :focus-visible{{outline:3px solid var(--accent);outline-offset:3px}}
@@ -58,7 +59,7 @@ h2{{font-size:20px;margin:36px 0 2px}}.gs{{color:var(--muted);margin:0 0 12px;fo
 <script src="/free-utm.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
 <main class="in">
 <section class="hero">
 <h1>모의고사 1회, 무료로 먼저 풀어 보세요</h1>
@@ -72,11 +73,12 @@ h2{{font-size:20px;margin:36px 0 2px}}.gs{{color:var(--muted);margin:0 0 12px;fo
 <label class="ck"><input type="checkbox" id="lok" required> [선택] 시험 일정 알림을 위해 이메일과 시험 이름을 1년 동안 보관하는 데 동의해요. 언제든 삭제를 요청할 수 있어요. <a href="/privacy#lead">자세히</a></label></form><p class="msg" id="lm" role="status"></p></section>
 <p class="note">체험판과 정식판의 문제는 각 시험의 공개된 출제 범위에 맞춰 새로 만든 연습 문제예요. 실제 기출 문제가 아니고, 시험 주관 기관과 관계가 없으며, 합격을 보장하지 않아요. 아이폰·아이패드의 파일 앱에서는 체험판이 열리지 않을 수 있어요. 사파리로 이 페이지에서 바로 눌러 주세요.</p>
 </main>
+{FOOT}
 <script>
-document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("[data-t]");if(a&&window.hrTrack)try{{hrTrack({{e:"trial",b:"x-"+a.dataset.t}})}}catch(x){{}}}});
+document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("[data-t]");if(a&&window.hrTrack)try{{hrTrack("trial",{{items:["x-"+a.dataset.t]}})}}catch(x){{}}}});
 document.getElementById("lf").onsubmit=function(e){{e.preventDefault();var m=document.getElementById("lm"),b=this.querySelector("button");b.disabled=true;m.textContent="신청하는 중…";
 fetch("/api/a",{{method:"POST",body:JSON.stringify({{t:"lead",em:document.getElementById("le").value.trim(),x:document.getElementById("lx").value,ok:document.getElementById("lok").checked?1:0}})}}).then(function(r){{return r.json()}})
-.then(function(j){{if(j&&j.ok){{m.textContent="신청됐어요. 알림은 이 이메일로 보내 드려요.";document.getElementById("lf").hidden=true;try{{hrTrack&&hrTrack({{e:"lead"}})}}catch(x){{}}}}else{{m.textContent="신청이 안 됐어요. 이메일을 확인하고 다시 해 주세요.";b.disabled=false}}}})
+.then(function(j){{if(j&&j.ok){{m.textContent="신청됐어요. 알림은 이 이메일로 보내 드려요.";document.getElementById("lf").hidden=true;try{{hrTrack&&hrTrack("lead")}}catch(x){{}}}}else{{m.textContent="신청이 안 됐어요. 이메일을 확인하고 다시 해 주세요.";b.disabled=false}}}})
 .catch(function(){{m.textContent="지금은 신청이 안 돼요. 잠시 뒤 다시 해 주세요.";b.disabled=false}})}};
 </script>
 </body>

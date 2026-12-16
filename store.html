@@ -15,27 +15,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.haruhangwon.kr/store">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141C2B%27/%3E%3Crect x=%278%27 y=%277%27 width=%2716%27 height=%2718%27 rx=%272%27 fill=%27%23F2B84B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/tokens.css">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>하루한권 스토어</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Do+Hyeon&family=Black+Han+Sans&display=swap">
 <style>
 /* Layout: a bookstore shelf — slim header, shelf of covers in a grid, detail drawer + cart sheet slide over */
-:root{
-  --bg:#F6F7F9; --card:#FFFFFF; --ink:#16202A; --muted:#5D6873; --line:#DFE3E8;
-  --accent:#2446C7; --accent-ink:#FFFFFF; --accent-soft:#E6EBFB; --sale:#C2361F; --badge:#B3301B; --sel:#C9D4FA; --ok:#22784A;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#FBF0D9; --lamp-text:#9A6508;
-  --f-display:"Do Hyeon","IBM Plex Sans KR",sans-serif;
-  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
-  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#9AA5B0; --line:#2A3440;
-  --accent:#7D95F5; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F07A63; --badge:#B3301B; --sel:#2F3F73; --ok:#5CC28A;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --lamp-text:#F2B84B; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#9AA5B0; --line:#2A3440;
-  --accent:#7D95F5; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F07A63; --badge:#B3301B; --sel:#2F3F73; --ok:#5CC28A;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --lamp-text:#F2B84B; color-scheme:dark}
 *{box-sizing:border-box}
 ::selection{background:var(--sel);color:var(--ink)}
 input,textarea{caret-color:var(--accent)}
@@ -54,7 +39,8 @@ header nav{margin-left:auto;display:flex;gap:8px;align-items:center}
 button{font:inherit;cursor:pointer}
 .btn:hover{border-color:var(--ink)}
 .btn.primary:hover{filter:brightness(1.08)}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;font-weight:600}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r-btn);min-height:var(--tap);padding:8px 14px;font-weight:600}
+.btn.primary{border-radius:var(--r-cta)}
 .btn.primary{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
 .btn:focus-visible,.chip:focus-visible,.book:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--badge);color:#fff;font-size:12px;margin-left:6px;padding:0 6px}
@@ -67,7 +53,7 @@ button{font:inherit;cursor:pointer}
 .trust{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .trust li{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:var(--lamp-soft);color:var(--ink);border-radius:999px;padding:5px 12px}
 .trust svg{color:var(--lamp-text);flex:none}
-.add{all:unset;box-sizing:border-box;cursor:pointer;margin-top:10px;width:100%;text-align:center;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:var(--card);color:var(--ink);transition:border-color .2s,background .2s}
+.add{all:unset;box-sizing:border-box;cursor:pointer;margin-top:10px;width:100%;min-height:var(--tap);text-align:center;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:var(--card);color:var(--ink);transition:border-color .2s,background .2s}
 .add:hover{border-color:var(--ink)}
 .add:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .add[aria-pressed="true"]{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
@@ -90,7 +76,7 @@ button{font:inherit;cursor:pointer}
 .row-scroll .item{scroll-snap-align:start}
 .paynote{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin:0;padding:0;list-style:none}
 .paynote li{display:inline-flex;gap:5px;align-items:center}.paynote svg{color:var(--ok)}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:var(--tap);font-size:14px}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 22px;padding-bottom:48px}
 .book{all:unset;cursor:pointer;min-width:0;display:grid;gap:10px;align-content:start}
@@ -99,14 +85,15 @@ button{font:inherit;cursor:pointer}
 .mini{overflow:hidden}
 .book:hover .cover{transform:translateY(-4px)}
 .meta{display:grid;gap:2px}
-.meta b{font-size:15px;line-height:1.4}
+.meta b{font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .price{display:flex;gap:8px;align-items:baseline;font-variant-numeric:tabular-nums}
 .price .now{font-weight:700;font-size:16px}
 .price .was{color:var(--muted);text-decoration:line-through;font-size:13px}
 .price .off{color:var(--sale);font-weight:700;font-size:14px}
 .sub{color:var(--muted);font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .item{position:relative;min-width:0}
-.wish{position:absolute;top:8px;right:8px;z-index:1;width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#16202A;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.wish{position:absolute;top:6px;right:6px;z-index:1;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#16202A;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .2s cubic-bezier(.16,1,.3,1)}
 .wish:hover{color:var(--sale)}
 .wish:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wish[aria-pressed="true"]{color:var(--sale)}
@@ -130,6 +117,9 @@ button{font:inherit;cursor:pointer}
 .bump .mini{width:40px;flex:none;aspect-ratio:5/8;border-radius:2px 4px 4px 2px;overflow:hidden}
 .bump .grow{flex:1;min-width:0;font-size:14px}.bump .grow b{display:block}
 .bump .was{text-decoration:line-through;color:var(--muted);margin-right:6px}
+.prem{display:inline-block;font-size:11px;font-weight:700;color:var(--night-ink);background:var(--night);border-radius:999px;padding:1px 8px;justify-self:start}
+.toolbar{display:flex;justify-content:flex-end;margin:-8px 0 16px}.toolbar select{font:inherit;font-size:14px;min-height:var(--tap);padding:0 12px;border:1px solid var(--line);border-radius:var(--r-btn);background:var(--card);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;font-size:14px;z-index:90;max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:1px 8px;justify-self:start}
 /* overlays */
 .scrim{position:fixed;inset:0;background:rgba(10,14,20,.5);z-index:20}
@@ -168,7 +158,7 @@ footer b{color:var(--ink)}
 <script src="/a.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><button class="hh-cart" id="cartBtn" type="button"><span class="t">장바구니</span><span class="hh-c" id="cartCount">0</span></button></nav></div></header>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><button class="hh-cart" id="cartBtn" type="button"><span class="t">장바구니</span><span class="hh-c" id="cartCount">0</span></button></nav></div></header>
 
 <main class="wrap">
   <section class="hero">
@@ -176,6 +166,7 @@ footer b{color:var(--ink)}
     <ul class="trust" id="trust"></ul>
   </section>
   <div class="chips" id="chips" role="group" aria-label="분야"></div>
+  <div class="toolbar"><label class="sr" for="sort">정렬</label><select id="sort"><option value="rec">추천순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option></select></div>
   <div id="feature"></div>
   <div class="pickbar" id="pickbar" hidden></div>
   <section class="grid" id="grid" aria-label="전자책 목록"></section>
@@ -191,6 +182,7 @@ footer b{color:var(--ink)}
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="sheet" id="sheet" hidden aria-modal="true" role="dialog"></aside>
+<div class="toast" id="toast" hidden role="status"></div>
 
 <script src="/books.js"></script>
 <script src="/pay/toss.js"></script>
@@ -202,7 +194,6 @@ try{cart=JSON.parse(localStorage.getItem("hr-cart")||"[]").filter(id=>BOOKS.some
 const addSet=k=>{const g=GOAL_OF(k);if(!g)return;g.ids.forEach(id=>{if(!cart.includes(id))cart.push(id)});save();openCart()};
 const save=()=>{if(bump&&!cart.includes(bump))bump=null;try{localStorage.setItem("hr-cart",JSON.stringify(cart));bump?localStorage.setItem("hr-bump",bump):localStorage.removeItem("hr-bump")}catch(e){} document.getElementById("cartCount").textContent=cart.length;document.querySelectorAll(".add").forEach(x=>{const on=cart.includes(x.dataset.add);x.setAttribute("aria-pressed",on);x.textContent=on?"담았어요 ✓":"장바구니 담기"})};
 const cover=(b,cls="cover")=>`<div class="${cls}">${coverSVG(b)}</div>`;
-const ON_SITE=location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent");
 const priceHtml=b=>`<div class="price">${b.w?`<span class="off">${Math.round((1-b.p/b.w)*100)}%</span>`:""}<span class="now">${won(b.p)}</span>${b.w?`<span class="was">${won(b.w)}</span>`:""}</div>`;
 
 const GOAL_OF=k=>GOALS.find(g=>g.k===k);
@@ -223,14 +214,19 @@ function renderChips(){
     +`<button class="chip" type="button" aria-pressed="${cat==="찜한 책"}" data-c="찜한 책">찜한 책 ${w}</button>`;
 }
 const FEATURE=BOOKS.find(b=>b.id==="buy-agent")||BOOKS[0];
-const card=(b,tag="")=>`<div class="item"><button class="book" type="button" data-id="${b.id}">${cover(b)}<div class="meta">${tag}<b>${b.t}</b>${priceHtml(b)}<span class="sub">${b.pages}쪽</span></div></button><button class="add" type="button" data-add="${b.id}" aria-pressed="${cart.includes(b.id)}">${cart.includes(b.id)?"담았어요 ✓":"장바구니 담기"}</button><button class="wish" type="button" data-w="${b.id}" aria-pressed="${WISH.has(b.id)}" aria-label="${b.t} 찜하기">${HEART}</button></div>`;
+const PREMIUM=100000;
+const premTag=b=>b.p>=PREMIUM?`<span class="prem">프리미엄</span>`:"";
+let sort="rec";
+const sorted=a=>sort==="low"?[...a].sort((x,y)=>x.p-y.p):sort==="high"?[...a].sort((x,y)=>y.p-x.p):a;
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,1800)}
+const card=(b,tag="")=>`<div class="item"><button class="book" type="button" data-id="${b.id}">${cover(b)}<div class="meta">${tag}${premTag(b)}<b>${b.t}</b>${priceHtml(b)}<span class="sub">${b.pages}쪽</span></div></button><button class="add" type="button" data-add="${b.id}" aria-pressed="${cart.includes(b.id)}">${cart.includes(b.id)?"담았어요 ✓":"장바구니 담기"}</button><button class="wish" type="button" data-w="${b.id}" aria-pressed="${WISH.has(b.id)}" aria-label="${b.t} 찜하기">${HEART}</button></div>`;
 function renderFeature(){
   const f=FEATURE;feature.hidden=cat!=="전체";
-  feature.innerHTML=`<section class="feature" aria-label="이번 주 추천"><div><div class="eyebrow">이번 주 추천</div><h2>${f.t}</h2><p>${f.sub}</p>${priceHtml(f)}<div class="acts"><button class="btn primary" type="button" data-buy="${f.id}">바로 받기</button>${ON_SITE?`<a class="btn ghost" href="/b/${f.id}">미리보기</a>`:`<button class="btn ghost" type="button" data-open="${f.id}">자세히</button>`}</div></div>${cover(f)}</section>`;
+  feature.innerHTML=`<section class="feature" aria-label="이번 주 추천"><div><div class="eyebrow">이번 주 추천</div><h2>${f.t}</h2><p>${f.sub}</p>${priceHtml(f)}<div class="acts"><button class="btn primary" type="button" data-buy="${f.id}">바로 받기</button><a class="btn ghost" href="/b/${f.id}">미리보기</a></div></div>${cover(f)}</section>`;
 }
 function renderGrid(){
   renderFeature();
-  if(cat==="전체"){pickbar.hidden=true;grid.className="";
+  if(cat==="전체"&&sort==="rec"){pickbar.hidden=true;grid.className="";
     const cats=[...new Set(BOOKS.map(b=>b.cat))];
     const sets=!GOALS.length?"":`<section class="shelf" id="sets"><div class="shelf-h"><h3>목표별 3권 세트 <span class="sub">따로 사는 것보다 약 20% 싸요</span></h3></div><div class="sets">${GOALS.map(g=>{const st=setOf(g);return `<div class="set"><div class="covers">${st.bs.map(b=>cover(b,"mini")).join("")}</div><b>${g.t}</b><span class="sub">${st.bs.map(b=>b.t).join(" → ")}</span><div class="price"><span class="now">${won(st.price)}</span><span class="was">${won(st.sum)}</span></div><button class="btn primary" type="button" data-set="${g.k}">세트 담기</button></div>`}).join("")}</div></section>`;
     grid.innerHTML=sets+cats.map(c=>{const bs=BOOKS.filter(b=>b.cat===c);return `<section class="shelf"><div class="shelf-h"><h3>${c} <span class="sub">${bs.length}권</span></h3><button type="button" data-cat="${c}">모두 보기 ›</button></div><div class="row-scroll">${bs.map(b=>card(b)).join("")}</div></section>`}).join("");
@@ -240,19 +236,20 @@ function renderGrid(){
   pickbar.hidden=!g&&cat!=="찜한 책";
   if(g){const st=setOf(g);pickbar.innerHTML=`<b>${g.t}: 앞의 3권부터 순서대로 읽어 보세요</b><span class="setoffer"><span class="price"><span class="now">3권 세트 ${won(st.price)}</span><span class="was">${won(st.sum)}</span></span><button class="btn primary" type="button" data-set="${g.k}">세트 담기</button><a href="/#goal">목표 다시 고르기</a></span>`}
   else if(cat==="찜한 책")pickbar.innerHTML=`<b>${WISH.all().length?"찜한 책을 한 번에 담아 보세요":"아직 찜한 책이 없어요. 표지의 하트를 눌러 보세요"}</b>${WISH.all().length?'<button class="btn primary" type="button" id="wishAll">모두 장바구니에 담기</button>':""}`;
-  grid.innerHTML=list().map((b,i)=>card(b,g&&i<3?`<span class="tag">${i+1}번째로 읽기</span>`:"")).join("");
+  grid.innerHTML=sorted(list()).map((b,i)=>card(b,g&&i<3&&sort==="rec"?`<span class="tag">${i+1}번째로 읽기</span>`:"")).join("");
   const wa=document.getElementById("wishAll");if(wa)wa.onclick=()=>{WISH.all().forEach(id=>{if(!cart.includes(id))cart.push(id)});save();openCart()};
 }
+document.getElementById("sort").onchange=e=>{sort=e.target.value;renderGrid()};
 chips.onclick=e=>{const c=e.target.closest(".chip");if(!c)return;cat=c.dataset.c;renderChips();renderGrid()};
 feature.onclick=e=>{const by=e.target.closest("[data-buy]");if(by){const id=by.dataset.buy;if(!cart.includes(id)){cart.push(id);save()}openCart();return}const o=e.target.closest("[data-open]");if(o)openDetail(o.dataset.open)};
 pickbar.addEventListener("click",e=>{const st=e.target.closest("[data-set]");if(st)addSet(st.dataset.set)});
 grid.onclick=e=>{const st=e.target.closest("[data-set]");if(st){addSet(st.dataset.set);return}const sc=e.target.closest("[data-cat]");if(sc){cat=sc.dataset.cat;renderChips();renderGrid();chips.scrollIntoView({block:"start"});return}
-  const ad=e.target.closest(".add");if(ad){const id=ad.dataset.add;if(cart.includes(id)){openCart();return}cart.push(id);save();ad.setAttribute("aria-pressed","true");ad.textContent="담았어요 ✓";return}
+  const ad=e.target.closest(".add");if(ad){const id=ad.dataset.add;if(cart.includes(id)){openCart();return}cart.push(id);save();ad.setAttribute("aria-pressed","true");ad.textContent="담았어요 ✓";toast(`담았어요 · ${BOOKS.find(x=>x.id===id).t}`);return}
   const w=e.target.closest(".wish");if(w){w.setAttribute("aria-pressed",WISH.toggle(w.dataset.w));renderChips();if(cat==="찜한 책")renderGrid();return}
   const b=e.target.closest(".book");if(b)openDetail(b.dataset.id)};
 
-function open(html){sheet.innerHTML=`<button class="close" type="button" id="x">닫기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>`+html;sheet.hidden=scrim.hidden=false;sheet.scrollTop=0;x.onclick=close;x.focus()}
-function close(){sheet.hidden=scrim.hidden=true}
+function open(html){sheet.innerHTML=`<button class="close" type="button" id="x">닫기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>`+html;sheet.hidden=scrim.hidden=false;sheet.scrollTop=0;document.body.classList.add("modal-open");const h=sheet.querySelector("h2");if(h){h.id="sheet-h";sheet.setAttribute("aria-labelledby","sheet-h")}x.onclick=close;x.focus()}
+function close(){sheet.hidden=scrim.hidden=true;document.body.classList.remove("modal-open")}
 scrim.onclick=close;document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 
 function openDetail(id){
@@ -260,15 +257,15 @@ function openDetail(id){
   open(`<div class="detail-top">${cover(b)}<div style="display:grid;gap:8px;min-width:0"><span class="sub">${b.cat}</span><h2>${b.t}</h2>${priceHtml(b)}<div class="facts"><span>EPUB</span><span>PDF</span><span>${b.pages}쪽</span><span>${readTime(b)}</span><span>바로 다운로드</span></div></div></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" id="buyNow">바로 구매</button><button class="btn" type="button" id="addCart">${inCart?"장바구니에 있음":"장바구니 담기"}</button><button class="wish big" type="button" id="wishD" aria-pressed="${WISH.has(id)}">${HEART}<span>찜</span></button></div>
   <div class="toc"><b>이런 내용을 담았어요</b><ol>${b.toc.map(t=>`<li>${t[0]}</li>`).join("")}</ol></div>
-  ${ON_SITE?`<a class="btn" href="/b/${b.id}">상세페이지 전체 보기</a>`:""}
+  <a class="btn" href="/b/${b.id}">상세페이지 전체 보기</a>
   <p class="note">결제가 끝나면 바로 내려받을 수 있고, 구매 내역에서 주문번호로 언제든 다시 받을 수 있습니다.</p>`);
   wishD.onclick=()=>{wishD.setAttribute("aria-pressed",WISH.toggle(id));renderChips();renderGrid()};
-  addCart.onclick=()=>{if(!cart.includes(id)){cart.push(id);save()}addCart.textContent="장바구니에 있음"};
+  addCart.onclick=()=>{if(!cart.includes(id)){cart.push(id);save();toast(`담았어요 · ${b.t}`)}addCart.textContent="장바구니에 있음"};
   buyNow.onclick=()=>{if(!cart.includes(id)){cart.push(id);save()}openCart()};
 }
 function openCart(){
   const items=cart.map(id=>BOOKS.find(b=>b.id===id)).filter(Boolean);
-  if(!items.length){open(`<h2>장바구니</h2><p class="sub">담긴 책이 없습니다. 마음에 드는 책을 눌러 담아 보세요.</p>`);return}
+  if(!items.length){open(`<h2>장바구니</h2><p class="sub">아직 담은 책이 없어요. 마음에 드는 책을 담아 보세요.</p>`);return}
   const d=cartDeals(cart,bump), sum=d.total;
   const cand=bump&&cart.includes(bump)?null:BOOKS.find(b=>b.id===bumpPick(cart));
   const bumpHtml=cand&&cart.length<6?`<label class="bump" for="bumpck"><input id="bumpck" type="checkbox"> ${cover(cand,"mini")}<span class="grow"><b>이 책도 함께 받기</b>${cand.t}<br><span class="was">${won(cand.p)}</span><strong>${won(cand.p-BUMP_OFF)}</strong> · 지금 같이 담을 때만</span></label>`:"";
@@ -294,6 +291,7 @@ function openCart(){
 document.addEventListener("submit",async e=>{
   if(e.target.id!=="f")return;e.preventDefault();
   const btn=document.getElementById("payBtn"),msg=t=>{const m=document.getElementById("payMsg");if(m)m.textContent=t};btn.disabled=true;
+  try{sessionStorage.setItem("hr-back","/store#cart")}catch(e){}
   try{const items=cart.slice(),bk=bump&&items.includes(bump)?bump:"";
     await HRPAY.pay({items,bump:bk,email:em.value.trim(),name:nm.value.trim(),expect:cartDeals(items,bk||null).total})}
   catch(err){if(err.changed)openCart();msg(HRPAY.cancelled(err)?"결제를 취소했어요.":(err.message||"결제를 시작하지 못했어요."))}
@@ -303,6 +301,7 @@ cartBtn.onclick=openCart;
 {const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("goal-")&&GOAL_OF(h.slice(5)))cat=h;}
 renderChips();renderGrid();save();
 {const sm=location.hash.match(/^#set-(.+)$/);if(sm&&GOAL_OF(sm[1]))addSet(sm[1])}
+if(location.hash==="#cart")openCart();
 const m=location.hash.match(/^#buy-(.+)$/);if(m&&BOOKS.some(b=>b.id===m[1])){if(!cart.includes(m[1])){cart.push(m[1]);save()}openCart()}
 </script>
 </body>

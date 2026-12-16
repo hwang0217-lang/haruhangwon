@@ -15,27 +15,12 @@
 <link rel="canonical" href="https://www.haruhangwon.kr/b/benefit">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"몰라서 못 받은 지원금 찾기","description":"지원금을 주는 주체와 방식, 정부24·복지로·홈택스·온통청년 조회 순서, 기준 중위소득과 소득인정액처럼 헷갈리는 기준 읽는 법을 정리합니다. 근로·자녀장려금 기준과 신청 시기, 청년 월세·자산 형성·내일배움카드·교통비 환급, 부모급여·아동수당·첫만남이용권·지자체 출산 지원을 담았습니다. 에너지·문화 바우처, 주거·긴급 지원, 1년 신청 달력, 지원금 사기 구별법, 세금과의 관계, 가상 사례와 기록표까지 정리했습니다.","image":"https://www.haruhangwon.kr/og/benefit.png","category":"재테크","brand":{"@type":"Brand","name":"하루한권"},"offers":{"@type":"Offer","url":"https://www.haruhangwon.kr/b/benefit","priceCurrency":"KRW","price":12900,"availability":"https://schema.org/InStock"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141C2B%27/%3E%3Crect x=%278%27 y=%277%27 width=%2716%27 height=%2718%27 rx=%272%27 fill=%27%23F2B84B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/tokens.css">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>몰라서 못 받은 지원금 찾기 | 하루한권</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Black+Han+Sans&display=swap">
 <style>
 /* Layout: a bookshop counter — the cover held still on the left with the price, the reading pitch scrolling on the right */
-:root{
-  --bg:#F6F7F9; --card:#FFFFFF; --ink:#16202A; --muted:#56616C; --line:#DFE3E8;
-  --accent:#2446C7; --accent-ink:#FFFFFF; --accent-soft:#E6EBFB; --sale:#B3301B; --paper:#FBF8F1; --paper-ink:#2A2620; --sel:#C9D4FA;
-  --night:#141C2B; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#FBF0D9; --ok:#22784A;
-  --f-display:"Black Han Sans","IBM Plex Sans KR",sans-serif;
-  --f-book:"Gowun Batang","Nanum Myeongjo",serif;
-  --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F141A; --card:#182029; --ink:#E8ECF0; --muted:#A3AEB9; --line:#2A3440;
-  --accent:#8EA3F7; --accent-ink:#0B1230; --accent-soft:#1E2A4D; --sale:#F28A75; --paper:#1F1D19; --paper-ink:#EDE6D8; --sel:#2F3F73;
-  --night:#0A0F18; --night-ink:#EEF0F4; --lamp:#F2B84B; --lamp-ink:#1D1606; --lamp-soft:#2E2715; --ok:#5CC28A; color-scheme:dark}
 *{box-sizing:border-box}
 ::selection{background:var(--sel);color:var(--ink)}
 html{scrollbar-color:var(--line) var(--bg);scroll-behavior:smooth;scroll-padding-top:120px}
@@ -51,8 +36,8 @@ header .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 :root[data-theme="light"] .logo span{color:#B57A10}
 header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
 header nav a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:10px;padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:var(--r-btn);padding:14px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{border-radius:var(--r-cta);background:var(--lamp);border-color:var(--lamp);color:var(--lamp-ink)}
 .btn:hover{border-color:var(--ink)}.btn.primary:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* layout */
@@ -90,7 +75,7 @@ h1{font-family:var(--f-book);font-size:clamp(28px,4vw,42px);line-height:1.3;marg
 .summary li{display:flex;gap:12px;align-items:flex-start}
 .summary svg{flex:none;margin-top:5px;color:var(--accent)}
 h2{font-family:var(--f-book);font-size:clamp(22px,2.8vw,28px);line-height:1.4;margin:0 0 18px;text-wrap:balance}
-.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:-40px}
 .tabs a{padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink);border-color:var(--ink)}
 .pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -188,7 +173,7 @@ footer b{color:var(--ink)}
   .buy .head,.buy .gethead,.buy .getfiles,.buy .wish{display:none}
   .who,.files{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  header nav{display:none}
+  header:not(.hh) nav{display:none}
   .tabs{margin-bottom:-24px}
   .main{gap:48px}
   .bar{display:grid;transform:translateY(calc(100% + 24px));transition:transform .35s cubic-bezier(.16,1,.3,1);grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
@@ -201,6 +186,7 @@ footer b{color:var(--ink)}
   .bar .wish{padding:0;width:46px;height:46px;border-radius:14px}
   .bar.show{transform:none}
 }
+@media (max-width:560px){.tabs{top:calc(env(safe-area-inset-top,0px) + 59px)}}
 @media (max-width:420px){.bar .thumb{display:none}.ch{grid-template-columns:48px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -210,8 +196,8 @@ footer b{color:var(--ink)}
 <script src="/reviews.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
-<div class="wrap"><div class="layout" id="app"></div></div>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<div class="wrap"><div class="layout" id="app"><section class="top"><div class="intro"><h1>몰라서 못 받은 지원금 찾기</h1><p class="subtitle">근로장려금·청년 월세·교통비 환급·출산 지원까지 내 몫을 신청하는 순서</p><ul class="metaline"><li>28장 · 70쪽</li><li>EPUB · PDF</li></ul></div></section><aside class="side"><div class="buy"><div class="price"><span class="now">12,900원</span></div><a class="btn primary" href="/checkout?item=benefit">12,900원 바로 받기</a></div></aside><article class="main"><ul class="summary"><li>지원금을 주는 주체와 방식, 정부24·복지로·홈택스·온통청년 조회 순서, 기준 중위소득과 소득인정액처럼 헷갈리는 기준 읽는 법을 정리합니다.</li><li>근로·자녀장려금 기준과 신청 시기, 청년 월세·자산 형성·내일배움카드·교통비 환급, 부모급여·아동수당·첫만남이용권·지자체 출산 지원을 담았습니다.</li><li>에너지·문화 바우처, 주거·긴급 지원, 1년 신청 달력, 지원금 사기 구별법, 세금과의 관계, 가상 사례와 기록표까지 정리했습니다.</li></ul><section><h2>이런 고민, 해 보셨나요?</h2><ul class="pains"><li>나도 받을 수 있는 지원금이 있는지 모르겠다.</li><li>사이트가 너무 많아서 어디서 찾아야 할지 모르겠다.</li><li>중위소득, 소득인정액 같은 기준이 어렵다.</li><li>신청 기간을 늘 놓친다.</li></ul></section><section><h2>이런 분께 추천합니다</h2><ul class="who"><li>직장인·프리랜서·자영업 1인 가구</li><li>사회초년생과 청년</li><li>아이를 낳았거나 키우는 가구</li><li>부모님 대신 혜택을 찾아 드리려는 분</li></ul></section><section id="s-toc"><h2>목차</h2><div class="toc"><div class="ch"><div class="no">01</div><div><b>지원금의 구조</b><ul><li>누가 주나</li><li>주는 방식</li><li>기억할 원칙</li></ul></div></div><div class="ch"><div class="no">02</div><div><b>시작 전 현실 점검</b><ul><li>흔한 오해</li><li>준비물</li><li>오늘 할 일</li></ul></div></div><div class="ch"><div class="no">03</div><div><b>조회 창구</b><ul><li>한 번에 찾는 곳</li><li>조회 순서</li><li>찾은 혜택 기록표</li></ul></div></div><div class="ch"><div class="no">04</div><div><b>기준 읽는 법</b><ul><li>자주 나오는 말</li><li>기준 중위소득</li><li>내 기준 적어 두기</li></ul></div></div><div class="ch"><div class="no">05</div><div><b>근로장려금의 구조</b><ul><li>무엇인가</li><li>가구 유형별 기준 (현행 요약)</li><li>지급액은 소득 구간에 따라</li></ul></div></div><div class="ch"><div class="no">06</div><div><b>근로장려금 신청</b><ul><li>정기 신청과 반기 신청</li><li>가상 계산 예</li><li>신청 방법</li><li>안내문이 오지 않았다면</li></ul></div></div><div class="ch"><div class="no">07</div><div><b>자녀장려금</b><ul><li>무엇인가</li><li>기준 (현행 요약)</li><li>금액 (현행 요약)</li><li>주의</li></ul></div></div><div class="ch"><div class="no">08</div><div><b>장려금 자주 놓치는 경우</b><ul><li>이런 분들이 많이 놓칩니다</li><li>재산 계산 주의</li><li>신청 점검표</li></ul></div></div><div class="ch"><div class="no">09</div><div><b>청년 지원의 큰 그림</b><ul><li>청년의 범위</li><li>분야별 지원</li><li>온통청년 활용</li></ul></div></div><div class="ch"><div class="no">10</div><div><b>청년 월세 지원</b><ul><li>무엇인가</li><li>대표 조건 (요약)</li><li>신청 팁</li><li>신청 전 점검</li><li>자주 막히는 경우</li></ul></div></div><div class="ch"><div class="no">11</div><div><b>청년 자산 형성</b><ul><li>매칭 저축의 원리</li><li>고를 때 볼 것</li><li>주의</li></ul></div></div><div class="ch"><div class="no">12</div><div><b>교육·훈련 지원</b><ul><li>국민내일배움카드</li><li>이렇게 쓰면 좋다</li><li>구직 지원</li></ul></div></div><div class="ch"><div class="no">13</div><div><b>교통비 환급</b><ul><li>대중교통비 돌려받기</li><li>시작 방법</li><li>가상 계산</li></ul></div></div><div class="ch"><div class="no">14</div><div><b>출산·육아 지원의 큰 그림</b><ul><li>시기별로 나온다</li><li>한 번에 신청</li></ul></div></div><div class="ch"><div class="no">15</div><div><b>부모급여·아동수당</b><ul><li>부모급여 (현행 요약)</li><li>아동수당</li><li>첫만남이용권</li></ul></div></div><div class="ch"><div class="no">16</div><div><b>지자체 출산 지원</b><ul><li>동네마다 다르다</li><li>찾는 법</li><li>비교표 (기록용)</li><li>거주 기간 조건</li></ul></div></div><div class="ch"><div class="no">17</div><div><b>육아휴직과 부모 지원</b><ul><li>육아휴직 급여</li><li>함께 볼 것</li><li>회사와 이야기하기 전에</li></ul></div></div><div class="ch"><div class="no">18</div><div><b>에너지·문화 바우처</b><ul><li>에너지바우처</li><li>문화누리카드</li><li>요금 감면</li></ul></div></div><div class="ch"><div class="no">19</div><div><b>주거 지원</b><ul><li>주거급여</li><li>전세·월세 대출 지원</li><li>공공임대</li></ul></div></div><div class="ch"><div class="no">20</div><div><b>긴급 지원</b><ul><li>갑자기 어려워졌을 때</li><li>연락처</li><li>망설이지 마세요</li></ul></div></div><div class="ch"><div class="no">21</div><div><b>부모님 혜택 대신 찾기</b><ul><li>어르신이 놓치기 쉬운 이유</li><li>확인할 목록</li><li>기초연금 신청 팁</li><li>대리 신청</li><li>부모님 혜택 점검표</li></ul></div></div><div class="ch"><div class="no">22</div><div><b>1인 가구가 챙길 것</b><ul><li>혼자 살면 놓치기 쉬운 것</li><li>1인 가구 점검표</li><li>지자체 1인 가구 서비스</li></ul></div></div><div class="ch"><div class="no">23</div><div><b>1년 신청 달력</b><ul><li>놓치기 쉬운 시기 (일반적 예)</li><li>내 달력</li></ul></div></div><div class="ch"><div class="no">24</div><div><b>사기 구별</b><ul><li>지원금을 미끼로 한 사기</li><li>원칙</li></ul></div></div><div class="ch"><div class="no">25</div><div><b>지원금과 세금</b><ul><li>대부분 과세 대상이 아니다</li><li>연말정산과의 관계</li><li>기록하기</li></ul></div></div><div class="ch"><div class="no">26</div><div><b>가상 사례</b><ul><li>가상 사례 1: 프리랜서 A씨</li><li>가상 사례 2: 맞벌이 B씨 부부</li><li>가상 사례 3: 출퇴근 2시간 C씨</li></ul></div></div><div class="ch"><div class="no">27</div><div><b>자주 묻는 질문</b><ul><li>조회</li><li>신청</li></ul></div></div><div class="ch"><div class="no">28</div><div><b>부록: 점검표·기록표</b><ul><li>1년 점검표</li><li>받은 지원 기록표</li><li>서류 준비 목록</li><li>마치며</li></ul></div></div></div></section><section><h2>읽고 나면 이렇게 됩니다</h2><ul class="outcomes"><li>한 번의 조회로 받을 수 있는 혜택 목록을 만듭니다.</li><li>내 가구의 소득·재산 기준을 표로 정리합니다.</li><li>1년 신청 달력을 만들어 마감을 놓치지 않습니다.</li></ul></section><section id="faq"><h2>자주 묻는 질문</h2><div class="faqbox"><details><summary>지원금을 받을 수 있다고 보장하나요?</summary><p>아닙니다. 지원 여부는 각 제도의 기준과 심사로 정해집니다. 이 책은 혜택을 찾고 자격을 확인하고 신청하는 방법을 안내합니다.</p></details><details><summary>금액이 바뀌면 어떻게 하나요?</summary><p>지원 금액과 기준은 해마다 바뀝니다. 이 책은 2026년 하반기 기준으로 썼고, 숫자보다 공식 창구에서 직접 확인하는 방법에 무게를 두었습니다.</p></details></div></section></article></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
   <div><b>하루한권</b><br>상호 하루한권 · 대표 황대식<br>사업자등록번호 693-63-00898 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6936300898" target="_blank" rel="noopener">사업자정보확인</a><br>통신판매업신고 제2026-인천연수구-2991호<br><!--BIZ_ADDR-->주소 인천광역시 연수구 센트럴로 194<!--/BIZ_ADDR--><br>고객센터 <!--BIZ_CS--><a href="mailto:haruhangwon1@gmail.com">haruhangwon1@gmail.com</a><!--/BIZ_CS--></div>
@@ -234,14 +220,13 @@ const COMMON_FAQ=[
 const ARROW='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const LOCK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>';
 const WHEN=["오늘","이번 주","한 달 뒤"];
-const STORE=location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")?"/store":"#";
 function priceHtml(b){return `<div class="price">${b.was?`<span class="off">${off(b)}%</span>`:""}<span class="now">${won(b.price)}</span><span class="once">${b.was?`<s>${won(b.was)}</s>`:""}<span>한 번 결제 · 평생 소장</span></span></div>`}
 const chHtml=(c,i)=>`<div class="ch"><div class="no">${String(i+1).padStart(2,"0")}</div><div><b>${c[0]}</b><ul>${c.slice(1).map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`;
 function render(){
   const id=(location.hash||"").slice(1)||window.BOOK_ID||"";
   const b=BOOKS.find(x=>x.id===id)||BOOKS[0];
   document.title=b.title+" | 하루한권";
-  const buyHref=STORE==="#"?"#"+b.id:"/store#buy-"+b.id;
+  const buyHref="/checkout?item="+encodeURIComponent(b.id);
   app.innerHTML=`
   <section class="top">
     <div class="cover">${coverSVG(b)}</div>
@@ -256,7 +241,7 @@ function render(){
       <div class="head"><div class="cover">${coverSVG(b)}</div><b>${b.title}</b></div>
       ${priceHtml(b)}
       <a class="btn primary" href="${buyHref}">${won(b.price)} 바로 받기 ${ARROW}</a>
-      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="${STORE==="#"?"#"+b.id:"/store#set-"+g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
+      ${(()=>{const g=goalOfBook(b.id);if(!g)return "";const st=setOf(g);return `<a class="setbox" href="/store#set-${g.k}"><b>3권 세트로 사면 ${won(st.sum-st.price)} 아껴요</b><span>${g.t} 세트 ${won(st.price)} <s>${won(st.sum)}</s> ›</span></a>`})()}
       <button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}">${HEART}<span>찜하기</span></button>
       <div class="gethead">${LOCK}<span>결제하면 바로 열리는 파일 2개</span></div>
       <ul class="getfiles">
@@ -306,7 +291,7 @@ function render(){
     </section>
     <section>
       <h2>같은 분야 다른 책</h2>
-      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="${STORE==="#"?"#"+x.id:"/b/"+x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
+      <div class="more">${BOOKS.filter(x=>x.id!==b.id).sort((x,y)=>(y.cat===b.cat)-(x.cat===b.cat)).slice(0,3).map(x=>`<a href="/b/${x.id}"><div class="cover">${coverSVG(x)}</div><b>${x.title}</b><span>${won(x.price)}</span></a>`).join("")}</div>
     </section>
   </article>`;
   bar.innerHTML=`<span class="thumb">${coverSVG(b)}</span><span class="pb"><b>${b.was?`<span>${off(b)}%</span>`:""}${won(b.price)}</b><small>EPUB·PDF 즉시 · 7일 환불</small></span><button class="wish" type="button" data-w aria-pressed="${WISH.has(b.id)}" aria-label="찜하기">${HEART}</button><a class="btn primary" href="${buyHref}">바로 받기</a>`;
