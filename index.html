@@ -86,8 +86,8 @@ header.top .in{display:flex;align-items:center;gap:20px;height:64px}
 .hero{padding-block:56px 28px}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
 
-.hero h1{font-family:var(--f-book);font-weight:700;font-size:clamp(32px,4.6vw,52px);letter-spacing:-.5px;margin:12px 0 16px}
-.hero h1 em{font-style:normal;box-shadow:inset 0 -.32em var(--lamp)}
+.hero .h1{font-family:var(--f-book);font-weight:700;font-size:clamp(32px,4.6vw,52px);letter-spacing:-.5px;margin:12px 0 16px}
+.hero .h1 em{font-style:normal;box-shadow:inset 0 -.32em var(--lamp)}
 .hero .sub{font-size:clamp(16px,1.6vw,18px);color:var(--muted);max-width:34em}
 .hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
 .facts{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
@@ -287,6 +287,7 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
 </header>
 
 <main id="home">
+  <h1 class="sr">하루한권: 시험 합격플랜과 부업·재테크·주식·커리어 실전 전자책</h1>
   <section class="doors" aria-label="하루한권 상품">
     <div class="in">
       <div class="grid">
@@ -314,7 +315,7 @@ body:has(#bar:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bott
   <div class="hero bookhead" id="books">
     <div class="in">
       <div>
-        <h1><em>하루 저녁</em>이면 다 읽는<br><span style="white-space:nowrap">부업·재테크</span> 실전서</h1>
+        <h2 class="h1"><em>하루 저녁</em>이면 다 읽는<br><span style="white-space:nowrap">부업·재테크</span> 실전서</h2>
         <p class="sub">40~100쪽이라 끝까지 읽혀요. 장마다 다음 날 해 볼 체크리스트가 있고, 결제하면 EPUB·PDF를 바로 받아요.</p>
         <div class="acts">
           <a class="btn ink" href="#all">전자책 전체 둘러보기</a>

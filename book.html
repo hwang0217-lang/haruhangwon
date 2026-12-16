@@ -204,7 +204,7 @@ footer b{color:var(--ink)}
 <script src="/reviews.js" defer></script>
 </head>
 <body>
-<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/#books" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
+<header class="hh"><div class="hh-in"><a class="hh-logo" href="/">하루<b>한권</b></a><nav class="hh-nav" aria-label="주요 메뉴"><a href="/exams">합격플랜</a><a href="/store" aria-current="page">전자책</a><a href="/orders" class="hh-more">구매 내역</a><a class="hh-cart" href="/#cart"><span class="t">장바구니</span><span class="hh-c" data-cc>0</span></a></nav></div></header>
 <div class="wrap"><div class="layout" id="app"></div></div>
 <div class="bar" id="bar"></div>
 <footer><div class="wrap">
@@ -234,7 +234,7 @@ function render(){
   const id=(location.hash||"").slice(1)||window.BOOK_ID||"";
   const b=BOOKS.find(x=>x.id===id)||BOOKS[0];
   document.title=b.title+" | 하루한권";
-  const buyHref=STORE==="#"?"#"+b.id:"/store#buy-"+b.id;
+  const buyHref="/checkout?item="+encodeURIComponent(b.id);
   app.innerHTML=`
   <section class="top">
     <div class="cover">${coverSVG(b)}</div>

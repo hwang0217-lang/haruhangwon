@@ -28,7 +28,7 @@ h2{font-size:22px;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 .value{background:#141C2B;color:#EEF0F4;border-radius:22px;padding:36px 32px;margin:0 0 36px}
-.value h2{font-family:var(--f-book);font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0;letter-spacing:-.01em}
+.value .vh{font-family:var(--f-book);font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0;letter-spacing:-.01em}
 .value .vsub{font-size:clamp(18px,2.4vw,24px);margin:10px 0 28px;color:#D7DCE4;text-wrap:balance}
 .vgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
 @media (max-width:760px){.vgrid{grid-template-columns:1fr}.value{padding:28px 18px;border-radius:18px}}
@@ -50,6 +50,6 @@ h2{font-size:22px;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}
 .lite .btn{background:var(--card)}
 
 .mbar{display:none}
-@media (max-width:760px){.mbar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
-.mbar .mp{display:grid;line-height:1.25;min-width:0}.mbar .mp b{font-size:18px;font-variant-numeric:tabular-nums}.mbar .mp small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mbar .btn{flex:none;min-height:46px}
+@media (max-width:860px){.mbar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 16px 36px -14px rgba(10,16,30,.5)}
+.mbar .mp{display:grid;line-height:1.25;min-width:0}.mbar .mp b{font-size:18px;font-variant-numeric:tabular-nums}.mbar .mp small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mbar .btn{flex:none;min-height:46px;padding:10px 14px}.mbar .mp{flex:1}
 body:has(.mbar:not([hidden])) footer.hf{padding-bottom:84px}}

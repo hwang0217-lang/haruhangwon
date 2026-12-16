@@ -8,6 +8,19 @@ const { BOOKS, coverSVG, won } = ctx;
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const today = new Date().toISOString().slice(0, 10);
 
+// 책 본문 미리 그리기: 검색엔진·JS 꺼진 브라우저도 제목·가격·소개·목차·FAQ를 읽음. 화면에서는 render()가 같은 자리에 인터랙션(찜·탭·후기·미리보기)까지 붙여 다시 그림
+function staticBody(b) {
+  const buy = `/checkout?item=${b.id}`;
+  return `<section class="top"><div class="intro"><h1>${esc(b.title)}</h1><p class="subtitle">${esc(b.sub)}</p><ul class="metaline"><li>${b.chapters}장 · ${b.pages}쪽</li><li>EPUB · PDF</li></ul></div></section>`
+    + `<aside class="side"><div class="buy"><div class="price"><span class="now">${esc(won(b.price))}</span></div><a class="btn primary" href="${buy}">${esc(won(b.price))} 바로 받기</a></div></aside>`
+    + `<article class="main"><ul class="summary">${b.summary.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`
+    + `<section><h2>이런 고민, 해 보셨나요?</h2><ul class="pains">${b.pains.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>`
+    + `<section><h2>이런 분께 추천합니다</h2><ul class="who">${b.who.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>`
+    + `<section id="s-toc"><h2>목차</h2><div class="toc">${b.toc.map((c, i) => `<div class="ch"><div class="no">${String(i + 1).padStart(2, "0")}</div><div><b>${esc(c[0])}</b><ul>${c.slice(1).map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>`).join("")}</div></section>`
+    + `<section><h2>읽고 나면 이렇게 됩니다</h2><ul class="outcomes">${b.outcomes.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>`
+    + `<section id="faq"><h2>자주 묻는 질문</h2><div class="faqbox">${b.faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}</div></section></article>`;
+}
+
 // 1) 책별 페이지
 const tpl = fs.readFileSync(path.join(R, "book.html"), "utf8");
 fs.mkdirSync(path.join(R, "b"), { recursive: true });
@@ -23,7 +36,7 @@ for (const b of BOOKS) {
     .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}">\n<meta property="og:type" content="product">\n<meta property="og:image" content="${SITE}/og/${b.id}.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<link rel="canonical" href="${url}">\n<script type="application/ld+json">${JSON.stringify(ld)}</script>`)
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     // 검색엔진·JS 꺼진 브라우저용: 제목·소개·목차를 HTML에 미리 넣어 둠 (화면에서는 render()가 곧바로 덮어씀)
-    .replace('<div class="layout" id="app"></div>', `<div class="layout" id="app"><section class="top"><div class="intro"><h1>${esc(b.title)}</h1><p class="subtitle">${esc(b.sub)}</p><p>${b.chapters}장 · ${b.pages}쪽 · EPUB·PDF · ${esc(won(b.price))}</p></div></section><article class="main"><ul class="summary">${b.summary.map(t => `<li>${esc(t)}</li>`).join("")}</ul><section><h2>목차</h2><ol>${b.toc.map(c => `<li>${esc(c[0])}</li>`).join("")}</ol></section><p><a href="/store#buy-${b.id}">${esc(won(b.price))} 바로 받기</a></p></article></div>`)
+    .replace('<div class="layout" id="app"></div>', `<div class="layout" id="app">${staticBody(b)}</div>`)
     .replace('<script src="/books.js"></script>', `<script>window.BOOK_ID=${JSON.stringify(b.id)}</script>\n<script src="/books.js"></script>`);
   fs.writeFileSync(path.join(R, "b", `${b.id}.html`), s);
 }

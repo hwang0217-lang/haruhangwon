@@ -26,7 +26,7 @@ const HRPAY=(()=>{
     const q=await r.json();if(!r.ok)throw new Error(q.message||"금액을 확인하지 못했어요.");
     if(expect!=null&&q.amount!==expect){const e=new Error("금액이 바뀌었어요. 다시 확인하고 눌러 주세요.");e.changed=true;throw e}
     const id=orderId(),qs=new URLSearchParams({items:items.join(","),bump:q.bump});
-    const req={orderId:id,orderName:q.orderName,successUrl:`${location.origin}/pay/success?${qs}`,failUrl:`${location.origin}/pay/fail`,customerEmail:email,metadata:{items:items.join(","),bump:q.bump}};
+    const req={orderId:id,orderName:q.orderName,successUrl:`${location.origin}/pay/success?${qs}`,failUrl:`${location.origin}/pay/fail?${new URLSearchParams({items:items.join(",")})}`,customerEmail:email,metadata:{items:items.join(","),bump:q.bump}};
     if(name)req.customerName=name;
     await load();
     if(widgets)return widgets.requestPayment(req);
