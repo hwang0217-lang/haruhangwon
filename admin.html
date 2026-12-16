@@ -729,7 +729,7 @@ function initTools(){
   $("#dark").onchange=e=>{const v=e.target.checked?"dark":"light";document.documentElement.dataset.theme=v;store.set("hr-adm-theme",v);drawMain()};
 }
 fetch("/books.js").then(r=>r.text()).then(t=>{try{const f=new Function(t+";return typeof BOOKS!=='undefined'?BOOKS:[]");window.BOOKS=f()}catch(e){}}).catch(()=>{}).finally(()=>{
-  fetch("/exam/data.json").then(r=>r.json()).then(xs=>xs.forEach(x=>allTitles["x-"+x.id]=x.name+" 합격플랜")).catch(()=>{}).finally(initTools)});
+  fetch("/exam/data.json").then(r=>r.json()).then(xs=>xs.forEach(x=>{allTitles["x-"+x.id]=x.name+" 합격플랜";if(x.lite)allTitles["x-"+x.id+"-lite"]=x.lite.name})).catch(()=>{}).finally(initTools)});
 
 // 시작
 async function start(){
