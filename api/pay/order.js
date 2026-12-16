@@ -1,10 +1,11 @@
-import { json, paidOrder, ticketOrder, catalog, publicBook } from "../../lib/pay.js";
+import { json, paidOrder, ticketOrder, readTicket, catalog, publicBook } from "../../lib/pay.js";
 // 다시 받기: 증표(t) 또는 주문번호(order)로 결제 끝난 주문의 상품 목록
 export async function GET(request) {
   const q = new URL(request.url).searchParams, t = q.get("t");
   const { byId } = catalog();
   if (t) {
     const o = await ticketOrder(t);
+    if (o.pending) { const tk = readTicket(t); return json(200, { pending: o.pending, orderId: tk.o, ticket: t, amount: tk.a, approvedAt: "", books: tk.i.filter(id => byId.has(id)).map(id => publicBook(byId.get(id))) }); }
     if (o.error) return json(o.status, { message: o.error });
     return json(200, { orderId: o.orderId, ticket: t, amount: o.amount, approvedAt: o.approvedAt, books: o.items.filter(id => byId.has(id)).map(id => publicBook(byId.get(id))) });
   }

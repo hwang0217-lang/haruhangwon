@@ -109,7 +109,7 @@ async function orders(q) {
     if (r.status === "CANCELED" && !r.refunded) r.refunded = r.amount;
     r.titles = r.items.map(id => byId.get(id)?.title || id);
   }
-  const real = list.filter(r => !r.test);
+  const real = list.filter(r => !r.test && !["WAITING_FOR_DEPOSIT", "EXPIRED", "ABORTED"].includes(r.status));
   const gross = real.reduce((s, r) => s + (r.amount || 0), 0), refunded = real.reduce((s, r) => s + (r.refunded || 0), 0);
   return json(200, { from, to, tossOk, tossMsg, test: testMode(), list,
     summary: { count: real.length, gross, refunded, net: gross - refunded, refunds: real.filter(r => r.refunded > 0).length, aov: real.length ? Math.round(gross / real.length) : 0,

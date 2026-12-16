@@ -1,4 +1,4 @@
-import { json, priceOrder, toss, itemsOf, ORDER_RE, catalog, publicBook, signTicket, testMode } from "../../lib/pay.js";
+import { json, priceOrder, toss, itemsOf, ORDER_RE, catalog, publicBook, signTicket, testMode, vaInfo } from "../../lib/pay.js";
 import { recordPurchase } from "../../lib/track.js";
 // 결제 승인: 토스가 successUrl로 돌려보낸 뒤 화면이 호출.
 // 1) 장바구니 금액을 서버에서 다시 계산해 결제 금액과 같을 때만 승인
@@ -17,6 +17,12 @@ export async function POST(request) {
   if (!r.ok) {
     if (r.data?.code !== "ALREADY_PROCESSED_PAYMENT") return json(400, { message: r.data?.message || "결제 승인에 실패했어요.", code: r.data?.code });
     const again = await toss(`/v1/payments/${encodeURIComponent(paymentKey)}`); p = again.data || {};
+  }
+  // 가상계좌: 승인되면 입금 대기 상태. 증표를 먼저 주고, 입금이 확인되면 같은 증표로 내려받기 가능
+  if (p.status === "WAITING_FOR_DEPOSIT" && p.orderId === orderId && itemsOf(p).join(",") === items.join(",") && Number(p.totalAmount) === amount) {
+    const { byId } = catalog();
+    const ticket = signTicket({ o: orderId, k: paymentKey, i: items, a: amount, d: "" });
+    return json(200, { pending: vaInfo(p), orderId, amount, approvedAt: "", ticket, books: items.map(id => publicBook(byId.get(id))) });
   }
   if (p.status !== "DONE" || p.orderId !== orderId) return json(400, { message: "결제가 끝나지 않았어요." });
   const paidItems = itemsOf(p);
