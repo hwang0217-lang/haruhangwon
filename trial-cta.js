@@ -63,11 +63,14 @@
         : (weak.length ? "정식판 교재에서 이 단원부터 다시 공부하고, " : "정식판 교재로 약한 단원을 다시 공부하고, ") + "남은 모의고사 " + left + "로 합격선까지 올려요.");
       return '<section class="hrCta hrRes"><h2>' + head + "</h2><p>" + lines.join("</p><p>") + "</p>" +
         '<ul class="hrInc"><li>모의고사 ' + esc(mocks) + " (체험판과 안 겹치는 " + esc(left) + " 더)</li><li>교재 전체 + 단원 문제</li><li>회차마다 자동 채점과 약한 단원 안내</li></ul>" +
-        '<a class="hrBuy hrBig" href="' + buyUrl + '">정식판으로 이어서 공부하기' + (price ? " · " + won(price) : "") + "</a>" +
-        liteBtn() +
+        /* 싼 선택지가 있으면 그걸 큰 버튼으로: 처음 사는 사람에게 79,000원은 문턱이 높음 */
+        (liteKrw
+          ? '<a class="hrBuy hrBig" href="' + liteUrl + '">모의고사만 먼저 · ' + won(liteKrw) + "</a>" +
+            '<a class="hrLite" href="' + buyUrl + '">교재까지 전부 · ' + won(price) + "</a>"
+          : '<a class="hrBuy hrBig" href="' + buyUrl + '">정식판으로 이어서 공부하기' + (price ? " · " + won(price) : "") + "</a>") +
         '<p class="small hrNote">결제하면 바로 받아요. 받기 전이면 7일 안에 전액 환불돼요.</p>' +
         '<div class="hrRow"><a class="hrLink" href="' + pageUrl + '">무엇이 들어 있나 보기</a></div>' +
-        '<details class="hrMore"><summary>지금 말고 나중에 — 시험 일정 알림 받기</summary>' + leadForm() + "</details></section>";
+        leadForm() + "</section>";
     }
 
     var bar = document.createElement("div");
