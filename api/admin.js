@@ -159,10 +159,10 @@ async function handle(request) {
     if (!reportKeyOk(q.get("key"))) return json(401, { message: "보고 키가 맞지 않아요." });
     try { return await report(q); } catch (e) { console.error("report", e); return json(500, { message: String(e.message || e) }); }
   }
-  // 신간 주제 조사용 네이버 월간 검색량: GET ?a=kw&key=...&kw=키워드1,키워드2
+  // 신간 주제 조사용 네이버 월간 검색량: GET ?a=kw&key=...&kw=키워드1,키워드2 (&bid=1 이면 모바일 1·3·5위 예상 입찰가)
   if (request.method === "GET" && a === "kw") {
     if (!reportKeyOk(q.get("key"))) return json(401, { message: "보고 키가 맞지 않아요." });
-    return json(200, await naverKeywords((q.get("kw") || "").split(",")));
+    return json(200, await naverKeywords((q.get("kw") || "").split(","), q.get("bid") === "1"));
   }
   if (request.method === "POST" && a === "login") return login(request);
   if (request.method === "POST" && a === "logout") return logout();
